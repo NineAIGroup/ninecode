@@ -557,39 +557,6 @@ const sapAICore: Protocol = (model, support) => {
   }
 }
 
-// gitlab-ai-provider reads `providerOptions.gitlab.thinking` (Anthropic) and
-// `providerOptions.gitlab.reasoningEffort` (OpenAI Chat and Responses). Its adaptive
-// thinking config carries the effort inline and always requests summarized display.
-const gitlabAnthropic: Protocol = (model, support) => {
-  const info = claudeInfo(model)
-  const adaptive = (effort: string): Overlay => thinking("adaptive", { effort })
-  switch (support.type) {
-    case "effort": {
-      if (info.manual) return gitlabAnthropic(model, { type: "budget_tokens", min: 1024 })
-      const defaults = info.major === 4 && info.minor === 6 ? [...EFFORTS, "max"] : [...EFFORTS, "xhigh", "max"]
-      return efforts(support.values ?? defaults, (effort) =>
-        effort === "none" ? thinking("disabled") : adaptive(effort),
-      )
-    }
-    case "toggle": {
-      if (info.always) return []
-      const enabled = info.manual ? manualThinking(model) : adaptive("high")
-      if (!enabled) return []
-      return toggle(thinking("disabled"), enabled)
-    }
-    case "budget_tokens":
-      return budgets(model, support, thinkingBudget, ANTHROPIC_OUTPUT_TOKEN_MAX)
-  }
-}
-
-const gitlab: Protocol = (model, support) => {
-  const id = modelID(model).toLowerCase()
-  if (id.startsWith("duo-workflow")) return []
-  if (claudeInfo(model).family) return gitlabAnthropic(model, support)
-  if (id.includes("gpt") || id.includes("codex")) return openaiChat(model, support)
-  return []
-}
-
 // Default variant protocol by `@ninecode/ai` API name; derived automatically for every bundled entrypoint.
 const API_PROTOCOLS: Readonly<Record<string, Protocol>> = {
   "chat-completions": openaiChat,
@@ -645,7 +612,6 @@ const AISDK_PROTOCOLS = new Map<string, Protocol>([
   [Provider.aisdk("venice-ai-sdk-provider"), veniceChat],
   [Provider.aisdk("@ai-sdk/gateway"), vercelGateway],
   ...AISDKNative.SAP_AI_CORE_PACKAGES.map((name): [string, Protocol] => [Provider.aisdk(name), sapAICore]),
-  [Provider.aisdk("gitlab-ai-provider"), gitlab],
 ])
 
 function protocolFor(specifier: string): Protocol | undefined {

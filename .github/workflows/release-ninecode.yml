@@ -1,0 +1,132 @@
+name: ninecode release
+
+# Builds the ninecode CLI (with the ninecode-pty daemon built from
+# packages/process-daemon and embedded) for each platform.
+# - Push a tag `ninecode-v<version>` to publish a GitHub Release with
+#   tar.gz/zip assets + checksums.txt (install.sh consumes these).
+# - workflow_dispatch only builds and uploads workflow artifacts.
+
+on:
+  push:
+    tags:
+      - "ninecode-v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  ZIG_VERSION: 0.16.0
+  BUN_VERSION: 1.4.4
+
+jobs:
+  build:
+    name: build ${{ matrix.platform }}-${{ matrix.arch }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { platform: darwin, arch: arm64, runner: macos-14, rust-target: aarch64-apple-darwin }
+          - { platform: darwin, arch: x64, runner: macos-13, rust-target: x86_64-apple-darwin }
+          - { platform: linux, arch: x64, runner: ubuntu-22.04, rust-target: x86_64-unknown-linux-gnu }
+          - { platform: linux, arch: arm64, runner: ubuntu-22.04-arm, rust-target: aarch64-unknown-linux-gnu }
+          - { platform: win32, arch: x64, runner: windows-2022, rust-target: x86_64-pc-windows-msvc }
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Resolve version
+        id: version
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/ninecode-v* ]]; then
+            echo "version=${GITHUB_REF#refs/tags/ninecode-v}" >> "$GITHUB_OUTPUT"
+          else
+            echo "version=0.0.0-dev.${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+          fi
+
+      # --- ninecode-pty daemon (Rust, packages/process-daemon) ---
+      - uses: mlugg/setup-zig@8d6198c65fb0feaa111df26e6b467fea8345e46f # v2.0.5
+        with:
+          version: ${{ env.ZIG_VERSION }}
+          use-cache: false
+      - uses: ./.github/actions/prefetch-ghostty
+      - name: Configure baseline Zig builds
+        shell: bash
+        run: |
+          chmod +x "$GITHUB_WORKSPACE/packages/process-daemon/script/release-bin/zig" || true
+          echo "NINECODE_REAL_ZIG=$(command -v zig)" >> "$GITHUB_ENV"
+          echo "$GITHUB_WORKSPACE/packages/process-daemon/script/release-bin" >> "$GITHUB_PATH"
+      - name: Install Rust
+        shell: bash
+        run: rustup toolchain install 1.90.0 --profile minimal --target "${{ matrix.rust-target }}"
+      - name: Build ninecode-pty
+        shell: bash
+        working-directory: packages/process-daemon
+        run: cargo build --locked --release --target "${{ matrix.rust-target }}"
+
+      # --- ninecode CLI (Bun) ---
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+      - name: Install dependencies
+        shell: bash
+        run: bun install --frozen-lockfile --ignore-scripts
+      - name: Build CLI
+        shell: bash
+        env:
+          NINECODE_PTY_BIN: ${{ github.workspace }}/packages/process-daemon/target/${{ matrix.rust-target }}/release/ninecode-pty${{ matrix.platform == 'win32' && '.exe' || '' }}
+        run: |
+          cd packages/cli
+          bun run script/build.ts --single --skip-web-ui --skip-ripgrep --skip-install
+      - name: Smoke test
+        shell: bash
+        run: |
+          bin="packages/cli/dist/cli-${{ matrix.platform }}-${{ matrix.arch }}/bin/ninecode${{ matrix.platform == 'win32' && '.exe' || '' }}"
+          "$bin" --version
+      - name: Package
+        shell: bash
+        run: |
+          version="${{ steps.version.outputs.version }}"
+          name="ninecode-${version}-${{ matrix.platform }}-${{ matrix.arch }}"
+          mkdir -p "dist/$name"
+          cp "packages/cli/dist/cli-${{ matrix.platform }}-${{ matrix.arch }}/bin/ninecode${{ matrix.platform == 'win32' && '.exe' || '' }}" "dist/$name/"
+          cp ninecode-config.json LICENSE "dist/$name/"
+          if [[ "${{ matrix.platform }}" == "win32" ]]; then
+            (cd dist && 7z a "$name.zip" "$name" >/dev/null)
+          else
+            tar -C dist -czf "dist/$name.tar.gz" "$name"
+          fi
+          ls -lh dist/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ninecode-${{ matrix.platform }}-${{ matrix.arch }}
+          path: |
+            dist/*.tar.gz
+            dist/*.zip
+          if-no-files-found: error
+
+  release:
+    name: publish release
+    if: startsWith(github.ref, 'refs/tags/ninecode-v')
+    needs: build
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/download-artifact@634f93cb29105e35824a5410d5b39a185eaf2d3a # v4.3.0
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Checksums
+        run: |
+          cd dist
+          sha256sum ninecode-* > checksums.txt
+          cat checksums.txt
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF#refs/tags/ninecode-v}"
+          gh release create "ninecode-v${version}" dist/ninecode-* dist/checksums.txt \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "ninecode v${version}" \
+            --notes "ninecode CLI v${version}. Install: curl -fsSL https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/internal-dev/v1/install.sh | bash"

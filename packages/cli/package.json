@@ -32,7 +32,7 @@
     "@effect/platform-node": "catalog:",
     "@ninecode/client": "workspace:*",
     "@ninecode/plugin": "workspace:*",
-    "@opencode/pty": "0.6.1",
+    "@ninecode/pty": "workspace:*",
     "@ninecode/schema": "workspace:*",
     "@ninecode/server": "workspace:*",
     "@ninecode/tui": "workspace:*",

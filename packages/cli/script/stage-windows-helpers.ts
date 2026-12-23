@@ -1,9 +1,7 @@
 #!/usr/bin/env bun
 
-import { $ } from "bun"
 import { copyFile, mkdir, rm } from "node:fs/promises"
 import path from "node:path"
-import pkg from "../package.json"
 import { resolveNinecodePty } from "./ninecode-pty"
 import { resolveRipgrep } from "./ripgrep"
 
@@ -19,9 +17,8 @@ const outdir = path.resolve(
 if (outdir === dir) throw new Error("--outdir must not be the package directory")
 process.chdir(dir)
 
-if (!process.argv.includes("--skip-install")) {
-  await $`bun install --no-save --os="win32" --cpu="*" @opencode/pty@${pkg.dependencies["@opencode/pty"]}`
-}
+// ninecode-pty is built from packages/process-daemon (cargo) or supplied via
+// NINECODE_PTY_BIN / @ninecode/pty-<platform> packages; nothing to install here.
 
 await rm(outdir, { recursive: true, force: true })
 

@@ -382,17 +382,17 @@ instruction-set extensions from CI runners (Windows builds set
 `NINECODE_ZIG_CPU=baseline`, since the Unix Zig wrapper is a shell script).
 Linux GNU artifacts support glibc 2.30 and newer.
 
-Tagged releases also publish `@opencode/pty` to npm with optional,
+Tagged releases also publish `@ninecode/pty` to npm with optional,
 platform-specific binary packages. Installing the npm package selects the native
 binary for the current platform (`ninecode-pty.exe` on Windows) and exposes
 its path as `binaryPath`:
 
 ```js
-import { binaryPath } from "@opencode/pty"
+import { binaryPath } from "@ninecode/pty"
 ```
 
 npm publishing uses trusted publishing with provenance. Each of the nine
-packages (`@opencode/pty` and the eight `@opencode/pty-<platform>`
+packages (`@ninecode/pty` and the eight `@ninecode/pty-<platform>`
 packages) must list anomalyco/ninecode with workflow
 `release-process-daemon.yml` as its trusted publisher, with no environment
 (the release job does not use one).

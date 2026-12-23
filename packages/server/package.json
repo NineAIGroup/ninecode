@@ -38,7 +38,7 @@
     "effect": "catalog:"
   },
   "devDependencies": {
-    "@opencode/pty": "0.6.1",
+    "@ninecode/pty": "workspace:*",
     "@ninecode/client": "workspace:*",
     "@ninecode/plugin": "workspace:*",
     "@tsconfig/bun": "catalog:",

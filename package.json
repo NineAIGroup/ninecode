@@ -37,7 +37,8 @@
       "packages/*",
       "packages/plugins/*",
       "services/*",
-      "packages/data/*"
+      "packages/data/*",
+      "packages/process-daemon/npm"
     ],
     "catalog": {
       "@anomaly/tear": "0.3.1",

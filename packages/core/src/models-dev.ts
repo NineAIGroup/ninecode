@@ -250,19 +250,12 @@ const BUILDS_OWN_URL = new Set([
 ])
 
 const normalize = Effect.fnUntraced(function* (input: Record<string, unknown>, dateCosts?: DateCost[]) {
-  // NIN-631 rebrand: the live catalog still publishes the legacy provider IDs,
-  // sdk key, package scope and inference host. Map them onto ninecode (and the
-  // configured inference base) so renamed code keeps working with the same
-  // account/models; the bundled snapshot is already renamed and passes through.
+  // NIN-631: catalog entries are expected to use ninecode provider IDs and the
+  // ninecode.ai inference host (rewritten to the configured inference base).
+  // The bundled snapshot is already in that form; no legacy mapping is done.
   const inference = NinecodeConfig.services().inference.baseUrl.replace(/\/$/, "")
   const catalog = JSON.parse(
     JSON.stringify(input)
-      .replaceAll('"opencodeai"', '"ninecodeai"')
-      .replaceAll("@opencode/ai", "@ninecode/ai")
-      .replaceAll('"opencode-go"', '"ninecode-go"')
-      .replaceAll('"opencode"', '"ninecode"')
-      .replaceAll("OpenCode", "NineCode")
-      .replaceAll("https://opencode.ai/inference", inference)
       .replaceAll("https://ninecode.ai/inference", inference),
   ) as Record<string, unknown>
   const failed: { readonly model: string; readonly issue: unknown }[] = []
@@ -963,9 +956,7 @@ const applyInferenceBase = <T extends { readonly settings?: Readonly<Record<stri
   const baseURL = item.settings?.baseURL
   if (typeof baseURL !== "string") return item
   const inference = NinecodeConfig.services().inference.baseUrl.replace(/\/$/, "")
-  const rewritten = baseURL
-    .replace(/^https:\/\/opencode\.ai\/inference(?=\/|$)/, inference)
-    .replace(/^https:\/\/ninecode\.ai\/inference(?=\/|$)/, inference)
+  const rewritten = baseURL.replace(/^https:\/\/ninecode\.ai\/inference(?=\/|$)/, inference)
   if (rewritten === baseURL) return item
   return { ...item, settings: { ...item.settings, baseURL: rewritten } }
 }

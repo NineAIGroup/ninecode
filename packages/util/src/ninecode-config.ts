@@ -40,23 +40,23 @@ export interface Services {
 }
 
 export const defaults: Services = {
-  models: { baseUrl: "https://models.opencode.ai", enabled: true },
-  updates: { baseUrl: "https://opencode.ai/update/api", installUrl: "https://opencode.ai/v2/install", enabled: true },
-  console: { baseUrl: "https://opencode.ai/console" },
-  inference: { baseUrl: "https://opencode.ai/inference" },
+  models: { baseUrl: "https://models.ninecode.ai", enabled: true },
+  updates: { baseUrl: "https://ninecode.ai/update/api", installUrl: "https://ninecode.ai/v2/install", enabled: true },
+  console: { baseUrl: "https://ninecode.ai/console" },
+  inference: { baseUrl: "https://ninecode.ai/inference" },
   web: {
-    docsUrl: "https://opencode.ai/docs",
-    shareBaseUrl: "https://opencode.ai",
-    schemaUrl: "https://opencode.ai/v2/cli.json",
-    themeUrl: "https://opencode.ai/theme.json",
-    configSchemaUrl: "https://opencode.ai/config.json",
+    docsUrl: "https://ninecode.ai/docs",
+    shareBaseUrl: "https://ninecode.ai",
+    schemaUrl: "https://ninecode.ai/v2/cli.json",
+    themeUrl: "https://ninecode.ai/theme.json",
+    configSchemaUrl: "https://ninecode.ai/config.json",
   },
-  attribution: { referer: "https://opencode.ai/", title: "ninecode" },
+  attribution: { referer: "https://ninecode.ai/", title: "ninecode" },
   userAgent: { name: "ninecode" },
   oauth: {
-    clientMetadataUrl: "https://opencode.ai/oauth/opencode/client.json",
-    clientUri: "https://opencode.ai",
-    logoUri: "https://opencode.ai/web-app-manifest-512x512.png",
+    clientMetadataUrl: "https://ninecode.ai/oauth/ninecode/client.json",
+    clientUri: "https://ninecode.ai",
+    logoUri: "https://ninecode.ai/web-app-manifest-512x512.png",
   },
 }
 

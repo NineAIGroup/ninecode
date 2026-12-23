@@ -8,8 +8,8 @@ describe("ninecode-config", () => {
   test("defaults preserve upstream endpoints, renamed attribution", () => {
     delete process.env.NINECODE_CONFIG
     const { services } = NinecodeConfig.reload()
-    expect(services.models.baseUrl).toBe("https://models.opencode.ai")
-    expect(services.console.baseUrl).toBe("https://opencode.ai/console")
+    expect(services.models.baseUrl).toBe("https://models.ninecode.ai")
+    expect(services.console.baseUrl).toBe("https://ninecode.ai/console")
     expect(services.attribution.title).toBe("ninecode")
     expect(services.userAgent.name).toBe("ninecode")
   })
@@ -35,7 +35,7 @@ describe("ninecode-config", () => {
     expect(services.updates.enabled).toBe(false)
     expect(services.inference.baseUrl).toBe("http://localhost:9/inference")
     // untouched sections keep defaults
-    expect(services.console.baseUrl).toBe("https://opencode.ai/console")
+    expect(services.console.baseUrl).toBe("https://ninecode.ai/console")
     delete process.env.NINECODE_CONFIG
     NinecodeConfig.reload()
   })

@@ -1,5 +1,5 @@
 {
-  "name": "@opencode/pty",
+  "name": "@ninecode/pty",
   "version": "0.6.1",
   "description": "Persistent PTY service for NineCode",
   "type": "module",
@@ -25,14 +25,14 @@
     "index.js"
   ],
   "optionalDependencies": {
-    "@opencode/pty-darwin-arm64": "0.6.1",
-    "@opencode/pty-darwin-x64": "0.6.1",
-    "@opencode/pty-linux-arm64-gnu": "0.6.1",
-    "@opencode/pty-linux-arm64-musl": "0.6.1",
-    "@opencode/pty-linux-x64-gnu": "0.6.1",
-    "@opencode/pty-linux-x64-musl": "0.6.1",
-    "@opencode/pty-win32-arm64": "0.6.1",
-    "@opencode/pty-win32-x64": "0.6.1"
+    "@ninecode/pty-darwin-arm64": "0.6.1",
+    "@ninecode/pty-darwin-x64": "0.6.1",
+    "@ninecode/pty-linux-arm64-gnu": "0.6.1",
+    "@ninecode/pty-linux-arm64-musl": "0.6.1",
+    "@ninecode/pty-linux-x64-gnu": "0.6.1",
+    "@ninecode/pty-linux-x64-musl": "0.6.1",
+    "@ninecode/pty-win32-arm64": "0.6.1",
+    "@ninecode/pty-win32-x64": "0.6.1"
   },
   "publishConfig": {
     "access": "public"
