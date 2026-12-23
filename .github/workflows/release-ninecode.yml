@@ -83,8 +83,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { platform: darwin, arch: arm64, runner: macos-14, rust-target: aarch64-apple-darwin }
-          - { platform: darwin, arch: x64, runner: macos-13, rust-target: x86_64-apple-darwin }
+          - { platform: darwin, arch: arm64, runner: macos-15, rust-target: aarch64-apple-darwin }
+          - { platform: darwin, arch: x64, runner: macos-15-intel, rust-target: x86_64-apple-darwin }
           - { platform: linux, arch: x64, runner: ubuntu-22.04, rust-target: x86_64-unknown-linux-gnu }
           - { platform: linux, arch: arm64, runner: ubuntu-22.04-arm, rust-target: aarch64-unknown-linux-gnu }
           - { platform: win32, arch: x64, runner: windows-2022, rust-target: x86_64-pc-windows-msvc }
@@ -128,7 +128,7 @@ jobs:
       - name: Install dependencies
         shell: bash
         run: bun install --frozen-lockfile --ignore-scripts
-      - uses: actions/download-artifact@634f93cb29105e35824a5410d5b39a185eaf2d3a # v4.3.0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: ninecode-web-bundle
           path: packages/desktop/target/web
@@ -183,7 +183,7 @@ jobs:
     needs: build
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/download-artifact@634f93cb29105e35824a5410d5b39a185eaf2d3a # v4.3.0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           path: dist
           merge-multiple: true
