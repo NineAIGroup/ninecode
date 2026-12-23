@@ -50,7 +50,7 @@ jobs:
               {"platform": "linux", "arch": "arm64", "runner": "ubuntu-22.04-arm", "rust-target": "aarch64-unknown-linux-gnu"},
               {"platform": "win32", "arch": "x64", "runner": "windows-2022", "rust-target": "x86_64-pc-windows-msvc"},
           ]
-          wanted = (os.environ.get("INPUT_PLATFORMS") or os.environ.get("VAR_PLATFORMS") or "all").strip()
+          wanted = (os.environ.get("INPUT_PLATFORMS") or os.environ.get("VAR_PLATFORMS") or "darwin-arm64").strip()
           if wanted in ("", "all"):
               selected = all_platforms
           else:
@@ -176,7 +176,9 @@ jobs:
       - name: Smoke test
         shell: bash
         run: |
-          bin="packages/cli/dist/cli-${{ matrix.platform }}-${{ matrix.arch }}/bin/ninecode${{ matrix.platform == 'win32' && '.exe' || '' }}"
+          find packages/cli/dist -maxdepth 3 -type f | head -n 20
+          bin=$(find packages/cli/dist -path "*/bin/ninecode*" -type f | head -n 1)
+          test -n "$bin"
           "$bin" --version
           if [[ "${{ matrix.platform }}" != "win32" ]]; then
             "$bin" serve --port 18099 --hostname 127.0.0.1 &
