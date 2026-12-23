@@ -63,7 +63,12 @@ jobs:
       - name: Build web bundle
         shell: bash
         working-directory: packages/desktop
-        run: pwsh scripts/web.ps1 -NoServe
+        run: |
+          # terminal build.rs bootstraps zig 0.17 by default, but ghostty
+          # requires 0.16; point it at setup-zig's pinned 0.16.
+          export ZIG="$(command -v zig)"
+          zig version
+          pwsh scripts/web.ps1 -NoServe
       - name: Verify web bundle
         shell: bash
         run: |
