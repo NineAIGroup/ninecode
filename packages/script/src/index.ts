@@ -24,7 +24,7 @@ const env = {
 const CHANNEL = await (async () => {
   if (env.NINECODE_CHANNEL) return env.NINECODE_CHANNEL
   if (env.NINECODE_VERSION && !env.NINECODE_VERSION.startsWith("0.0.0-")) return "latest"
-  const branch = await $`git branch --show-current`.text().then((x) => x.trim())
+  const branch = await $`git branch --show-current`.text().then((x) => x.trim()).catch(() => "")
   if (!branch) return "detached"
   const channel = branch.replace(/[^a-zA-Z0-9._-]/g, "-")
   if (/^[a-zA-Z0-9]/.test(channel)) return channel
