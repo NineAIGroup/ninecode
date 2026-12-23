@@ -11,10 +11,10 @@ use std::path::Path;
 use browser_pane::{
     BrowserHost, Distrust, ENGINE_REVISION, EngineStatus, Fault, Net, PauseReason, TabResidency,
 };
-use opencode_feature_settings::{CODE_FONTS, Choice, Settings, TERMINAL_FONTS, UI_FONTS};
-use opencode_plugin_spec::ConsoleLevel;
-use opencode_servers::ServerConn;
-use opencode_servers::health::{Health, ProbeResult};
+use ninecode_feature_settings::{CODE_FONTS, Choice, Settings, TERMINAL_FONTS, UI_FONTS};
+use ninecode_plugin_spec::ConsoleLevel;
+use ninecode_servers::ServerConn;
+use ninecode_servers::health::{Health, ProbeResult};
 use rune::Tracked;
 use serde_json::{Map, Value, json};
 
@@ -129,7 +129,7 @@ fn build_system_json(app: &App) -> Value {
     let theme = sanitize_safe_id(&app.settings.theme, 64).unwrap_or_else(|| "<custom>".to_owned());
 
     json!({
-        "schema": "opencode.export.system.v1",
+        "schema": "ninecode.export.system.v1",
         "app": {
             "name": crate::launch::window_title(),
             "version": crate::updater::build_version(),
@@ -178,8 +178,8 @@ fn allowlisted_env() -> Value {
         ("RUNE_GPU_BACKEND", "runeGpuBackend", &["metal", "wgpu", "vulkan", "dx12", "gl", "auto", "default"]),
         ("WGPU_BACKEND", "wgpuBackend", &["vulkan", "vk", "metal", "dx12", "gl", "gles", "opengl", "browser-webgpu", "primary", "all"]),
         ("WGPU_POWER_PREF", "wgpuPowerPref", &["low", "low_power", "low-power", "high", "high_performance", "high-performance", "none"]),
-        ("OPENCODE_CLIENT", "opencodeClient", &["desktop", "web", "cli", "tui", "app"]),
-        ("OPENCODE_BROWSER_TUNNEL_TRANSPORT", "tunnelTransport", &["ws", "legacy", "auto", "tunnel.ws.v1"]),
+        ("NINECODE_CLIENT", "ninecodeClient", &["desktop", "web", "cli", "tui", "app"]),
+        ("NINECODE_BROWSER_TUNNEL_TRANSPORT", "tunnelTransport", &["ws", "legacy", "auto", "tunnel.ws.v1"]),
         ("XDG_SESSION_TYPE", "displayServer", &["wayland", "x11", "tty", "mir", "unspecified"]),
     ];
     for &(env_key, json_key, allowed) in ENUMS {
@@ -188,9 +188,9 @@ fn allowlisted_env() -> Value {
         }
     }
     for &(env_key, json_key) in &[
-        ("OPENCODE_NO_LOCAL_SERVER", "noLocalServer"),
-        ("OPENCODE_MOTION_LOG", "motionLog"),
-        ("OPENCODE_BROWSER_DISABLE_DMABUF", "disableDmabuf"),
+        ("NINECODE_NO_LOCAL_SERVER", "noLocalServer"),
+        ("NINECODE_MOTION_LOG", "motionLog"),
+        ("NINECODE_BROWSER_DISABLE_DMABUF", "disableDmabuf"),
     ] {
         if let Some(v) = env_bool(env_key) {
             flags.insert(json_key.into(), json!(v));
@@ -265,7 +265,7 @@ fn build_settings_json(st: &Settings) -> Value {
     let language = st
         .language
         .as_deref()
-        .filter(|l| opencode_i18n::locales().iter().any(|loc| loc.id() == *l));
+        .filter(|l| ninecode_i18n::locales().iter().any(|loc| loc.id() == *l));
 
     let mut s = Map::with_capacity(56);
     s.insert("appearance".into(), st.scheme.name().into());
@@ -346,7 +346,7 @@ fn build_settings_json(st: &Settings) -> Value {
         }),
     );
     s.insert("customKeybindsCount".into(), st.keybinds.len().into());
-    json!({ "schema": "opencode.export.settings.v1", "settings": Value::Object(s) })
+    json!({ "schema": "ninecode.export.settings.v1", "settings": Value::Object(s) })
 }
 
 fn build_plugins_json(app: &App, iso: &str) -> Value {
@@ -425,7 +425,7 @@ fn build_plugins_json(app: &App, iso: &str) -> Value {
         .collect();
 
     json!({
-        "schema": "opencode.export.plugins.v1",
+        "schema": "ninecode.export.plugins.v1",
         "capturedAt": iso,
         "count": installed.len(),
         "installed": installed,
@@ -490,7 +490,7 @@ fn build_servers_json(app: &App) -> Value {
         .collect();
 
     json!({
-        "schema": "opencode.export.servers.v1",
+        "schema": "ninecode.export.servers.v1",
         "localServerDisabled": crate::servers::local_server_disabled(),
         "sidecarManaged": crate::servers::sidecar::managed(),
         "total": servers.len(),
@@ -517,7 +517,7 @@ fn build_browser_json(app: &App) -> Value {
     let pane_count = browser.panel_surfaces.try_borrow().map_or(0, |ps| ps.len());
 
     json!({
-        "schema": "opencode.export.browser.v1",
+        "schema": "ninecode.export.browser.v1",
         "engineConfigured": BrowserHost::engine_configured(),
         "expectedRevision": ENGINE_REVISION,
         "installedVersion": Value::Null,
@@ -542,7 +542,7 @@ fn build_browser_json(app: &App) -> Value {
             "waking": waking,
         },
         "gpuFlags": {
-            "disableDmabuf": env_bool("OPENCODE_BROWSER_DISABLE_DMABUF").unwrap_or(false),
+            "disableDmabuf": env_bool("NINECODE_BROWSER_DISABLE_DMABUF").unwrap_or(false),
             "gpuReady": rune::gpu_ready_instant().is_some(),
         },
     })

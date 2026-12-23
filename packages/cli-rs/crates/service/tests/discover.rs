@@ -7,10 +7,10 @@ use std::path::{Path, PathBuf};
 use std::process::{Child, Command};
 use std::time::{Duration, SystemTime};
 
-use opencode_api::transport::Reqwest;
-use opencode_local::paths::Paths;
-use opencode_service::discover::{self, Owner, process_executable};
-use opencode_service::ts_command::TsCommand;
+use ninecode_api::transport::Reqwest;
+use ninecode_local::paths::Paths;
+use ninecode_service::discover::{self, Owner, process_executable};
+use ninecode_service::ts_command::TsCommand;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpListener;
 
@@ -66,15 +66,15 @@ fn sleep_binary() -> PathBuf {
 
 #[tokio::test(flavor = "multi_thread")]
 async fn prefers_the_service_of_the_typescript_binary_over_a_newer_one() {
-    let dir = opencode_util::temp::tempdir().unwrap();
+    let dir = ninecode_util::temp::tempdir().unwrap();
     let state = dir.path().join("state");
     std::fs::create_dir_all(dir.path().join("install")).unwrap();
     let sleep = sleep_binary();
-    let ts = start(&sleep, &dir.path().join("install/opencode"));
-    let other = start(&sleep, &dir.path().join("install/opencode2"));
-    // The TS binary is reached through a symlink, as an installed `opencode` may be.
-    let link = dir.path().join("opencode");
-    std::os::unix::fs::symlink(dir.path().join("install/opencode"), &link).unwrap();
+    let ts = start(&sleep, &dir.path().join("install/ninecode"));
+    let other = start(&sleep, &dir.path().join("install/ninecode2"));
+    // The TS binary is reached through a symlink, as an installed `ninecode` may be.
+    let link = dir.path().join("ninecode");
+    std::os::unix::fs::symlink(dir.path().join("install/ninecode"), &link).unwrap();
     assert_eq!(process_executable(ts.0.id()), Some(std::fs::canonicalize(&link).unwrap()));
 
     let paths = Paths::from_vars(|name| match name {
@@ -96,12 +96,12 @@ async fn prefers_the_service_of_the_typescript_binary_over_a_newer_one() {
     assert_eq!(discover::discover_with(&transport, &paths, None, &missing).await.unwrap().channel, "v2");
 }
 
-// An upgrade renames a new `opencode` over the one a service runs: the service runs the old file, still reported at its
+// An upgrade renames a new `ninecode` over the one a service runs: the service runs the old file, still reported at its
 // path, and not the command's binary, so the client restarts it.
 #[test]
 fn a_process_does_not_run_the_binary_that_replaced_its_own() {
-    let dir = opencode_util::temp::tempdir().unwrap();
-    let path = dir.path().join("opencode");
+    let dir = ninecode_util::temp::tempdir().unwrap();
+    let path = dir.path().join("ninecode");
     let service = start(&sleep_binary(), &path);
     let command = TsCommand::new(&path);
     assert!(discover::runs(&command, service.0.id()));

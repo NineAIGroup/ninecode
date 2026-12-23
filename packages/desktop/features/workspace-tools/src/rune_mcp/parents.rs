@@ -7,8 +7,8 @@
 use std::collections::hash_map::Entry;
 use std::sync::{Arc, Mutex};
 
-use opencode_kit::model::{OptParentId, SessionInfo, SharedStr};
-use opencode_kit::servers::ServerKey;
+use ninecode_kit::model::{OptParentId, SessionInfo, SharedStr};
+use ninecode_kit::servers::ServerKey;
 use rustc_hash::{FxHashMap, FxHashSet};
 
 use super::{EndpointKey, RuneMcpHost};
@@ -457,7 +457,7 @@ pub(super) fn resolve_root<'a>(sid: &'a str, parents: &FxHashMap<&'a str, Option
 }
 
 pub(super) async fn fetch_chain(
-    server: &opencode_kit::client::Server,
+    server: &ninecode_kit::client::Server,
     sid: &str,
     cache: &Mutex<super::router::ParentCache>,
 ) {

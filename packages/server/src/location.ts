@@ -1,12 +1,12 @@
-import { FileSystem } from "@opencode/core/filesystem";
-import { Location } from "@opencode/core/location";
-import { LocationServiceMap } from "@opencode/core/location-service-map";
-import { AbsolutePath } from "@opencode/core/schema";
-import { Session } from "@opencode/core/session";
+import { FileSystem } from "@ninecode/core/filesystem";
+import { Location } from "@ninecode/core/location";
+import { LocationServiceMap } from "@ninecode/core/location-service-map";
+import { AbsolutePath } from "@ninecode/core/schema";
+import { Session } from "@ninecode/core/session";
 import {
   LocationNotFoundError,
   InvalidRequestError,
-} from "@opencode/protocol/errors";
+} from "@ninecode/protocol/errors";
 import { Effect, Layer, Schema } from "effect";
 import { HttpServerRequest } from "effect/http";
 import { HttpApiMiddleware } from "effect/http-api";
@@ -19,7 +19,7 @@ export type LocationServices = Layer.Success<
 export class LocationMiddleware extends HttpApiMiddleware.Service<
   LocationMiddleware,
   { provides: LocationServices }
->()("@opencode/HttpApiLocation", { error: [LocationNotFoundError] }) {}
+>()("@ninecode/HttpApiLocation", { error: [LocationNotFoundError] }) {}
 
 export function locationErrors<A, E, R>(effect: Effect.Effect<A, E, R>) {
   return effect.pipe(
@@ -77,8 +77,8 @@ export function requestRef(
   const query = new URL(request.url, "http://localhost").searchParams;
   const directory =
     query.get("location[directory]") ||
-    (request.headers["x-opencode-directory"]
-      ? decode(request.headers["x-opencode-directory"])
+    (request.headers["x-ninecode-directory"]
+      ? decode(request.headers["x-ninecode-directory"])
       : fallback);
   return Location.Ref.make({
     directory: AbsolutePath.make(directory),

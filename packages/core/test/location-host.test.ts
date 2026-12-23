@@ -1,17 +1,17 @@
 import { describe, expect } from "bun:test"
 import { Cause, Context, Deferred, Effect, Exit, Layer, Scope } from "effect"
-import { makeGlobalNode, Node } from "@opencode/util/effect/app-node"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Global } from "@opencode/util/global"
-import { Bus } from "@opencode/core/bus"
-import { CodeModeApi } from "@opencode/core/codemode/api"
-import { Database } from "@opencode/core/database/database"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Watcher } from "@opencode/core/filesystem/watcher"
-import { Instance } from "@opencode/core/instance"
-import { Location } from "@opencode/core/location"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { AbsolutePath } from "@opencode/core/schema"
+import { makeGlobalNode, Node } from "@ninecode/util/effect/app-node"
+import { LayerNode } from "@ninecode/util/effect/layer-node"
+import { Global } from "@ninecode/util/global"
+import { Bus } from "@ninecode/core/bus"
+import { CodeModeApi } from "@ninecode/core/codemode/api"
+import { Database } from "@ninecode/core/database/database"
+import { AppNodeBuilder } from "@ninecode/core/effect/app-node-builder"
+import { Watcher } from "@ninecode/core/filesystem/watcher"
+import { Instance } from "@ninecode/core/instance"
+import { Location } from "@ninecode/core/location"
+import { LocationServiceMap } from "@ninecode/core/location-service-map"
+import { AbsolutePath } from "@ninecode/core/schema"
 import { tempGlobalLayer } from "./fixture/global"
 import { offlineModels } from "./fixture/models"
 import { tmpdirScoped } from "./fixture/tmpdir"
@@ -97,7 +97,7 @@ describe("location host", () => {
           host: { tag: Node.tags.values.global, context: Context.empty() },
           replacements: [CodeModeApi.node.replace(Layer.succeed(CodeModeApi.Service, CodeModeApi.unavailable))],
         }),
-      ).toThrow("Cannot replace @opencode/CodeModeApi in a child graph")
+      ).toThrow("Cannot replace @ninecode/CodeModeApi in a child graph")
     }),
   )
 

@@ -2,7 +2,7 @@
 
 use std::cell::RefCell;
 
-use opencode_kit::model::ToolStatus;
+use ninecode_kit::model::ToolStatus;
 
 use crate::TimelineHost;
 use crate::tools::details::assistant_parts;
@@ -153,9 +153,9 @@ thread_local! {
     static TRANSIENT: RefCell<(usize, Option<TransientViewable>)> = const { RefCell::new((0, None)) };
 }
 
-fn is_viewable_execute(part: &opencode_kit::model::Part) -> Option<&str> {
+fn is_viewable_execute(part: &ninecode_kit::model::Part) -> Option<&str> {
     match part {
-        opencode_kit::model::Part::Tool(t)
+        ninecode_kit::model::Part::Tool(t)
             if t.name == "execute" && t.status != ToolStatus::Pending && t.payload.summary().input.has_code =>
         {
             Some(&t.id)
@@ -211,7 +211,7 @@ pub(in crate::tools) fn viewable_cache_bytes() -> usize {
 }
 
 /// Whether parent `execute` call `id` has finished streaming non-empty code (`canViewExecuteCode`,
-/// `packages/session-ui/src/timeline-next/tools/script.tsx:52-56`, `opencode#67515`).
+/// `packages/session-ui/src/timeline-next/tools/script.tsx:52-56`, `ninecode#67515`).
 /// Indexed once per `(source_id, session, transcript_version)` so groups with dozens of flattened
 /// Code Mode calls pay `O(1)` per lookup instead of `O(calls × messages)`.
 pub(in crate::tools) fn can_view_code<S: TimelineHost>(s: &S, session: &str, id: &str) -> bool {

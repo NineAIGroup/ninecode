@@ -1,9 +1,9 @@
-//! The OpenCode Go nameplate after a Go model's name in the composer (`Kimi K2.5 [GO] ⌄`), as the
+//! The NineCode Go nameplate after a Go model's name in the composer (`Kimi K2.5 [GO] ⌄`), as the
 //! Go Ignition prototype's resting badge: a 25 × 16.5 pt plate with a top-lit 0.75 pt rim round a
-//! two-tone fill, and the blocky GO (`opencode-go.svg`'s G, `logo.tsx`'s O) 8 pt tall with its
+//! two-tone fill, and the blocky GO (`ninecode-go.svg`'s G, `logo.tsx`'s O) 8 pt tall with its
 //! counters recessed at 28 %.
 
-use opencode_ui::palette::Pal;
+use ninecode_ui::palette::Pal;
 use rune::{Color, El, Icon, Shadow, el, icon};
 
 pub const W: f32 = 25.0;
@@ -23,7 +23,7 @@ pub const fn room(chevron: bool) -> f32 {
 /// with its 3.6 unit divided out), a one-unit gap, the O with its hole, then the recessed blocks
 /// under the G's shelf and in the O's lower counter. A 9-unit square view, GO centred in it.
 static GO: Icon = Icon {
-    name: "opencode-go-badge",
+    name: "ninecode-go-badge",
     view: 9.0,
     body: r#"<g transform="translate(0 2)"><path opacity="0.28" d="M1 2H2V3H3V4H1ZM6 2H8V4H6Z" fill="currentColor"/><path fill-rule="evenodd" d="M4 5H0V0H4V1H1V4H3V3H2V2H4ZM5 0H9V5H5ZM6 1V4H8V1Z" fill="currentColor"/></g>"#,
 };
@@ -39,9 +39,9 @@ fn rgb(hex: u32) -> Color {
     Color { r: ch(16), g: ch(8), b: ch(0), a: 1.0 }
 }
 
-/// Whether `provider` is OpenCode Go.
+/// Whether `provider` is NineCode Go.
 pub fn is_go(provider: &str) -> bool {
-    provider == "opencode-go"
+    provider == "ninecode-go"
 }
 
 /// The plate, pulled in to sit 1 before the button's `chevron` when it has one: titanium GO on a whisper of tint (dark) or graphite on porcelain with a 0.5 pt lift

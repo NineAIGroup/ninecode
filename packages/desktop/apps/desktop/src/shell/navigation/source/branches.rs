@@ -1,9 +1,9 @@
 //! Memoized active-server git branch directory collection for New navigation rows
-//! (`packages/app/src/shell/navigation/sidebar.tsx`, `opencode#69105`).
+//! (`packages/app/src/shell/navigation/sidebar.tsx`, `ninecode#69105`).
 
 use std::rc::{Rc, Weak};
 
-use opencode_kit::servers::ServerKey;
+use ninecode_kit::servers::ServerKey;
 
 use super::super::view_model::{ListView, Row};
 use crate::App;
@@ -17,7 +17,7 @@ pub(super) struct BranchSyncMark {
 
 /// Directories of rendered New navigation session rows on the active server that need git branches
 /// loaded when the active row layout displays `RowItem::Branch`
-/// (`packages/app/src/shell/navigation/sidebar.tsx`, `opencode#69105`).
+/// (`packages/app/src/shell/navigation/sidebar.tsx`, `ninecode#69105`).
 ///
 /// Stateful per-window memoization for `inbox_model::poll`: remembers the last synced
 /// `Weak<ListView>` + server/branches identity in `SessionCache`. On repeated polls of the same
@@ -26,7 +26,7 @@ pub(super) struct BranchSyncMark {
 /// so `inbox_model::poll` still calls `sync_branches` to drain landed results and retries without
 /// re-cloning every row directory.
 pub(crate) fn branch_dirs(s: &App) -> Vec<String> {
-    use opencode_feature_settings::row_layout::RowItem;
+    use ninecode_feature_settings::row_layout::RowItem;
     if !s.settings.new_navigation.recent_list() {
         return Vec::new();
     }

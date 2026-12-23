@@ -1,5 +1,5 @@
-import { InvalidRequestError } from "@opencode/protocol/errors"
-import { Space } from "@opencode/schema/space"
+import { InvalidRequestError } from "@ninecode/protocol/errors"
+import { Space } from "@ninecode/schema/space"
 import { Effect } from "effect"
 import { HttpApiSchema } from "effect/http-api"
 import { SpaceStore } from "../space-store"

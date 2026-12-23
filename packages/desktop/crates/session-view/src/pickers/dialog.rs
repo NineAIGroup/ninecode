@@ -13,12 +13,12 @@ use std::any::TypeId;
 use std::hash::{Hash, Hasher};
 use std::ops::Range;
 
-use opencode_kit::model::{effort_label, is_default_effort};
-use opencode_ui::palette::{Elevate as _, Pal};
-use opencode_ui::popover::{self as pop, LIST};
-use opencode_ui::style::UI;
+use ninecode_kit::model::{effort_label, is_default_effort};
+use ninecode_ui::palette::{Elevate as _, Pal};
+use ninecode_ui::popover::{self as pop, LIST};
+use ninecode_ui::style::UI;
 use rune::{El, Icon, Span, Spring, Transition, Tx, col, el, icon, rich, row, text};
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 use rustc_hash::FxHasher;
 
 use super::{FAVORITES, FREE, Item, Kind, ModelAction, PickerHost, WorkspaceRole, flyout, hover, workspace};
@@ -26,7 +26,7 @@ use super::{FAVORITES, FREE, Item, Kind, ModelAction, PickerHost, WorkspaceRole,
 /// `<Dialog size="large" fit>` (`select-dialog.tsx`): the large size, 32 short of a narrower window
 /// and 96 short of a shorter one (the scrim's padding). It fits its rows up to the size's
 /// height, its top edge where the full-height dialog's would be (`dialog.css:166-176`).
-const SIZE: opencode_ui::dialog::DialogSize = opencode_ui::dialog::DialogSize::Large;
+const SIZE: ninecode_ui::dialog::DialogSize = ninecode_ui::dialog::DialogSize::Large;
 /// `search-list-empty`: "No model results" in the middle of 120 pt.
 const EMPTY_H: f32 = 120.0;
 /// `model-dialog-variant`: the lit row's effort is at most 120 wide.
@@ -84,8 +84,8 @@ fn dialog<S: PickerHost>(s: &S, p: &Pal) -> El {
     let pk = s.pickers();
     let active_desc = flyout::active_option_key(s)
         .or_else(|| s.picker_active().map(|k| format!("option-{k}")));
-    let field = pop::search_field(p, "picker-search", &pk.search, opencode_i18n::t!("dialog.model.search.placeholder"))
-        .label_static(opencode_i18n::t!("dialog.model.search.placeholder"))
+    let field = pop::search_field(p, "picker-search", &pk.search, ninecode_i18n::t!("dialog.model.search.placeholder"))
+        .label_static(ninecode_i18n::t!("dialog.model.search.placeholder"))
         .active_descendant(active_desc.unwrap_or_default())
         .on_edit(|s: &mut S| &mut s.pickers_mut().search)
         .on_input_change(|s: &mut S, _: &mut Tx| s.pickers_mut().query_changed())
@@ -94,7 +94,7 @@ fn dialog<S: PickerHost>(s: &S, p: &Pal) -> El {
     col()
         .key("picker-model")
         .role("dialog")
-        .label_static(opencode_i18n::t!("dialog.model.select.title"))
+        .label_static(ninecode_i18n::t!("dialog.model.select.title"))
         .w_full()
         .shrink()
         .min_h(0.0)
@@ -183,7 +183,7 @@ fn list<S: PickerHost>(s: &S, p: &Pal) -> El {
     }
     if items.is_empty() {
         list.other(el().key("picker-empty").w_full().h(EMPTY_H).center().transition(Transition::none())
-            .child(text(opencode_i18n::t!("dialog.model.empty")).font(UI).color(p.muted)), EMPTY_H);
+            .child(text(ninecode_i18n::t!("dialog.model.empty")).font(UI).color(p.muted)), EMPTY_H);
     }
     list.slide(s.knobs(), p, &pk.search.text);
     list.on_scroll_offset(hover::watch_scroll(s));
@@ -212,12 +212,12 @@ fn memo_model_row<S: PickerHost>(
     let budget = s.model_budget(&item.key);
     let effort = lit.then(|| {
         let raw = s.model_effort(&item.key).unwrap_or_default();
-        if is_default_effort(&raw) { opencode_i18n::t!("common.default").to_owned() } else { effort_label(&raw) }
+        if is_default_effort(&raw) { ninecode_i18n::t!("common.default").to_owned() } else { effort_label(&raw) }
     });
     let mark = search_match(&item.label, query);
     let mut h = FxHasher::default();
     (TypeId::of::<S>(), p.theme, p.generation, p.dark, p.forced, p.readable).hash(&mut h);
-    (opencode_i18n::locale().id(), opencode_i18n::direction() as u8).hash(&mut h);
+    (ninecode_i18n::locale().id(), ninecode_i18n::direction() as u8).hash(&mut h);
     (item.key.as_str(), item.label.as_str(), item.group.as_str(), item.note.as_str(), item.free, item.latest).hash(&mut h);
     (lit, selected, starred, has_flyout).hash(&mut h);
     (
@@ -248,8 +248,8 @@ fn model_row<S: PickerHost>(s: &S, p: &Pal, item: &Item, inputs: ModelRowInputs)
         .child(name.key("label").font(UI).color(p.text).shrink().truncate())
         .children(starred.then(|| favorite_star(p)))
         .children((!item.note.is_empty()).then(|| text(item.note.clone()).key("note").font(UI).color(p.faint).shrink().truncate()))
-        .children(show_free_badge.then(|| pop::badge(p, opencode_i18n::t!("model.tag.free"))))
-        .children(item.latest.then(|| pop::badge(p, opencode_i18n::t!("model.tag.latest"))));
+        .children(show_free_badge.then(|| pop::badge(p, ninecode_i18n::t!("model.tag.free"))))
+        .children(item.latest.then(|| pop::badge(p, ninecode_i18n::t!("model.tag.latest"))));
     let variant = effort.as_ref().map(|label| {
         row().key("variant").shrink().min_w(0.0).max_w(VARIANT_W).center_y()
             .child(text(label.clone()).font(UI).color(p.muted).shrink().truncate())
@@ -259,16 +259,16 @@ fn model_row<S: PickerHost>(s: &S, p: &Pal, item: &Item, inputs: ModelRowInputs)
     // note, tags, and current effort in the row's accessible description.
     let mut desc_parts: Vec<&str> = Vec::new();
     if starred {
-        desc_parts.push(opencode_i18n::t!("rune.model.favorited"));
+        desc_parts.push(ninecode_i18n::t!("rune.model.favorited"));
     }
     if !item.note.is_empty() {
         desc_parts.push(&item.note);
     }
     if show_free_badge {
-        desc_parts.push(opencode_i18n::t!("model.tag.free"));
+        desc_parts.push(ninecode_i18n::t!("model.tag.free"));
     }
     if item.latest {
-        desc_parts.push(opencode_i18n::t!("model.tag.latest"));
+        desc_parts.push(ninecode_i18n::t!("model.tag.latest"));
     }
     if let Some(label) = effort.as_deref() {
         desc_parts.push(label);

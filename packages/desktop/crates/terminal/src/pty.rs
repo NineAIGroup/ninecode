@@ -1,5 +1,5 @@
 //! Off-main-thread terminal session worker (`TerminalSession`) and deterministic [`StreamHandle`].
-//! An OpenCode session terminal's worker lives in `persistent_pty.rs`.
+//! An NineCode session terminal's worker lives in `persistent_pty.rs`.
 //!
 //! Every worker sleeps until it has something to do: a stream's worker on its channel, a
 //! persistent PTY's on its socket and channel together (`inbox.rs`). Neither wakes on a timer
@@ -14,7 +14,7 @@ use std::sync::{Arc, Mutex as StdMutex, MutexGuard, PoisonError, TryLockError};
 use std::time::Duration;
 use rune_core::time::Instant;
 
-use opencode_kit::client::Server;
+use ninecode_kit::client::Server;
 use rune_core::Waker;
 
 use crate::compress::{self, Compress};
@@ -29,10 +29,10 @@ use crate::pty_worker::run_stream_worker;
 use crate::theme::TerminalTheme;
 use crate::types::{KeyInput, MouseInput, MouseKind, ScrollOp, SelectionOp, TerminalSnapshot, VtEvent};
 
-/// Matches official OpenCode's `persistedScrollbackRows` (`packages/gui-plugins/src/terminal/terminal.tsx`).
+/// Matches official NineCode's `persistedScrollbackRows` (`packages/gui-plugins/src/terminal/terminal.tsx`).
 pub const MAX_PERSIST_SCROLLBACK: usize = 2_000;
 /// Default scrollback lines retained per terminal (`TerminalConfig::scrollback_lines`).
-/// Desktop matches official OpenCode's `scrollback: 10_000`
+/// Desktop matches official NineCode's `scrollback: 10_000`
 /// (`packages/gui-plugins/src/terminal/terminal.tsx`); `wasm32` caps at `2_000` lines because
 /// browser linear memory cannot reclaim idle scrollback pages (`compress.rs`), saving ~5–8 MiB
 /// per terminal tab on mobile/web.
@@ -237,7 +237,7 @@ impl StreamHandle {
     }
 }
 
-/// Lightweight `Send` handle so background save threads (`opencode-saves`) can snapshot a
+/// Lightweight `Send` handle so background save threads (`ninecode-saves`) can snapshot a
 /// terminal's 2,000-row VT buffer without blocking the UI thread or holding `TerminalSession` alive.
 #[derive(Clone)]
 pub struct SessionPersistHandle {
@@ -299,7 +299,7 @@ impl TerminalSession {
         Ok((Self { shared, inbox: inbox.clone() }, StreamHandle { inbox }))
     }
 
-    /// Attaches to an OpenCode session terminal (`persistent_pty.rs`): restores its screen from
+    /// Attaches to an NineCode session terminal (`persistent_pty.rs`): restores its screen from
     /// the server's snapshot, then streams it. An observer watches without taking control.
     pub fn spawn_persistent_pty(
         server: Server,

@@ -4,11 +4,11 @@ import {
   parseThemeDocument,
   type ThemeDocument,
   type ModeDefinition,
-} from "@opencode/theme/tui"
+} from "@ninecode/theme/tui"
 import { resolveThemeColors } from "./resolve"
 import { DEFAULT_THEMES, type Theme, type ThemeV1Json } from "./v1"
-import opencodeClassic from "./assets/v2/opencode-classic.json" with { type: "json" }
-import opencode from "./assets/v2/opencode.json" with { type: "json" }
+import ninecodeClassic from "./assets/v2/ninecode-classic.json" with { type: "json" }
+import ninecode from "./assets/v2/ninecode.json" with { type: "json" }
 
 export { DEFAULT_THEMES, type Theme, type ThemeV1Json } from "./v1"
 
@@ -22,32 +22,32 @@ type BothModes = ThemeDocument & {
   readonly light: ModeDefinition
   readonly dark: ModeDefinition
 }
-let opencodeTheme: BothModes | undefined
-let opencodeClassicTheme: BothModes | undefined
+let ninecodeTheme: BothModes | undefined
+let ninecodeClassicTheme: BothModes | undefined
 
-/** The default "opencode" theme. */
-export function getOpenCodeTheme() {
-  opencodeTheme ??= parseThemeDocument(opencode, "opencode") as BothModes
-  return opencodeTheme
+/** The default "ninecode" theme. */
+export function getNineCodeTheme() {
+  ninecodeTheme ??= parseThemeDocument(ninecode, "ninecode") as BothModes
+  return ninecodeTheme
 }
 
-/** The previous "opencode" theme, offered as "opencode-classic". */
-export function getOpenCodeClassicTheme() {
-  opencodeClassicTheme ??= parseThemeDocument(opencodeClassic, "opencode-classic") as BothModes
-  return opencodeClassicTheme
+/** The previous "ninecode" theme, offered as "ninecode-classic". */
+export function getNineCodeClassicTheme() {
+  ninecodeClassicTheme ??= parseThemeDocument(ninecodeClassic, "ninecode-classic") as BothModes
+  return ninecodeClassicTheme
 }
 
 function listThemes(): Record<string, ThemeDocumentSource> {
   // Priority: defaults < custom files < generated system.
   const themes: Record<string, ThemeDocumentSource> = {
     ...DEFAULT_THEMES,
-    opencode: getOpenCodeTheme(),
-    "opencode-classic": getOpenCodeClassicTheme(),
+    ninecode: getNineCodeTheme(),
+    "ninecode-classic": getNineCodeClassicTheme(),
     ...customThemes,
   }
   return {
     ...themes,
-    system: systemTheme ?? themes.system ?? themes.opencode,
+    system: systemTheme ?? themes.system ?? themes.ninecode,
   }
 }
 

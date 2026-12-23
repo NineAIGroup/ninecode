@@ -28,7 +28,7 @@ struct LastFaultInfo {
     version: Option<String>,
 }
 
-/// Builds the anonymized `opencode.export.crash.v1` JSON payload for `Export Logs`.
+/// Builds the anonymized `ninecode.export.crash.v1` JSON payload for `Export Logs`.
 pub(super) fn build_crash_json(
     previous_in_memory: Option<Previous>,
     iso: &str,
@@ -41,7 +41,7 @@ pub(super) fn build_crash_json(
         let arr: [u8; RECORD_BYTES] = bytes.as_slice().try_into().ok()?;
         last_exit::decode_record(&arr, false).map(|(p, _)| p)
     };
-    let holds = opencode_storage::holds_profile();
+    let holds = ninecode_storage::holds_profile();
     let holds_profile = holds == Some(true);
     let (source, previous) = match previous_in_memory {
         Some(prev) => ("in_memory", Some(prev)),
@@ -119,7 +119,7 @@ pub(super) fn build_crash_json(
         (kind, Value::Null, record)
     };
     json!({
-        "schema": "opencode.export.crash.v1",
+        "schema": "ninecode.export.crash.v1",
         "capturedAt": iso,
         "version": crate::updater::build_version(),
         "channel": crate::updater::build_channel(),
@@ -160,12 +160,12 @@ fn inspect_last_fault(logs_dir: Option<&Path>) -> Option<LastFaultInfo> {
     Some(LastFaultInfo { modified_at, bytes, version })
 }
 
-/// Parses the validated build version from a `last-fault.txt` header line (`opencode-rune <ver>:`).
+/// Parses the validated build version from a `last-fault.txt` header line (`ninecode-rune <ver>:`).
 fn read_last_fault_version(file: File) -> Option<String> {
     let mut buf = Vec::new();
     file.take(LAST_FAULT_PROBE_BYTES).read_to_end(&mut buf).ok()?;
     let line_end = buf.iter().position(|&b| b == b'\n' || b == b'\r').unwrap_or(buf.len());
-    let rest = buf[..line_end].strip_prefix(b"opencode-rune ")?;
+    let rest = buf[..line_end].strip_prefix(b"ninecode-rune ")?;
     let colon = rest.iter().position(|&b| b == b':')?;
     let before_colon = &rest[..colon];
     let token_end =

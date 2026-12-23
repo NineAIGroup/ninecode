@@ -6,8 +6,8 @@ use std::cell::{Cell, RefCell};
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::sync::Arc;
 
-use opencode_kit::model::{Project, SessionInfo};
-use opencode_kit::servers::ServerKey;
+use ninecode_kit::model::{Project, SessionInfo};
+use ninecode_kit::servers::ServerKey;
 use rune::Tracked;
 use rustc_hash::FxHashMap;
 
@@ -91,7 +91,7 @@ impl CoreServerStamp {
             new_worktree: slot(s, &crate::new_worktree::NEW_WORKTREE),
             permission_sent: slot(s, &crate::permission::PERMISSION_SENT),
             menus: slot(s, &crate::session_menu::MENUS),
-            project_sandboxes_ver: opencode_kit::model::project_sandboxes_version(),
+            project_sandboxes_ver: ninecode_kit::model::project_sandboxes_version(),
             unread_gen: crate::session_menu::unread::current_generation(),
         }
     }
@@ -126,7 +126,7 @@ impl Stamps {
 pub(crate) fn cell<T>(t: &Tracked<T>) -> CellVer { (Tracked::id(t), Tracked::version(t)) }
 
 #[inline]
-fn slot<T: 'static>(s: &App, id: &'static opencode_kernel::Slot<T>) -> CellVer {
+fn slot<T: 'static>(s: &App, id: &'static ninecode_kernel::Slot<T>) -> CellVer {
     (s.kernel.slots.cell_id(id), s.kernel.slots.version(id))
 }
 
@@ -161,7 +161,7 @@ pub(super) fn is_parked_stale(
             new_worktree: slot(s, &crate::new_worktree::NEW_WORKTREE),
             permission_sent: slot(s, &crate::permission::PERMISSION_SENT),
             menus: slot(s, &crate::session_menu::MENUS),
-            project_sandboxes_ver: opencode_kit::model::project_sandboxes_version(),
+            project_sandboxes_ver: ninecode_kit::model::project_sandboxes_version(),
             unread_gen: crate::session_menu::unread::current_generation(),
         },
         synced: cells.synced,
@@ -422,7 +422,7 @@ pub(crate) enum LinkStatusKind {
 /// Classifies the active server's `Link` state without subscribing to monotonic `s.checkout.state`,
 /// returning `None` when no header connection status should show.
 pub(crate) fn active_link_status_kind(s: &App) -> Option<LinkStatusKind> {
-    use opencode_kit::servers::link::Link;
+    use ninecode_kit::servers::link::Link;
     let key = s.checkout.active_untracked();
     match crate::reconnect::link_of(s, key.as_str()) {
         Link::SignedOut => Some(LinkStatusKind::SignedOut),

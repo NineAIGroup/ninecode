@@ -1,9 +1,9 @@
-//! Detects when the adopted shared local OpenCode background service (`service.json` /
+//! Detects when the adopted shared local NineCode background service (`service.json` /
 //! `/api/info`) runs a different version than the app's bundled CLI, and drives a non-spammy,
 //! deduplicated per-window toast with a direct "Restart local server" action.
 //!
 //! Two explicit state machines separate process-wide service observations ([`GlobalState`]) from
-//! per-window toast presentation ([`WindowState`]), stored in `opencode_kernel::StateSlots`
+//! per-window toast presentation ([`WindowState`]), stored in `ninecode_kernel::StateSlots`
 //! ([`VERSION_NOTICE`]) with zero fields added to `crate::App`.
 
 #![forbid(unsafe_code)]
@@ -12,8 +12,8 @@ use std::cell::RefCell;
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicU64, Ordering};
 
-use opencode_i18n::t;
-use opencode_kit::servers::ServerKey;
+use ninecode_i18n::t;
+use ninecode_kit::servers::ServerKey;
 use rune::{LiveRegion, Tx};
 
 use crate::App;
@@ -82,7 +82,7 @@ fn same_adopted(a: &AdoptedService, b: &AdoptedService) -> bool {
 }
 
 /// Canonical internal error returned when a user-triggered restart finds no bundled CLI.
-pub(super) const ERR_NO_BUNDLED: &str = "No bundled OpenCode CLI is available to restart.";
+pub(super) const ERR_NO_BUNDLED: &str = "No bundled NineCode CLI is available to restart.";
 
 /// Typed restart failure mapped onto localized toast descriptions at render time.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -358,8 +358,8 @@ pub(crate) struct WindowNotice {
 }
 
 /// Per-window kernel state slot registered in `crate::kernel` (zero fields on `App`).
-pub(crate) static VERSION_NOTICE: opencode_kernel::Slot<RefCell<WindowNotice>> =
-    opencode_kernel::Slot::new();
+pub(crate) static VERSION_NOTICE: ninecode_kernel::Slot<RefCell<WindowNotice>> =
+    ninecode_kernel::Slot::new();
 
 enum WindowEvent<'a> {
     Sync(&'a GlobalState),
@@ -603,7 +603,7 @@ fn mismatch_entry(adopted: &AdoptedService, bundled: &str, phase: &MismatchPhase
                 )
             };
             Entry {
-                icon: Some(&rune_theme_opencode::icons::CIRCLE_EXCLAMATION),
+                icon: Some(&rune_theme_ninecode::icons::CIRCLE_EXCLAMATION),
                 buttons: vec![restart_button()],
                 ..Entry::new(t!("rune.sidecar.versionMismatch.title"), Some(description), true)
             }
@@ -618,7 +618,7 @@ fn mismatch_entry(adopted: &AdoptedService, bundled: &str, phase: &MismatchPhase
         MismatchPhase::Failed { error } => {
             let description = restart_error_description(error);
             Entry {
-                icon: Some(&rune_theme_opencode::icons::CIRCLE_EXCLAMATION),
+                icon: Some(&rune_theme_ninecode::icons::CIRCLE_EXCLAMATION),
                 buttons: vec![restart_button()],
                 ..Entry::new(t!("rune.sidecar.restartFailed.title"), Some(description), true)
             }
@@ -629,7 +629,7 @@ fn mismatch_entry(adopted: &AdoptedService, bundled: &str, phase: &MismatchPhase
 fn restarted_entry(version: &str) -> Entry {
     let description = t!("rune.sidecar.restarted.description", version = version);
     Entry {
-        icon: Some(&rune_theme_opencode::icons::CIRCLE_CHECK),
+        icon: Some(&rune_theme_ninecode::icons::CIRCLE_CHECK),
         ..Entry::new(t!("rune.sidecar.restarted.title"), Some(description), false)
     }
 }
@@ -699,7 +699,7 @@ fn sync_window(s: &mut App, tx: &mut Tx, global: &GlobalState, generation: u64) 
                 record_status(s, &entry);
                 let _ = status_toast::show(s, entry, Some(status_toast::DURATION));
             }
-            opencode_kit::client::Server::wake_reconnects();
+            ninecode_kit::client::Server::wake_reconnects();
             crate::servers::health::nudge(s, &ServerKey::sidecar(), tx);
             tx.animated();
         }

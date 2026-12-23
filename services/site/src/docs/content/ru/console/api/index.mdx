@@ -1,29 +1,29 @@
 ---
 title: "Обзор API"
-description: "Аутентифицируйтесь в API OpenCode Console с помощью личных API-ключей или ключей сервисных аккаунтов и задавайте, что может делать каждый ключ."
+description: "Аутентифицируйтесь в API NineCode Console с помощью личных API-ключей или ключей сервисных аккаунтов и задавайте, что может делать каждый ключ."
 ---
 
 API Console позволяет скриптам и интеграциям вызывать модели, экспортировать статистику использования и управлять
 участниками рабочего пространства, тегами, ролями и приглашениями. Каждый запрос аутентифицируется API-ключом.
 
 ```bash
-curl --fail-with-body "https://opencode.ai/inference/v1/models" \
+curl --fail-with-body "https://ninecode.ai/inference/v1/models" \
   --header "Authorization: Bearer oc_sk_..."
 ```
 
 | API                                                     | Эндпоинты                                                                                                                      |
 | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| [Модели](/console/api/models)                           | `https://opencode.ai/console/api/v1/models`                                                                                    |
-| [Инференс](/console/api/inference)                      | `https://opencode.ai/inference/...`                                                                                            |
-| [Responses WebSocket](/console/api/responses-websocket) | OpenCode Models `wss://opencode.ai/inference/openai/v1/responses`<br />Go `wss://opencode.ai/inference/go/openai/v1/responses` |
+| [Модели](/console/api/models)                           | `https://ninecode.ai/console/api/v1/models`                                                                                    |
+| [Инференс](/console/api/inference)                      | `https://ninecode.ai/inference/...`                                                                                            |
+| [Responses WebSocket](/console/api/responses-websocket) | NineCode Models `wss://ninecode.ai/inference/openai/v1/responses`<br />Go `wss://ninecode.ai/inference/go/openai/v1/responses` |
 | [Изображения](/console/api/images)                      | Нативные API провайдеров                                                                                                       |
 | [Видео](/console/api/videos)                            | Нативные API провайдеров                                                                                                       |
-| [Пакетная обработка](/console/api/batches)              | `https://opencode.ai/inference/v1/batches`                                                                                     |
-| [AI SDK](/console/api/ai-sdk)                           | `@opencode/ai-sdk-provider`                                                                                                    |
-| [Провайдеры](/console/api/providers)                    | `https://opencode.ai/inference/custom/...`                                                                                     |
-| [Экспорт использования](/console/api/usage-export)      | `https://opencode.ai/console/api/v2/usage/export`                                                                              |
-| [Политики бюджета](/console/api/budget-policies) | `https://opencode.ai/console/api/v2/budget-policies` |
-| [Управление](/console/api/management)                   | `https://opencode.ai/console/api/v2/...`                                                                                       |
+| [Пакетная обработка](/console/api/batches)              | `https://ninecode.ai/inference/v1/batches`                                                                                     |
+| [AI SDK](/console/api/ai-sdk)                           | `@ninecode/ai-sdk-provider`                                                                                                    |
+| [Провайдеры](/console/api/providers)                    | `https://ninecode.ai/inference/custom/...`                                                                                     |
+| [Экспорт использования](/console/api/usage-export)      | `https://ninecode.ai/console/api/v2/usage/export`                                                                              |
+| [Политики бюджета](/console/api/budget-policies) | `https://ninecode.ai/console/api/v2/budget-policies` |
+| [Управление](/console/api/management)                   | `https://ninecode.ai/console/api/v2/...`                                                                                       |
 
 ## Обнаружение
 
@@ -31,9 +31,9 @@ curl --fail-with-body "https://opencode.ai/inference/v1/models" \
 
 | URL                                               | Что возвращает                                                                                                      |
 | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `https://opencode.ai/console/api/v2`              | JSON-индекс всех эндпоинтов, доступных ключу, с его `access` и `conditional_access`, а также `links` развёртывания. |
-| `https://opencode.ai/console/api/v2/llms.txt`     | Справочник для агентов в Markdown, доступный также по адресу `https://opencode.ai/console/llms.txt`.                |
-| `https://opencode.ai/console/api/v2/openapi.json` | Документ OpenAPI 3.1.                                                                                               |
+| `https://ninecode.ai/console/api/v2`              | JSON-индекс всех эндпоинтов, доступных ключу, с его `access` и `conditional_access`, а также `links` развёртывания. |
+| `https://ninecode.ai/console/api/v2/llms.txt`     | Справочник для агентов в Markdown, доступный также по адресу `https://ninecode.ai/console/llms.txt`.                |
+| `https://ninecode.ai/console/api/v2/openapi.json` | Документ OpenAPI 3.1.                                                                                               |
 
 Индекс и документ OpenAPI указывают, какой доступ нужен ключу для каждой операции: `access` в индексе
 и `x-required-access` в документе. Область, которая нужна операции только в некоторых запросах, имеет

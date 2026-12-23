@@ -1,4 +1,4 @@
-//! Execute: flat `Execute` block under `full_codemode` (`anomalyco/opencode#66509`, `#67434`,
+//! Execute: flat `Execute` block under `full_codemode` (`anomalyco/ninecode#66509`, `#67434`,
 //! `tool-renderer.tsx:2110-2460`, `message-part.css:1213-1240`, `timeline-next.css:71-81`) and
 //! shared helpers for `ScriptTool` (`tools/codemode.rs`), `ExecuteDetails` (`tools/details.rs`),
 //! and script change output rows (`tools/script.rs`).
@@ -13,8 +13,8 @@ pub(super) use viewable::{can_view_code, forget_viewable_sessions, viewable_cach
 
 use std::borrow::Cow;
 
-use opencode_kit::json::lenient::{KeyStr, map_visitor};
-use opencode_kit::model::ToolStatus;
+use ninecode_kit::json::lenient::{KeyStr, map_visitor};
+use ninecode_kit::model::ToolStatus;
 use rune::{El, Tx, col, el, icon, row, text};
 use serde_json::{Value, value::RawValue};
 
@@ -26,7 +26,7 @@ use crate::palette::Pal;
 use crate::style::{INSTANT, TOOL_CODE, UI, readable};
 
 /// `--execute-line-trim`: `(var(--line-height-base) - var(--line-height-compact)) / 2`
-/// = `(20 - 16) / 2 = 2 pt` (`timeline-next.css:74-77`, `opencode#67434`).
+/// = `(20 - 16) / 2 = 2 pt` (`timeline-next.css:74-77`, `ninecode#67434`).
 const LINE_TRIM: f32 = 2.0;
 
 fn clean_script_output_cow(raw: &str) -> Cow<'_, str> {
@@ -130,7 +130,7 @@ pub(super) fn shows_flat_body(c: &Call, after_changes: bool) -> bool {
 }
 
 /// Flat `Execute` block used in the New timeline when `full_codemode` is enabled
-/// (`tool-display.tsx:84`, `tool-renderer.tsx:2155-2167`, `opencode#67434`): static muted
+/// (`tool-display.tsx:84`, `tool-renderer.tsx:2155-2167`, `ninecode#67434`): static muted
 /// title locked open over flush-left calls in the UI sans face, with `Output` moving after the
 /// script's file changes when `after_changes` is true.
 pub fn execute<S: TimelineHost>(s: &S, p: &Pal, cx: Ctx, c: &Call, after_changes: bool) -> El {
@@ -140,8 +140,8 @@ pub fn execute<S: TimelineHost>(s: &S, p: &Pal, cx: Ctx, c: &Call, after_changes
     let opens = any_calls || error.is_some() || output_here;
     let mut d = Display::of(s, cx, c, opens);
     d.fold = if opens { Fold::Expanded } else { Fold::Collapsed };
-    let tag = error.as_ref().map(|_| (opencode_i18n::t!("ui.toolErrorCard.failed").to_owned(), true));
-    let t = Trigger { title: opencode_i18n::t!("ui.tool.execute").into(), compact: true, tag, ..Default::default() };
+    let tag = error.as_ref().map(|_| (ninecode_i18n::t!("ui.toolErrorCard.failed").to_owned(), true));
+    let t = Trigger { title: ninecode_i18n::t!("ui.tool.execute").into(), compact: true, tag, ..Default::default() };
     let has_code = c.summary().input.has_code;
     let view_code = (has_code && *c.status != ToolStatus::Pending).then(|| view_code_button::<S>(p, cx.session, c.id).ml(4.0));
     let line = trigger(s, p, cx, c, d, t, Press::None, view_code);
@@ -210,7 +210,7 @@ fn calls_key(id: &str) -> String {
 }
 
 fn more_button<S: TimelineHost>(p: &Pal, id: &str, press: usize, hidden: usize) -> El {
-    let label = opencode_i18n::plural!("ui.common.moreCount", hidden);
+    let label = ninecode_i18n::plural!("ui.common.moreCount", hidden);
     let reveal = crate::disclosure::toggle::<S>(sub_key(id, format!("more-{press}")), format!("tool-{id}"));
     let (list, last) = (calls_key(id), hidden <= CALLS_REVEALED);
     row()
@@ -235,7 +235,7 @@ fn more_button<S: TimelineHost>(p: &Pal, id: &str, press: usize, hidden: usize) 
 pub fn error(c: &Call) -> Option<String> {
     c.script_failed().then(|| {
         crate::turns::codemode::script_runtime_error_payload(c.status, c.payload)
-            .unwrap_or_else(|| opencode_i18n::t!("ui.toolErrorCard.failed").to_owned())
+            .unwrap_or_else(|| ninecode_i18n::t!("ui.toolErrorCard.failed").to_owned())
     })
 }
 
@@ -268,7 +268,7 @@ fn format_raw_input_value(raw: &str) -> String {
 }
 
 fn chevron(p: &Pal, open: bool) -> El {
-    let glyph = if open { &rune_theme_opencode::icons::CHEVRON_DOWN } else { &rune_theme_opencode::icons::CHEVRON_RIGHT };
+    let glyph = if open { &rune_theme_ninecode::icons::CHEVRON_DOWN } else { &rune_theme_ninecode::icons::CHEVRON_RIGHT };
     icon(glyph, 12.0).color(p.icon_muted).group_color(p.text)
 }
 
@@ -303,7 +303,7 @@ fn call_row<S: TimelineHost>(s: &S, p: &Pal, cx: Ctx, c: &Call, n: usize, fc: &F
     };
     let mut line = row().key(format!("call-{n}")).w_full().gap(6.0).center_y().child(shown.key("name"));
     if fc.failed {
-        let warn = icon(&rune_theme_opencode::icons::OUTLINE_HEXAGONAL_WARNING, 14.0).color(p.danger).offset(0.0, 1.0);
+        let warn = icon(&rune_theme_ninecode::icons::OUTLINE_HEXAGONAL_WARNING, 14.0).color(p.danger).offset(0.0, 1.0);
         line = line.child(el().key("warn").w(14.0).center().child(warn));
     }
     if !open && let Some(sum) = fc.args_summary.as_deref() {
@@ -371,8 +371,8 @@ pub(super) fn output_row_header<S: TimelineHost>(p: &Pal, id: &str, lines: usize
     let name_font = if flat { UI.lh(20.0) } else { TOOL_CODE };
     let name_color = if flat { p.muted } else { p.text };
     line = line
-        .child(text(opencode_i18n::t!("ui.tool.execute.output")).key("name").font(name_font).color(name_color))
-        .child(text(opencode_i18n::plural!("ui.tool.execute.lines", lines)).key("args").font(TOOL_CODE).color(p.muted).group_color(p.text));
+        .child(text(ninecode_i18n::t!("ui.tool.execute.output")).key("name").font(name_font).color(name_color))
+        .child(text(ninecode_i18n::plural!("ui.tool.execute.lines", lines)).key("args").font(TOOL_CODE).color(p.muted).group_color(p.text));
     col().key(if flat { format!("script-output-{id}") } else { "output-item".into() }).w_full().child(line)
 }
 
@@ -418,8 +418,8 @@ pub(super) fn view_code_button<S: TimelineHost>(p: &Pal, session: &str, id: &str
         row()
             .key("view-code")
             .role("button")
-            .label_static(opencode_i18n::t!("ui.tool.execute.viewCode"))
-            .help(opencode_i18n::t!("ui.tool.execute.viewCode"))
+            .label_static(ninecode_i18n::t!("ui.tool.execute.viewCode"))
+            .help(ninecode_i18n::t!("ui.tool.execute.viewCode"))
             .help_above()
             .size(20.0, 20.0)
             .center()
@@ -433,6 +433,6 @@ pub(super) fn view_code_button<S: TimelineHost>(p: &Pal, session: &str, id: &str
                 expanded.retain(|k| !k.starts_with("execute-details:"));
                 expanded.insert(open.clone());
             })
-            .child(icon(&rune_theme_opencode::icons::CODE_SLASH, 14.0).color(p.text)),
+            .child(icon(&rune_theme_ninecode::icons::CODE_SLASH, 14.0).color(p.text)),
     )
 }

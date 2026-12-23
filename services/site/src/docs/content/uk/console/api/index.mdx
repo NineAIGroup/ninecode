@@ -1,29 +1,29 @@
 ---
 title: "Огляд API"
-description: "Автентифікуйтеся в API OpenCode Console за допомогою особистих API-ключів або ключів сервісних облікових записів і визначайте, що може робити кожен ключ."
+description: "Автентифікуйтеся в API NineCode Console за допомогою особистих API-ключів або ключів сервісних облікових записів і визначайте, що може робити кожен ключ."
 ---
 
 API Console дозволяє вашим скриптам та інтеграціям викликати моделі, експортувати використання й керувати учасниками
 робочого простору, тегами, ролями й запрошеннями. Кожен запит автентифікується API-ключем.
 
 ```bash
-curl --fail-with-body "https://opencode.ai/inference/v1/models" \
+curl --fail-with-body "https://ninecode.ai/inference/v1/models" \
   --header "Authorization: Bearer oc_sk_..."
 ```
 
 | API                                                     | Ендпоінти                                         |
 | ------------------------------------------------------- | ------------------------------------------------- |
-| [Моделі](/console/api/models)                           | `https://opencode.ai/console/api/v1/models`       |
-| [Інференс](/console/api/inference)                      | `https://opencode.ai/inference/...`               |
-| [Responses WebSocket](/console/api/responses-websocket) | OpenCode Models `wss://opencode.ai/inference/openai/v1/responses`<br />Go `wss://opencode.ai/inference/go/openai/v1/responses` |
+| [Моделі](/console/api/models)                           | `https://ninecode.ai/console/api/v1/models`       |
+| [Інференс](/console/api/inference)                      | `https://ninecode.ai/inference/...`               |
+| [Responses WebSocket](/console/api/responses-websocket) | NineCode Models `wss://ninecode.ai/inference/openai/v1/responses`<br />Go `wss://ninecode.ai/inference/go/openai/v1/responses` |
 | [Зображення](/console/api/images)                       | Рідні API відповідного провайдера                 |
 | [Відео](/console/api/videos)                            | Рідні API відповідного провайдера                 |
-| [Пакети](/console/api/batches)                          | `https://opencode.ai/inference/v1/batches`        |
-| [AI SDK](/console/api/ai-sdk)                           | `@opencode/ai-sdk-provider`                       |
-| [Провайдери](/console/api/providers)                    | `https://opencode.ai/inference/custom/...`        |
-| [Експорт використання](/console/api/usage-export)       | `https://opencode.ai/console/api/v2/usage/export` |
-| [Політики бюджету](/console/api/budget-policies) | `https://opencode.ai/console/api/v2/budget-policies` |
-| [Керування](/console/api/management)                    | `https://opencode.ai/console/api/v2/...`          |
+| [Пакети](/console/api/batches)                          | `https://ninecode.ai/inference/v1/batches`        |
+| [AI SDK](/console/api/ai-sdk)                           | `@ninecode/ai-sdk-provider`                       |
+| [Провайдери](/console/api/providers)                    | `https://ninecode.ai/inference/custom/...`        |
+| [Експорт використання](/console/api/usage-export)       | `https://ninecode.ai/console/api/v2/usage/export` |
+| [Політики бюджету](/console/api/budget-policies) | `https://ninecode.ai/console/api/v2/budget-policies` |
+| [Керування](/console/api/management)                    | `https://ninecode.ai/console/api/v2/...`          |
 
 ## Виявлення
 
@@ -31,9 +31,9 @@ curl --fail-with-body "https://opencode.ai/inference/v1/models" \
 
 | URL                                               | Що повертає                                                                                                                  |
 | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `https://opencode.ai/console/api/v2`              | Індекс JSON кожного ендпоінта, до якого може звернутися ключ, із його `access` і `conditional_access` та `links` розгортання. |
-| `https://opencode.ai/console/api/v2/llms.txt`     | Довідка для агентів у форматі Markdown, також доступна на `https://opencode.ai/console/llms.txt`.                             |
-| `https://opencode.ai/console/api/v2/openapi.json` | Документ OpenAPI 3.1.                                                                                                        |
+| `https://ninecode.ai/console/api/v2`              | Індекс JSON кожного ендпоінта, до якого може звернутися ключ, із його `access` і `conditional_access` та `links` розгортання. |
+| `https://ninecode.ai/console/api/v2/llms.txt`     | Довідка для агентів у форматі Markdown, також доступна на `https://ninecode.ai/console/llms.txt`.                             |
+| `https://ninecode.ai/console/api/v2/openapi.json` | Документ OpenAPI 3.1.                                                                                                        |
 
 Індекс і документ OpenAPI вказують, що має мати ключ для кожної операції: `access` в індексі та `x-required-access` у
 документі. Область дії, потрібна операції лише в деяких запитах, має `conditional_access` в індексі та

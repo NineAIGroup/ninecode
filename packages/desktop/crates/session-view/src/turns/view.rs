@@ -23,7 +23,7 @@ use crate::palette::Pal;
 /// Between an open group's label and its first step, and between items inside an open group:
 /// 16 from text to text (`--tool-content-gap: var(--timeline-gap-s)`,
 /// `context-tool-group-list { gap: var(--timeline-gap-s) }`, `timeline-next.css:416,426-427,475-486`,
-/// `opencode#67760`).
+/// `ninecode#67760`).
 const GROUP_GAP: f32 = crate::timeline::rhythm::S;
 const STEP_INSET: f32 = 14.0;
 /// A 28 pt trigger's empty vertical overhang on each side of its 16 pt line
@@ -144,7 +144,7 @@ pub(crate) fn planned_group<S: TimelineHost>(
     session: &str,
     key: &str,
     plan: &Rc<GroupPlan>,
-    messages: &[opencode_kit::model::Message],
+    messages: &[ninecode_kit::model::Message],
     turn: std::ops::Range<usize>,
     live: bool,
     fade: f32,
@@ -571,7 +571,7 @@ fn step_item<S: TimelineHost>(
                 Some(rkey),
             )
         }),
-        // No vertical padding on grouped notices (`timeline-next/row.tsx:1066`, `opencode#67760`).
+        // No vertical padding on grouped notices (`timeline-next/row.tsx:1066`, `ninecode#67760`).
         Step::Notice(n) => with_key(format_args!("notice-{}", n.id), |k| {
             col()
                 .key(k)

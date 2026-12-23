@@ -5,7 +5,7 @@ mod slot;
 
 use std::rc::Rc;
 
-use opencode_ui::palette::Pal;
+use ninecode_ui::palette::Pal;
 use rune::{Cx, El, Tx, el};
 
 use self::frame::{

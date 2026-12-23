@@ -1,28 +1,28 @@
 ---
 title: "Visão geral da API"
-description: "Autentique-se na API do OpenCode Console com chaves de API pessoais ou chaves de conta de serviço, e limite o que cada chave pode fazer."
+description: "Autentique-se na API do NineCode Console com chaves de API pessoais ou chaves de conta de serviço, e limite o que cada chave pode fazer."
 ---
 
 A API do Console permite que seus scripts e integrações chamem modelos, exportem dados de uso e gerenciem membros, tags, funções e convites do espaço de trabalho. Toda requisição se autentica com uma chave de API.
 
 ```bash
-curl --fail-with-body "https://opencode.ai/inference/v1/models" \
+curl --fail-with-body "https://ninecode.ai/inference/v1/models" \
   --header "Authorization: Bearer oc_sk_..."
 ```
 
 | API | Endpoints |
 | --- | --- |
-| [Modelos](/console/api/models) | `https://opencode.ai/console/api/v1/models` |
-| [Inferência](/console/api/inference) | `https://opencode.ai/inference/...` |
-| [Responses WebSocket](/console/api/responses-websocket) | OpenCode Models `wss://opencode.ai/inference/openai/v1/responses`<br />Go `wss://opencode.ai/inference/go/openai/v1/responses` |
+| [Modelos](/console/api/models) | `https://ninecode.ai/console/api/v1/models` |
+| [Inferência](/console/api/inference) | `https://ninecode.ai/inference/...` |
+| [Responses WebSocket](/console/api/responses-websocket) | NineCode Models `wss://ninecode.ai/inference/openai/v1/responses`<br />Go `wss://ninecode.ai/inference/go/openai/v1/responses` |
 | [Imagens](/console/api/images) | APIs nativas de cada provedor |
 | [Vídeos](/console/api/videos) | APIs nativas de cada provedor |
-| [Lotes](/console/api/batches) | `https://opencode.ai/inference/v1/batches` |
-| [AI SDK](/console/api/ai-sdk) | `@opencode/ai-sdk-provider` |
-| [Provedores](/console/api/providers) | `https://opencode.ai/inference/custom/...` |
-| [Exportação de uso](/console/api/usage-export) | `https://opencode.ai/console/api/v2/usage/export` |
-| [Políticas de orçamento](/console/api/budget-policies) | `https://opencode.ai/console/api/v2/budget-policies` |
-| [Gerenciamento](/console/api/management) | `https://opencode.ai/console/api/v2/...` |
+| [Lotes](/console/api/batches) | `https://ninecode.ai/inference/v1/batches` |
+| [AI SDK](/console/api/ai-sdk) | `@ninecode/ai-sdk-provider` |
+| [Provedores](/console/api/providers) | `https://ninecode.ai/inference/custom/...` |
+| [Exportação de uso](/console/api/usage-export) | `https://ninecode.ai/console/api/v2/usage/export` |
+| [Políticas de orçamento](/console/api/budget-policies) | `https://ninecode.ai/console/api/v2/budget-policies` |
+| [Gerenciamento](/console/api/management) | `https://ninecode.ai/console/api/v2/...` |
 
 ## Descoberta
 
@@ -30,9 +30,9 @@ Três URLs públicas descrevem a API, e nenhuma exige chave:
 
 | URL | O que retorna |
 | --- | --- |
-| `https://opencode.ai/console/api/v2` | Um índice JSON de todos os endpoints que uma chave pode acessar, com `access` e `conditional_access`, e os `links` da implantação. |
-| `https://opencode.ai/console/api/v2/llms.txt` | A referência para agentes em Markdown, também servida em `https://opencode.ai/console/llms.txt`. |
-| `https://opencode.ai/console/api/v2/openapi.json` | O documento OpenAPI 3.1. |
+| `https://ninecode.ai/console/api/v2` | Um índice JSON de todos os endpoints que uma chave pode acessar, com `access` e `conditional_access`, e os `links` da implantação. |
+| `https://ninecode.ai/console/api/v2/llms.txt` | A referência para agentes em Markdown, também servida em `https://ninecode.ai/console/llms.txt`. |
+| `https://ninecode.ai/console/api/v2/openapi.json` | O documento OpenAPI 3.1. |
 
 O índice e o documento OpenAPI informam o que uma chave precisa ter para cada operação, como `access` no índice e `x-required-access` no documento. Um escopo que uma operação exige apenas em algumas requisições traz `conditional_access` no índice e `x-conditional-access` no documento, ambos uma lista de regras `{ when, requires }`. Um valor de resposta cujo conjunto pode crescer, como o `code` de um erro, é uma string aberta com os valores desta versão em `x-known-values`.
 

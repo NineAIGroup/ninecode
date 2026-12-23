@@ -10,7 +10,7 @@
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
-use opencode_kit::model::{Message, Part, ToolStatus};
+use ninecode_kit::model::{Message, Part, ToolStatus};
 use rune::{Cx, El, Key, KeyEvent, TextStyle, Tx};
 use serde_json::Value;
 
@@ -398,7 +398,7 @@ pub fn overlay<S: TimelineHost>(s: &S, p: &Pal, cx: &Cx<S>) -> Vec<El> {
         if f.has_code {
             body = body
                 .child(rule("code-rule", size.hairline, p))
-                .child(fold_row::<S>(p, &sp, "code-fold", opencode_i18n::t!("ui.tool.execute.code"), f.code_open, code_key));
+                .child(fold_row::<S>(p, &sp, "code-fold", ninecode_i18n::t!("ui.tool.execute.code"), f.code_open, code_key));
         }
     }
 
@@ -409,7 +409,7 @@ pub fn overlay<S: TimelineHost>(s: &S, p: &Pal, cx: &Cx<S>) -> Vec<El> {
     if f.calls_row {
         body = body
             .child(rule("calls-rule", size.hairline, p))
-            .child(fold_row::<S>(p, &sp, "calls-fold", opencode_i18n::t!("rune.execute.calls"), f.calls_open, calls_key));
+            .child(fold_row::<S>(p, &sp, "calls-fold", ninecode_i18n::t!("rune.execute.calls"), f.calls_open, calls_key));
         if let Some(calls_h) = h.calls {
             body = body.child(rule("calls-list-rule", size.hairline, p)).child(calls::list(s, p, &sp, &call_prefix, &d.calls, calls_h));
         }
@@ -464,7 +464,7 @@ pub(super) fn format_execute_output(output: &str) -> (String, Option<usize>) {
     (text, json_len)
 }
 
-pub(super) fn assistant_parts(t: &opencode_kit::model::Transcript) -> impl Iterator<Item = &Part> {
+pub(super) fn assistant_parts(t: &ninecode_kit::model::Transcript) -> impl Iterator<Item = &Part> {
     t.messages
         .iter()
         .filter_map(|m| match m {
@@ -475,7 +475,7 @@ pub(super) fn assistant_parts(t: &opencode_kit::model::Transcript) -> impl Itera
         .flatten()
 }
 
-fn assistant_parts_rev(t: &opencode_kit::model::Transcript) -> impl Iterator<Item = &Part> {
+fn assistant_parts_rev(t: &ninecode_kit::model::Transcript) -> impl Iterator<Item = &Part> {
     t.messages
         .iter()
         .rev()
@@ -487,12 +487,12 @@ fn assistant_parts_rev(t: &opencode_kit::model::Transcript) -> impl Iterator<Ite
         .flat_map(|parts| parts.iter().rev())
 }
 
-fn has_call(t: &opencode_kit::model::Transcript, id: &str) -> bool {
+fn has_call(t: &ninecode_kit::model::Transcript, id: &str) -> bool {
     assistant_parts_rev(t).any(|part| matches!(part, Part::Tool(tool) if &*tool.id == id))
 }
 
 /// Call `id` of the transcript, as the dialog shows it.
-fn find(t: &opencode_kit::model::Transcript, id: &str) -> Option<Details> {
+fn find(t: &ninecode_kit::model::Transcript, id: &str) -> Option<Details> {
     let norm = |s: &str| s.replace("\r\n", "\n").replace('\r', "\n");
     assistant_parts_rev(t).find_map(|part| match part {
         Part::Tool(tool) if &*tool.id == id => {

@@ -2,17 +2,17 @@
 //! MCPs, Plugins, Skills and LSPs under pill tabs. Each of the first three lists what the
 //! project's folder adds to the server's own ("Added to this project", or empty copy), then
 //! "Shared with all projects" folded under its count. Console-managed MCPs and virtual skills
-//! link to Console and show "Replaces OpenCode Console" when overridden locally
-//! (`anomalyco/opencode#63125`).
+//! link to Console and show "Replaces NineCode Console" when overridden locally
+//! (`anomalyco/ninecode#63125`).
 
-use opencode_i18n::t;
-use opencode_kit::integration::{McpServer, McpStatus};
-use opencode_kit::model::{ConsoleMcp, Project, SkillInfo};
-use opencode_kit::servers::ServerKey;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::Pal;
+use ninecode_i18n::t;
+use ninecode_kit::integration::{McpServer, McpStatus};
+use ninecode_kit::model::{ConsoleMcp, Project, SkillInfo};
+use ninecode_kit::servers::ServerKey;
+use ninecode_ui::focus::FocusExt;
+use ninecode_ui::palette::Pal;
 use rune::{El, Icon, TextStyle, Tx, col, icon, row, text};
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 use serde_json::Value;
 
 use super::console_link::{ConsoleSources, console_signed_in, load_failed, mcp_row_parts, skill_name, skills_link};

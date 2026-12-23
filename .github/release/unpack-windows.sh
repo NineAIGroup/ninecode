@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # unpack-windows.sh <npm-windows dir> <work dir>: lays out cli/<target>/package from the Windows CLI npm tarballs
-# so the signing action can Authenticode-sign opencode.exe.
+# so the signing action can Authenticode-sign ninecode.exe.
 . "$(dirname "$0")/lib.sh"
 
 in=$(posix "$1") work=$(posix "$2")
 mkdir -p "$work"
 for target in windows-arm64 windows-x64 windows-x64-baseline; do
   mkdir -p "$work/cli/$target"
-  tar -xzf "$in/opencode-cli-$target-$OPENCODE_VERSION.tgz" -C "$work/cli/$target"
-  test -s "$work/cli/$target/package/bin/opencode.exe" || die "Missing opencode.exe for $target"
+  tar -xzf "$in/ninecode-cli-$target-$NINECODE_VERSION.tgz" -C "$work/cli/$target"
+  test -s "$work/cli/$target/package/bin/ninecode.exe" || die "Missing ninecode.exe for $target"
 done

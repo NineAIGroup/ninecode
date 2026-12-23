@@ -34,7 +34,7 @@ mod machine;
 
 #[cfg(target_arch = "wasm32")]
 mod web {
-    use opencode_kernel::Slot;
+    use ninecode_kernel::Slot;
     use rune::Tx;
 
     use crate::App;
@@ -59,8 +59,8 @@ mod native {
     use std::cell::{Cell, RefCell};
     use std::sync::mpsc::{self, TryRecvError};
 
-    use opencode_i18n::t;
-    use opencode_kernel::Slot;
+    use ninecode_i18n::t;
+    use ninecode_kernel::Slot;
     use rune::rewind::capture::Runecap;
     use rune::{FileDialogOptions, FileDialogResult, Runtime, Tx};
 
@@ -405,7 +405,7 @@ mod native {
                         let label = reveal_label().to_owned();
                         let reveal = status_toast::ToastAction::Reveal(label, path);
                         let entry = status_toast::Entry {
-                            icon: Some(&rune_theme_opencode::icons::CIRCLE_CHECK),
+                            icon: Some(&rune_theme_ninecode::icons::CIRCLE_CHECK),
                             action: Some(reveal),
                             ..status_toast::Entry::new(title, description, false)
                         };

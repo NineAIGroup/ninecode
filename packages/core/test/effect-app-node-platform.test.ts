@@ -1,11 +1,11 @@
 import { describe, expect, test } from "bun:test"
 import type { BunPlugin } from "bun"
 import { join } from "node:path"
-import { App } from "@opencode/core/app"
-import { AIHttpClient, aiHttpClient } from "@opencode/core/effect/app-node-platform"
-import { WebSocketConstructor } from "@opencode/core/effect/websocket-constructor"
-import { httpClient } from "@opencode/util/effect/app-node-platform"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { App } from "@ninecode/core/app"
+import { AIHttpClient, aiHttpClient } from "@ninecode/core/effect/app-node-platform"
+import { WebSocketConstructor } from "@ninecode/core/effect/websocket-constructor"
+import { httpClient } from "@ninecode/util/effect/app-node-platform"
+import { LayerNode } from "@ninecode/util/effect/layer-node"
 import { Effect, Layer } from "effect"
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
 import { Socket } from "effect/socket"
@@ -48,7 +48,7 @@ const makeServer = (
   )
 
 describe("AI HTTP client", () => {
-  test("sends OpenCode's User-Agent unless the request sets its own", async () => {
+  test("sends NineCode's User-Agent unless the request sets its own", async () => {
     const agents: Array<string | undefined> = []
     const recording = HttpClient.make((request) =>
       Effect.sync(() => {

@@ -19,7 +19,7 @@ use std::collections::HashMap;
 use std::rc::Rc;
 use std::time::Duration;
 
-use opencode_kernel::{EscapeLayer, Feature, KernelBuilder, OverlayKind, OverlayRegistration, Slot};
+use ninecode_kernel::{EscapeLayer, Feature, KernelBuilder, OverlayKind, OverlayRegistration, Slot};
 use rune::{KeyEvent, Live as RuneLive, ScrollPos, Tx};
 use rustc_hash::FxHashSet;
 
@@ -105,7 +105,7 @@ pub static BAND_FOCUS: Slot<u64> = Slot::new();
 /// The sections' key: in the global store, and in a window's own row (Group by Project's folds;
 /// before sections were shared, its sections too).
 const ROW: &str = "sidebar.sections";
-const GLOBAL: &str = "opencode.global.dat";
+const GLOBAL: &str = "ninecode.global.dat";
 pub const OVERLAY_ID: &str = "sidebar.sections";
 /// The name field's key.
 pub const FIELD: &str = "sidebar-section-name";
@@ -357,7 +357,7 @@ pub(crate) fn grouping(s: &App) -> model::Grouping {
     for t in s.tabs.iter() {
         let (id, name) = match crate::view::tab_strip::face(s, t).project {
             Some(pr) => (format!("{}{}\0{}", model::GROUP, t.server.as_str(), pr.id), pr.name.clone()),
-            None => (model::GROUP.to_owned(), opencode_i18n::t!("navigation.section.noProject").to_owned()),
+            None => (model::GROUP.to_owned(), ninecode_i18n::t!("navigation.section.noProject").to_owned()),
         };
         if !g.groups.iter().any(|(known, _)| *known == id) {
             g.groups.push((id.clone(), name));
@@ -412,7 +412,7 @@ pub(crate) fn listed_uids(s: &App) -> Vec<String> {
 /// rows are upgraded in place without hoisting sections above loose tabs. Another window's drafts
 /// stay in their sections: this one only lists its own.
 pub fn restore(s: &mut App) {
-    let ns = opencode_storage::window_namespace(&s.window.id);
+    let ns = ninecode_storage::window_namespace(&s.window.id);
     let own = crate::storage::json(&ns, ROW);
     let shared = crate::storage::json(GLOBAL, ROW);
     let adopted = shared.is_none() && own.as_ref().is_some_and(|v| v["sections"].is_array());

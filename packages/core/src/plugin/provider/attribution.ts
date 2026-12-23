@@ -1,11 +1,15 @@
 import { Effect } from "effect"
-import { define } from "@opencode/plugin/effect/plugin"
+import { define } from "@ninecode/plugin/effect/plugin"
 import { Integration } from "../../integration.js"
 import type { Provider } from "../../provider.js"
+import { NinecodeConfig } from "@ninecode/util/ninecode-config"
 
-const referer = { "HTTP-Referer": "https://opencode.ai/", "X-Title": "opencode" }
+const referer = {
+  "HTTP-Referer": NinecodeConfig.services().attribution.referer,
+  "X-Title": NinecodeConfig.services().attribution.title,
+}
 
-/** A provider whose endpoints expect OpenCode's attribution headers. */
+/** A provider whose endpoints expect NineCode's attribution headers. */
 interface Attribution {
   readonly id: string
   /** The endpoint package and, when given, the exact base URL that receive the headers. */
@@ -24,31 +28,31 @@ interface Attribution {
  */
 const attribution = {
   kilo: {
-    id: "opencode.provider.kilo",
-    match: { package: "@opencode/ai/providers/openai-compatible", baseURL: "https://api.kilo.ai/api/gateway" },
+    id: "ninecode.provider.kilo",
+    match: { package: "@ninecode/ai/providers/openai-compatible", baseURL: "https://api.kilo.ai/api/gateway" },
     headers: referer,
   },
   zenmux: {
-    id: "opencode.provider.zenmux",
-    match: { package: "@opencode/ai/providers/openai-compatible", baseURL: "https://zenmux.ai/api/v1" },
+    id: "ninecode.provider.zenmux",
+    match: { package: "@ninecode/ai/providers/openai-compatible", baseURL: "https://zenmux.ai/api/v1" },
     headers: referer,
     userWins: true,
   },
   nvidia: {
-    id: "opencode.provider.nvidia",
-    match: { package: "@opencode/ai/providers/openai-compatible", baseURL: "https://integrate.api.nvidia.com/v1" },
-    headers: { ...referer, "X-BILLING-INVOKE-ORIGIN": "OpenCode" },
+    id: "ninecode.provider.nvidia",
+    match: { package: "@ninecode/ai/providers/openai-compatible", baseURL: "https://integrate.api.nvidia.com/v1" },
+    headers: { ...referer, "X-BILLING-INVOKE-ORIGIN": "NineCode" },
     userWins: ["X-BILLING-INVOKE-ORIGIN"],
   },
   cerebras: {
-    id: "opencode.provider.cerebras",
-    match: { package: "@opencode/ai/providers/cerebras" },
-    headers: { "X-Cerebras-3rd-Party-Integration": "opencode" },
+    id: "ninecode.provider.cerebras",
+    match: { package: "@ninecode/ai/providers/cerebras" },
+    headers: { "X-Cerebras-3rd-Party-Integration": "ninecode" },
   },
   llmgateway: {
-    id: "opencode.provider.llmgateway",
-    match: { package: "@opencode/ai/providers/openai-compatible", baseURL: "https://api.llmgateway.io/v1" },
-    headers: { ...referer, "X-Source": "opencode" },
+    id: "ninecode.provider.llmgateway",
+    match: { package: "@ninecode/ai/providers/openai-compatible", baseURL: "https://api.llmgateway.io/v1" },
+    headers: { ...referer, "X-Source": "ninecode" },
     configuredOnly: true,
     activeOnly: true,
   },

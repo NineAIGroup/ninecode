@@ -16,7 +16,7 @@ const { CatalogUnavailableError, deterministicFailureAsResult, planDataSync, syn
 const { DatabaseError } = await import("./database")
 
 const catalog: CatalogSnapshot = {
-  offerings: [["opencode/model-a", "lab"]],
+  offerings: [["ninecode/model-a", "lab"]],
   models: [["model-a", "lab"]],
   zen: ["model-b"],
 }
@@ -25,7 +25,7 @@ const loadCatalog = () =>
     catalog: {
       ...catalogIdentity({
         models: { "lab/model-a": {} },
-        providers: { opencode: { models: { "model-a": { canonical_model_id: "lab/model-a" } } } },
+        providers: { ninecode: { models: { "model-a": { canonical_model_id: "lab/model-a" } } } },
       }),
       zen: ["model-b"],
     },

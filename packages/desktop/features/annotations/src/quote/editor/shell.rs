@@ -3,7 +3,7 @@
 use std::rc::Rc;
 
 use rune::{Color, El, Icon, Spring, TextEdit, TextStyle, Tx, col, el, icon, row, text};
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 use session_view::palette::{Elevate as _, Pal, kit};
 
 use super::super::QuoteHost;
@@ -49,7 +49,7 @@ pub fn compact_field_scroller<H: 'static>(p: &Pal, key: &'static str, min_h: f32
 pub(super) fn alert_shell(p: &Pal, failed: bool) -> Option<El> {
     failed.then(|| {
         row().key("quote-comment-failed").role("alert").w_full().px(12.0).pb(12.0)
-            .child(text(opencode_i18n::t!("session.quote.sendFailed")).font(ALERT).color(p.text).wrap())
+            .child(text(ninecode_i18n::t!("session.quote.sendFailed")).font(ALERT).color(p.text).wrap())
     })
 }
 
@@ -96,15 +96,15 @@ pub fn compact_action_shell(p: &Pal, cfg: CompactAction<'_>) -> (El, bool) {
 
 pub(super) fn action_shell(host: &dyn QuoteHost, p: &Pal, empty: bool, alternate: bool, sending: bool, key: u64) -> (El, bool) {
     let primary_label = if !saved(host, key).trim().is_empty() {
-        opencode_i18n::t!("common.save")
+        ninecode_i18n::t!("common.save")
     } else if !empty {
-        opencode_i18n::t!("session.quote.addComment")
+        ninecode_i18n::t!("session.quote.addComment")
     } else {
-        opencode_i18n::t!("session.quote.done")
+        ninecode_i18n::t!("session.quote.done")
     };
     compact_action_shell(p, CompactAction {
         key: "quote-comment-submit", empty, alternate, sending, available: host.can_send_quote(),
-        primary_label, alt_label: delivery(host), alt_keys: [opencode_i18n::t!("common.key.ctrl").to_owned(), "⏎".to_owned()],
+        primary_label, alt_label: delivery(host), alt_keys: [ninecode_i18n::t!("common.key.ctrl").to_owned(), "⏎".to_owned()],
     })
 }
 
@@ -117,7 +117,7 @@ fn mention_row_shell(p: &Pal, i: usize, path: &str, active: bool) -> El {
         .key(format!("mention-{i}")).role("option").label(path.to_owned())
         .w_full().gap(8.0).px(8.0).py(6.0).radius(4.0).center_y()
         .fill(if active { p.layer3 } else { Color::TRANSPARENT })
-        .child(icon(rune_theme_opencode::file_icons::file(path), 16.0).color(p.text))
+        .child(icon(rune_theme_ninecode::file_icons::file(path), 16.0).color(p.text))
         .child(
             row().key("path").shrink().min_w(0.0).center_y()
                 .child(text(dir.to_owned()).font(PATH).color(p.muted).truncate().shrink().min_w(0.0))

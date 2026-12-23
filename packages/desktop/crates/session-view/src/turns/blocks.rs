@@ -4,7 +4,7 @@
 
 use std::fmt::Write as _;
 
-use opencode_kit::model::{Message, Part, Transcript};
+use ninecode_kit::model::{Message, Part, Transcript};
 use rune::{El, col};
 
 use super::view::{ROW_MIN_H, TRIGGER_INSET, group};
@@ -252,7 +252,7 @@ fn collect_multi_thought_parts<'a>(
     (thinking || (live && any_unfinished), sum, collected)
 }
 
-/// Thoughts one after another (`ThoughtRow`, anomalyco/opencode#66349): "Thought" and how long
+/// Thoughts one after another (`ThoughtRow`, anomalyco/ninecode#66349): "Thought" and how long
 /// they took together, opening to each in turn; one thought is the same row. Untouched, it opens
 /// wherever Timeline detail expands thinking, live and settled alike. It reads Thinking while the
 /// model is writing one of them (`live`, the turn runs), or while the row stands at the end of a
@@ -361,7 +361,7 @@ pub fn events<S: TimelineHost>(s: &S, p: &Pal, session: &str, key: &str, steps: 
 }
 
 /// Renders a non-text [`super::Block`] at `block` inside `blocks` with cross-block script output
-/// placement (`opencode#66509`).
+/// placement (`ninecode#66509`).
 #[allow(clippy::too_many_arguments)]
 pub fn block_row<S: TimelineHost>(
     s: &S,
@@ -629,8 +629,8 @@ type ScriptChangeItem<'a> = (
     &'a str,
     &'a str,
     usize,
-    &'a opencode_kit::model::ToolFileSummary,
-    &'a opencode_kit::model::ToolPayload,
+    &'a ninecode_kit::model::ToolFileSummary,
+    &'a ninecode_kit::model::ToolPayload,
 );
 
 #[inline(never)]

@@ -14,7 +14,7 @@ use crate::palette::{Elevate as _, Pal};
 
 #[inline(never)]
 pub(super) fn prompt_has_markdown(minimized: bool, text_of: &str) -> bool {
-    // Open prompts with Markdown render formatted; folded clamps to 2 lines (`session-question-dock-classic.tsx:1060`, `opencode#68559`).
+    // Open prompts with Markdown render formatted; folded clamps to 2 lines (`session-question-dock-classic.tsx:1060`, `ninecode#68559`).
     !minimized
         && (text_of.contains('\n')
             || text_of.contains('`')
@@ -79,7 +79,7 @@ pub(super) fn build_options_list(
         let picked = params.picks.contains(value);
         let prev_picked = i > 0 && params.picks.contains(&params.list[i - 1].0);
         let next_picked = i + 1 < n && params.picks.contains(&params.list[i + 1].0);
-        // Hovered header steps back unpicked active highlight (`question-answer-composer.css:403-412`, `opencode#68559`).
+        // Hovered header steps back unpicked active highlight (`question-answer-composer.css:403-412`, `ninecode#68559`).
         let is_active = params.active == Some(i) && !(params.header_tint && !picked);
         let base = option_row(
             p,
@@ -105,7 +105,7 @@ pub(super) fn build_options_list(
             },
         );
         let row_el = if params.live {
-            // Listbox `q-options-{tab}` is the single Tab stop (`session-question-dock-classic.tsx:81`); single-choice clicks advance (`opencode#68047`).
+            // Listbox `q-options-{tab}` is the single Tab stop (`session-question-dock-classic.tsx:81`); single-choice clicks advance (`ninecode#68047`).
             wire_option(row_el.focusable(false), i)
         } else {
             row_el.disabled(true).focusable(false)
@@ -154,9 +154,9 @@ pub(super) fn body_card_layout(
 #[inline(never)]
 pub(super) fn problem_alert(p: &Pal, err: Problem) -> El {
     let msg = match err {
-        Problem::Required => opencode_i18n::t!("session.question.problem.required").to_owned(),
-        Problem::Min(n) => opencode_i18n::plural!("session.question.problem.min", n),
-        Problem::Max(n) => opencode_i18n::plural!("session.question.problem.max", n),
+        Problem::Required => ninecode_i18n::t!("session.question.problem.required").to_owned(),
+        Problem::Min(n) => ninecode_i18n::plural!("session.question.problem.min", n),
+        Problem::Max(n) => ninecode_i18n::plural!("session.question.problem.max", n),
     };
     text(msg)
         .key("q-problem")
@@ -231,9 +231,9 @@ pub(super) fn input_wrap_el(input: El, n: usize, mark_shown: bool, reduced: bool
 #[inline(never)]
 pub(super) fn advance_button_face(p: &Pal, last: bool, live: bool) -> El {
     let advance_label = if last {
-        opencode_i18n::t!("ui.promptInput.send")
+        ninecode_i18n::t!("ui.promptInput.send")
     } else {
-        opencode_i18n::t!("ui.common.next")
+        ninecode_i18n::t!("ui.common.next")
     };
     let b = button(
         p,
@@ -372,7 +372,7 @@ pub(super) fn classify_option_key(
     if !focus_in_options(focused) {
         return OptionKeyAction::Pass;
     }
-    let forward_jump = if opencode_i18n::direction() == opencode_i18n::Direction::Rtl {
+    let forward_jump = if ninecode_i18n::direction() == ninecode_i18n::Direction::Rtl {
         ev.key == Key::Left
     } else {
         ev.key == Key::Right

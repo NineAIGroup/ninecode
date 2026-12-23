@@ -1,13 +1,13 @@
 ---
 title: "Effect SDK"
-description: "استضف OpenCode في برنامج Effect بـ@opencode/sdk/effect، وهو SDK المضمّن الأصلي في Effect."
+description: "استضف NineCode في برنامج Effect بـ@ninecode/sdk/effect، وهو SDK المضمّن الأصلي في Effect."
 ---
 
-`@opencode/sdk/effect` هو SDK أصليّ في Effect لتضمين OpenCode. تعيد عملياته Effects وStreams محدّدة الأنواع. وعند إغلاق
+`@ninecode/sdk/effect` هو SDK أصليّ في Effect لتضمين NineCode. تعيد عملياته Effects وStreams محدّدة الأنواع. وعند إغلاق
 النطاق (Scope) الذي يملك المضيف، يتحرّر الموجّه وخدمات Location ووحدات التنفيذ الخفيفة (fibers) وتسجيلات الملحقات.
 
 ```sh
-bun add @opencode/sdk effect@4.0.1
+bun add @ninecode/sdk effect@4.0.1
 ```
 
 ## إنشاء مضيف
@@ -15,16 +15,16 @@ bun add @opencode/sdk effect@4.0.1
 أنشئ المضيف داخل `Effect.scoped`، ثم استخدم مجموعات API المولّدة أو الاسم المستعار `sessions`.
 
 ```ts
-import { AbsolutePath, Location, OpenCode } from "@opencode/sdk/effect"
+import { AbsolutePath, Location, NineCode } from "@ninecode/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.scoped(
   Effect.gen(function* () {
-    const opencode = yield* OpenCode.create()
-    const session = yield* opencode.sessions.create({
+    const ninecode = yield* NineCode.create()
+    const session = yield* ninecode.sessions.create({
       location: Location.Ref.make({ directory: AbsolutePath.make("/workspace") }),
     })
-    yield* opencode.sessions.prompt({
+    yield* ninecode.sessions.prompt({
       sessionID: session.id,
       text: "Review the current changes",
     })
@@ -36,11 +36,11 @@ const session = await Effect.runPromise(program)
 ```
 
 ويستخدم المضيف المضمّن قيم المخطط نفسها والأخطاء المعلنة وخيارات الطلب وStreams التي يستخدمها
-`@opencode/client/effect`.
+`@ninecode/client/effect`.
 
 ```ts
-const info = yield* opencode.server.info()
-const sessions = yield* opencode.sessions.list()
+const info = yield* ninecode.server.info()
+const sessions = yield* ninecode.sessions.list()
 ```
 
 ## بثّ الأحداث
@@ -51,19 +51,19 @@ const sessions = yield* opencode.sessions.list()
 ```ts
 import { Effect, Stream } from "effect"
 
-yield* opencode.events.subscribe().pipe(
-  Stream.runForEach((event) => Effect.logInfo("OpenCode event", { type: event.type })),
+yield* ninecode.events.subscribe().pipe(
+  Stream.runForEach((event) => Effect.logInfo("NineCode event", { type: event.type })),
   Effect.forkScoped,
 )
 ```
 
 ## التخصيص
 
-خصّص نسخة OpenCode بتسجيل ملحقات Effect. واستخدم المضيف
+خصّص نسخة NineCode بتسجيل ملحقات Effect. واستخدم المضيف
 المضمّن لتخصيص الوكلاء والنماذج والأدوات وغيرها من السلوك:
 
 ```ts
-import { Plugin } from "@opencode/plugin/effect"
+import { Plugin } from "@ninecode/plugin/effect"
 import { Effect } from "effect"
 
 const plugin = Plugin.define({
@@ -79,7 +79,7 @@ const plugin = Plugin.define({
     }),
 })
 
-yield* opencode.plugin(plugin)
+yield* ninecode.plugin(plugin)
 ```
 
 راجع [وثائق ملحقات Effect الكاملة](/build/plugins/effect) لخطافات الملحقات
@@ -87,16 +87,16 @@ yield* opencode.plugin(plugin)
 
 ## الطبقة
 
-استخدم `OpenCode.layer()` عندما ينبغي أن يكون المضيف المضمّن خدمة تطبيق.
+استخدم `NineCode.layer()` عندما ينبغي أن يكون المضيف المضمّن خدمة تطبيق.
 
 ```ts
-import { OpenCode } from "@opencode/sdk/effect"
+import { NineCode } from "@ninecode/sdk/effect"
 import { Effect } from "effect"
 
 const program = Effect.gen(function* () {
-  const opencode = yield* OpenCode.Service
-  return yield* opencode.server.info()
+  const ninecode = yield* NineCode.Service
+  return yield* ninecode.server.info()
 })
 
-const health = await Effect.runPromise(program.pipe(Effect.provide(OpenCode.layer())))
+const health = await Effect.runPromise(program.pipe(Effect.provide(NineCode.layer())))
 ```

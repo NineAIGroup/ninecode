@@ -1,4 +1,4 @@
-//! Export Logs (`Help › Export Logs…`): writes a strictly anonymized `opencode-debug-<UTC>.zip`
+//! Export Logs (`Help › Export Logs…`): writes a strictly anonymized `ninecode-debug-<UTC>.zip`
 //! into Downloads containing always-on structured diagnostics (`perf.json`, `system.json`,
 //! `settings.json`, `plugins.json`, `servers.json`, `browser.json`, `crash.json`,
 //! `updater.json`), redacted last-24h logs (`desktop/`, `server-N/`), allowlisted updater apply
@@ -53,7 +53,7 @@ mod zip;
 
 #[cfg(target_arch = "wasm32")]
 mod web {
-    use opencode_kernel::Slot;
+    use ninecode_kernel::Slot;
 
     use crate::App;
 
@@ -79,8 +79,8 @@ mod native {
     use std::path::{Path, PathBuf};
     use std::sync::mpsc::{self, TryRecvError};
 
-    use opencode_i18n::t;
-    use opencode_kernel::Slot;
+    use ninecode_i18n::t;
+    use ninecode_kernel::Slot;
 
     use super::archive::{ExportInputs, write_archive};
     use super::diagnostics;
@@ -297,7 +297,7 @@ mod native {
                     path.display().to_string(),
                 );
                 let entry = status_toast::Entry {
-                    icon: Some(&rune_theme_opencode::icons::CIRCLE_CHECK),
+                    icon: Some(&rune_theme_ninecode::icons::CIRCLE_CHECK),
                     action: Some(status_toast::ToastAction::Reveal(
                         reveal_label().to_owned(),
                         path,

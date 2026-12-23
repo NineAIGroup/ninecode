@@ -1,12 +1,12 @@
-//! Process-wide local OpenCode background service manager
+//! Process-wide local NineCode background service manager
 //! (packages/desktop/src/main/service/background-service.ts,
 //! background-service-machine.ts, sidecar-probe.ts).
 //!
-//! Driven by the explicit opencode_servers::sidecar state machine:
+//! Driven by the explicit ninecode_servers::sidecar state machine:
 //! - On launch, probes service.json for an already-running compatible service; if found, adopts
 //!   it immediately and verifies/upgrades it in the background.
 //! - If none is running (or the registered service is dead/incompatible), spawns
-//!   opencode serve --service detached via service::ensure and waits for it to register and
+//!   ninecode serve --service detached via service::ensure and waits for it to register and
 //!   answer /api/info.
 //! - Every window shares the single in-flight connect/reconnect attempt and moves automatically
 //!   whenever Effect::Publish reports a new origin or password.
@@ -29,9 +29,9 @@ use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex, Once, OnceLock, mpsc};
 
-use opencode_kit::client::Server;
-use opencode_kit::servers::HttpBase;
-use opencode_servers::sidecar::{self as machine, ConnectMode, Effect, Event, ReplyId};
+use ninecode_kit::client::Server;
+use ninecode_kit::servers::HttpBase;
+use ninecode_servers::sidecar::{self as machine, ConnectMode, Effect, Event, ReplyId};
 use rune::machine::Attempt;
 
 pub(crate) use version_notice::VERSION_NOTICE;
@@ -88,8 +88,8 @@ fn wake_all() {
     }
 }
 
-/// Whether this process manages its own local OpenCode background service (windowed runs with no
-/// explicit --server, OPENCODE_SERVER_URL, --no-local-server / disabled local server, --fixture,
+/// Whether this process manages its own local NineCode background service (windowed runs with no
+/// explicit --server, NINECODE_SERVER_URL, --no-local-server / disabled local server, --fixture,
 /// or --demo).
 pub fn managed() -> bool {
     static ENV_ALLOWED: OnceLock<bool> = OnceLock::new();
@@ -171,13 +171,13 @@ pub fn disable() {
     }
     let env = shell_env::cached_service_env(isolated);
     let Some(file) = registration_file(false, isolated, Some(&env)) else { return };
-    let _ = std::thread::Builder::new().name("opencode-sidecar-stop".into()).spawn(move || {
+    let _ = std::thread::Builder::new().name("ninecode-sidecar-stop".into()).spawn(move || {
         let _guard = STOP_LOCK.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
         if !super::local_server_disabled() {
             return;
         }
         if let Err(err) = service::stop(&file, service::PtyMode::Clear, service::DEFAULT_TIMING) {
-            eprintln!("opencode-rune: failed to stop local background service: {err}");
+            eprintln!("ninecode-rune: failed to stop local background service: {err}");
         }
     });
 }
@@ -199,8 +199,8 @@ pub fn reconnect_with_tokens() -> Result<(Server, (u64, u64)), String> {
     request(true)
 }
 
-/// Resolves the OpenCode CLI command and service environment identically to [`ensure_service`]:
-/// bundled/staged `opencode-cli` first, then login-shell `PATH`, standard install locations, and
+/// Resolves the NineCode CLI command and service environment identically to [`ensure_service`]:
+/// bundled/staged `ninecode-cli` first, then login-shell `PATH`, standard install locations, and
 /// official Desktop's CLI (mirroring official Desktop's `ctx.cli` in
 /// `packages/gui-plugins/src/pairing/main.ts:76-81`).
 pub fn resolve_cli_command() -> (Option<Vec<String>>, BTreeMap<String, String>) {
@@ -220,7 +220,7 @@ pub fn cached_cli_command() -> Option<Vec<String>> {
 
 /// Non-blocking CLI version lookup for `Server.Version()` when the local sidecar's `/api/info`
 /// probe has not settled yet: uses the cached resolved CLI version or a cached read of the
-/// bundled `opencode-cli.version` without spawning `--version` on the UI thread.
+/// bundled `ninecode-cli.version` without spawning `--version` on the UI thread.
 pub fn cached_cli_version() -> Option<String> {
     let (reuse, isolated) = server_flags();
     if reuse {
@@ -417,7 +417,7 @@ pub fn dispose() {
 
 /// Disposes waiters on app quit and stops the local background service when the user
 /// turned off "Keep running in the background" (`packages/desktop/src/main/service/background-service.ts:48-57`,
-/// `opencode#66499`). Never stops a reused development server.
+/// `ninecode#66499`). Never stops a reused development server.
 pub fn shutdown_on_quit(stop_service: bool) {
     dispose();
     if !stop_service || !managed() {
@@ -431,7 +431,7 @@ pub fn shutdown_on_quit(stop_service: bool) {
     let env = shell_env::cached_service_env(isolated);
     let Some(file) = registration_file(false, isolated, Some(&env)) else { return };
     if let Err(err) = service::stop(&file, service::PtyMode::Clear, service::QUIT_TIMING) {
-        eprintln!("opencode-rune: failed to stop local background service on quit: {err}");
+        eprintln!("ninecode-rune: failed to stop local background service on quit: {err}");
     }
 }
 
@@ -597,7 +597,7 @@ fn dispatch_with(m: &Manager, event: Event, meta: DispatchMeta) {
 }
 
 fn spawn_connect(attempt: Attempt, mode: ConnectMode, policy: VersionPolicy, cancel: Arc<AtomicBool>) {
-    let _ = std::thread::Builder::new().name("opencode-sidecar".into()).spawn(move || {
+    let _ = std::thread::Builder::new().name("ninecode-sidecar".into()).spawn(move || {
         procwatch::alloc::tag_thread("desktop.server_sse");
         let Some(m) = MANAGER.get() else { return };
         // Wait for any in-flight `disable()` stop to finish before probing or spawning.
@@ -625,7 +625,7 @@ fn spawn_connect(attempt: Attempt, mode: ConnectMode, policy: VersionPolicy, can
             }
             Err(error) => {
                 if !cancel.load(Ordering::Acquire) && !m.disposed.load(Ordering::Acquire) {
-                    eprintln!("opencode-rune: local background service failed: {error}");
+                    eprintln!("ninecode-rune: local background service failed: {error}");
                     let meta = if policy == VersionPolicy::RequireBundled {
                         DispatchMeta::RestartFailed(version_notice::classify_restart_error(&error))
                     } else {
@@ -639,7 +639,7 @@ fn spawn_connect(attempt: Attempt, mode: ConnectMode, policy: VersionPolicy, can
 }
 
 fn spawn_verify(attempt: Attempt, cancel: Arc<AtomicBool>) {
-    let _ = std::thread::Builder::new().name("opencode-sidecar-verify".into()).spawn(move || {
+    let _ = std::thread::Builder::new().name("ninecode-sidecar-verify".into()).spawn(move || {
         procwatch::alloc::tag_thread("desktop.server_sse");
         let Some(m) = MANAGER.get() else { return };
         if cancel.load(Ordering::Acquire) || m.disposed.load(Ordering::Acquire) {
@@ -654,7 +654,7 @@ fn spawn_verify(attempt: Attempt, cancel: Arc<AtomicBool>) {
             }
             Err(error) => {
                 if !cancel.load(Ordering::Acquire) && !m.disposed.load(Ordering::Acquire) {
-                    eprintln!("opencode-rune: local background service verification failed: {error}");
+                    eprintln!("ninecode-rune: local background service verification failed: {error}");
                     dispatch(m, Event::VerifyFailed { attempt, error });
                 }
             }
@@ -686,22 +686,22 @@ fn probe_initial() -> Option<ConnectedService> {
 fn server_flags() -> (bool, bool) {
     let packaged = !cfg!(debug_assertions);
     let flag = |k: &str| std::env::var_os(k).is_some_and(|v| v == "1");
-    let reuse = !packaged && flag("OPENCODE_DESKTOP_REUSE_SERVER");
-    let isolated = !packaged && !reuse && flag("OPENCODE_DESKTOP_ISOLATED_SERVER");
+    let reuse = !packaged && flag("NINECODE_DESKTOP_REUSE_SERVER");
+    let isolated = !packaged && !reuse && flag("NINECODE_DESKTOP_ISOLATED_SERVER");
     (reuse, isolated)
 }
 
 fn registration_file(reuse: bool, isolated: bool, env: Option<&BTreeMap<String, String>>) -> Option<PathBuf> {
     let var = |k: &str| shell_env::lookup_env(env, k);
     if reuse {
-        if let Some(custom) = var("OPENCODE_DESKTOP_REUSE_SERVICE_FILE").filter(|v| !v.is_empty()) {
+        if let Some(custom) = var("NINECODE_DESKTOP_REUSE_SERVICE_FILE").filter(|v| !v.is_empty()) {
             return Some(PathBuf::from(custom));
         }
-        return service::state_dir_with(var).map(|d| d.join("opencode").join("service.json"));
+        return service::state_dir_with(var).map(|d| d.join("ninecode").join("service.json"));
     }
     let state = if isolated { crate::dirs::data()? } else { service::state_dir_with(var)? };
-    let name = opencode_kit::local_service::registration_filename(var);
-    Some(state.join("opencode").join(name))
+    let name = ninecode_kit::local_service::registration_filename(var);
+    Some(state.join("ninecode").join(name))
 }
 
 /// BackgroundService.ensure (packages/desktop/src/main/service/background-service.ts:52-156).
@@ -716,7 +716,7 @@ fn ensure_service(mode: ConnectMode, policy: VersionPolicy, disposed: &AtomicBoo
     {
         let keys: Vec<&str> = saved.keys().map(String::as_str).collect();
         eprintln!(
-            "opencode-rune: applying saved background service env keys: {}",
+            "ninecode-rune: applying saved background service env keys: {}",
             keys.join(", ")
         );
         shell_env::apply_saved_service_env(&mut env, saved);

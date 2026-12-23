@@ -17,9 +17,9 @@ pub(crate) use machine::Place;
 use machine::{Effect, Event, HeaderEvent, Held, ParkedStamp, Start, Why, has_non_user};
 
 use crate::pickers::PickerHost as _;
-use opencode_kit::client::{Incoming, Prompt, Request, Write};
-use opencode_kit::model::{Message, SessionInfo};
-use opencode_kit::servers::ServerKey;
+use ninecode_kit::client::{Incoming, Prompt, Request, Write};
+use ninecode_kit::model::{Message, SessionInfo};
+use ninecode_kit::servers::ServerKey;
 use rune::{Tracked, Tx};
 use rune::machine::Attempt;
 
@@ -104,12 +104,12 @@ impl App {
             created: *self.now_ms,
             updated: *self.now_ms,
             id: id.into(),
-            directory: opencode_kit::model::intern_directory(directory),
-            agent: opencode_kit::model::intern_agent_opt(&selection.agent),
-            model: opencode_kit::model::intern_model_opt(selection.model),
+            directory: ninecode_kit::model::intern_directory(directory),
+            agent: ninecode_kit::model::intern_agent_opt(&selection.agent),
+            model: ninecode_kit::model::intern_model_opt(selection.model),
             ..Default::default()
         };
-        info.project = self.project_for_session(&info).map(|p| opencode_kit::model::intern_project(&p.id)).unwrap_or_default();
+        info.project = self.project_for_session(&info).map(|p| ninecode_kit::model::intern_project(&p.id)).unwrap_or_default();
         self.sessions.insert(0, info);
         crate::windows::peer::touch(self);
         // The draft's tab becomes the session's, where it stands.
@@ -428,7 +428,7 @@ impl App {
     /// A late `Incoming::SendFailed` for a start the user already cancelled (or that timed out):
     /// the create request may have reached the server before failing, leaving an empty session
     /// behind; removing one the server never made is harmless
-    /// (`packages/app/src/new-session/composer-adapter.ts:198-226`, `opencode#68093`).
+    /// (`packages/app/src/new-session/composer-adapter.ts:198-226`, `ninecode#68093`).
     pub(crate) fn handle_cancelled_failed(&mut self, session: &str) -> bool {
         if !Tracked::untracked(&self.queue.starts).belongs_to(crate::servers::runtime::active(self), session) {
             return false;
@@ -460,7 +460,7 @@ impl App {
                         Box::new(move |s: &mut App, tx: &mut Tx| {
                             crate::servers::runtime::with_server(s, &key, |s| {
                                 if let Ok(dir) = &result {
-                                    opencode_kit::model::add_project_sandbox(&project, dir.clone());
+                                    ninecode_kit::model::add_project_sandbox(&project, dir.clone());
                                     s.worktree_updated(&project);
                                 }
                                 let now = *s.clock;
@@ -489,7 +489,7 @@ impl App {
 
     fn set_start_directory(&mut self, id: &str, directory: &str) {
         if let Some(info) = self.sessions.iter_mut().find(|s| s.id == id) {
-            info.directory = opencode_kit::model::intern_directory(directory);
+            info.directory = ninecode_kit::model::intern_directory(directory);
         }
         let server = crate::servers::runtime::active(self).clone();
         if let Some(tab) = self.tabs.iter_mut().find(|t| !t.is_draft() && t.server == server && t.id == id)
@@ -571,7 +571,7 @@ impl App {
     /// `Incoming::SendFailed` for a start: the session goes (the server has deleted whatever it
     /// made), and the new-session page comes back with the prompt in its composer. False when
     /// `session` no longer holds an unconfirmed start rollback.
-    pub(crate) fn start_failed(&mut self, session: &str, prompt: &str, error: &opencode_kit::wire_error::WireError, tx: &mut Tx) -> bool {
+    pub(crate) fn start_failed(&mut self, session: &str, prompt: &str, error: &ninecode_kit::wire_error::WireError, tx: &mut Tx) -> bool {
         if !Tracked::untracked(&self.queue.starts).belongs_to(crate::servers::runtime::active(self), session) {
             return false;
         }
@@ -674,13 +674,13 @@ impl App {
             let mut out = self.capture_draft(&draft);
             if let Some(text) = fallback_text {
                 let caret = text.len();
-                let entry = opencode_ui::prompt_history::Entry { text, pills: Vec::new() };
+                let entry = ninecode_ui::prompt_history::Entry { text, pills: Vec::new() };
                 merge_saved_drafts(&mut out, crate::rewind::SavedDraft { entry, caret, ..Default::default() });
             }
             let merged = if out.is_empty() { next } else { merge_saved_drafts(&mut out, next); out };
             self.apply_draft(&draft, merged);
         } else if let Some(text) = fallback_text {
-            let entry = opencode_ui::prompt_history::Entry { text, pills: Vec::new() };
+            let entry = ninecode_ui::prompt_history::Entry { text, pills: Vec::new() };
             let caret = entry.text.len();
             if on_session {
                 if self.composer.text.is_empty() && !self.composer_ext.attach.any() && !self.kernel.slots.get(&crate::quote::QUOTE).any() {
@@ -693,7 +693,7 @@ impl App {
         match why {
             Why::Quiet => {}
             Why::Failed { title, message } => crate::status_toast::fail(self, title, crate::status_toast::plain(&message)),
-            Why::TimedOut { title } => crate::status_toast::fail(self, title, opencode_i18n::t!("session.new.timedOut")),
+            Why::TimedOut { title } => crate::status_toast::fail(self, title, ninecode_i18n::t!("session.new.timedOut")),
         }
     }
 }
@@ -764,8 +764,8 @@ fn merge_saved_drafts(base: &mut crate::rewind::SavedDraft, next: crate::rewind:
 }
 
 fn saved_files_ordered(
-    files: Vec<opencode_kit::model::Attachment>,
-    mut dehydrated: Vec<(usize, opencode_runtime::DehydratedFile)>,
+    files: Vec<ninecode_kit::model::Attachment>,
+    mut dehydrated: Vec<(usize, ninecode_runtime::DehydratedFile)>,
 ) -> Vec<crate::restore::ParkedFile> {
     let mut out: Vec<crate::restore::ParkedFile> =
         files.into_iter().map(crate::restore::ParkedFile::loaded).collect();
@@ -787,7 +787,7 @@ fn same_parked_file(a: &crate::restore::ParkedFile, b: &crate::restore::ParkedFi
             attachment.media.is_none()
                 && !attachment.bytes.is_empty()
                 && (stub.size == 0 || attachment.bytes.len() == stub.size)
-                && opencode_storage::chunk::blob_id(&attachment.bytes) == stub.blob_id
+                && ninecode_storage::chunk::blob_id(&attachment.bytes) == stub.blob_id
         }
     }
 }

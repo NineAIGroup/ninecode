@@ -2,22 +2,22 @@ import { describe, expect, spyOn } from "bun:test"
 import { zstdCompressSync } from "node:zlib"
 import path from "path"
 import { TestClock } from "effect/testing"
-import { CodeMode, Tool } from "@opencode/codemode"
+import { CodeMode, Tool } from "@ninecode/codemode"
 import { Context, Effect, Exit, Fiber, Layer, Option, Result, Schema } from "effect"
-import { CodeModeRepl } from "@opencode/core/codemode/repl"
-import { CodeModeReplBlobRefTable, CodeModeReplBlobTable, CodeModeReplSessionTable } from "@opencode/core/codemode/sql"
-import { CodeModeSnapshots } from "@opencode/core/codemode/snapshots"
-import { CodeModeTool } from "@opencode/core/codemode/tool"
-import { DatabaseBatch } from "@opencode/core/database/batch"
-import { Database } from "@opencode/core/database/database"
-import { sqliteLayer } from "@opencode/core/database/sqlite.workerd"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Session } from "@opencode/core/session"
-import { SessionMessage } from "@opencode/core/session/message"
-import { SessionMessageTable, SessionTable } from "@opencode/core/session/sql"
-import { CallID, durablePhases, idempotent } from "@opencode/schema/tool"
+import { CodeModeRepl } from "@ninecode/core/codemode/repl"
+import { CodeModeReplBlobRefTable, CodeModeReplBlobTable, CodeModeReplSessionTable } from "@ninecode/core/codemode/sql"
+import { CodeModeSnapshots } from "@ninecode/core/codemode/snapshots"
+import { CodeModeTool } from "@ninecode/core/codemode/tool"
+import { DatabaseBatch } from "@ninecode/core/database/batch"
+import { Database } from "@ninecode/core/database/database"
+import { sqliteLayer } from "@ninecode/core/database/sqlite.workerd"
+import { Project } from "@ninecode/core/project"
+import { ProjectTable } from "@ninecode/core/project/sql"
+import { AbsolutePath } from "@ninecode/core/schema"
+import { Session } from "@ninecode/core/session"
+import { SessionMessage } from "@ninecode/core/session/message"
+import { SessionMessageTable, SessionTable } from "@ninecode/core/session/sql"
+import { CallID, durablePhases, idempotent } from "@ninecode/schema/tool"
 import { eq } from "drizzle-orm"
 import { makeDurableObjectStorage } from "../fixture/durable-object-storage"
 import { tempGlobalLayer } from "../fixture/global"
@@ -968,7 +968,7 @@ describe("CodeModeRepl", () => {
 
   it.live("restores a trimmed globalThis on the first execute of a cold process, and keeps working warm", () =>
     Effect.gen(function* () {
-      const file = path.join((yield* tmpdirScoped()).path, "opencode.db")
+      const file = path.join((yield* tmpdirScoped()).path, "ninecode.db")
       const setup = yield* makeDb(Database.layer({ path: file }))
       const sid = Session.ID.make("ses_gt_cold")
       yield* setup.insertSession(sid)

@@ -1,5 +1,5 @@
 //! Mutating actions for the model preset menu
-//! (`packages/app/src/providers/models/preset-menu.tsx`, `opencode#69456`).
+//! (`packages/app/src/providers/models/preset-menu.tsx`, `ninecode#69456`).
 
 use rune::Tx;
 

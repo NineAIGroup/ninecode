@@ -1,47 +1,47 @@
-import { TestAI } from "@opencode/ai/testing"
+import { TestAI } from "@ninecode/ai/testing"
 import { expect, test } from "bun:test"
-import { AIError, StreamEvent, Message, ToolDefinition, type LLMRequest } from "@opencode/ai/effect"
-import { ChatCompletions } from "@opencode/ai/apis"
-import { Google } from "@opencode/ai/providers/google"
-import { Database } from "@opencode/core/database/database"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { aiClient } from "@opencode/core/effect/app-node-platform"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Bus } from "@opencode/core/bus"
-import { EventTable } from "@opencode/core/event/sql"
-import { Instructions } from "@opencode/core/instructions/index"
-import { Flag } from "@opencode/core/flag"
-import { Job } from "@opencode/core/job"
-import { SessionCompaction } from "@opencode/core/session/compaction"
-import { SessionCompactionBackground } from "@opencode/core/session/compaction-background"
-import { CodeModeAgents } from "@opencode/core/codemode/agents"
-import { SessionCompactionSubagents } from "@opencode/core/session/compaction-subagents"
-import type { SessionContext } from "@opencode/core/session/context"
-import { MessageDecodeError } from "@opencode/core/session/error"
-import { SessionEvent } from "@opencode/core/session/event"
-import { SessionHistory } from "@opencode/core/session/history"
-import { SessionMessage } from "@opencode/core/session/message"
-import { SessionModelRequest } from "@opencode/core/session/model-request"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { Token } from "@opencode/core/util/token"
-import { SessionProjector } from "@opencode/core/session/projector"
-import { SessionRecentText } from "@opencode/core/session/recent-text"
-import { SessionRunnerModel } from "@opencode/core/session/runner/model"
-import { toLLMMessages } from "@opencode/core/session/runner/to-llm-message"
-import { SessionMessageTable, SessionTable } from "@opencode/core/session/sql"
-import { SessionStore } from "@opencode/core/session/store"
-import { Session } from "@opencode/core/session"
-import { Location } from "@opencode/core/location"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { App } from "@opencode/core/app"
-import { Agent } from "@opencode/core/agent"
-import { Model } from "@opencode/core/model"
-import { Provider } from "@opencode/core/provider"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Money } from "@opencode/schema/money"
-import { Skill } from "@opencode/schema/skill"
-import { Shell } from "@opencode/schema/shell"
+import { AIError, StreamEvent, Message, ToolDefinition, type LLMRequest } from "@ninecode/ai/effect"
+import { ChatCompletions } from "@ninecode/ai/apis"
+import { Google } from "@ninecode/ai/providers/google"
+import { Database } from "@ninecode/core/database/database"
+import { AppNodeBuilder } from "@ninecode/core/effect/app-node-builder"
+import { aiClient } from "@ninecode/core/effect/app-node-platform"
+import { LayerNode } from "@ninecode/util/effect/layer-node"
+import { Bus } from "@ninecode/core/bus"
+import { EventTable } from "@ninecode/core/event/sql"
+import { Instructions } from "@ninecode/core/instructions/index"
+import { Flag } from "@ninecode/core/flag"
+import { Job } from "@ninecode/core/job"
+import { SessionCompaction } from "@ninecode/core/session/compaction"
+import { SessionCompactionBackground } from "@ninecode/core/session/compaction-background"
+import { CodeModeAgents } from "@ninecode/core/codemode/agents"
+import { SessionCompactionSubagents } from "@ninecode/core/session/compaction-subagents"
+import type { SessionContext } from "@ninecode/core/session/context"
+import { MessageDecodeError } from "@ninecode/core/session/error"
+import { SessionEvent } from "@ninecode/core/session/event"
+import { SessionHistory } from "@ninecode/core/session/history"
+import { SessionMessage } from "@ninecode/core/session/message"
+import { SessionModelRequest } from "@ninecode/core/session/model-request"
+import { PluginHooks } from "@ninecode/core/plugin/hooks"
+import { Token } from "@ninecode/core/util/token"
+import { SessionProjector } from "@ninecode/core/session/projector"
+import { SessionRecentText } from "@ninecode/core/session/recent-text"
+import { SessionRunnerModel } from "@ninecode/core/session/runner/model"
+import { toLLMMessages } from "@ninecode/core/session/runner/to-llm-message"
+import { SessionMessageTable, SessionTable } from "@ninecode/core/session/sql"
+import { SessionStore } from "@ninecode/core/session/store"
+import { Session } from "@ninecode/core/session"
+import { Location } from "@ninecode/core/location"
+import { Project } from "@ninecode/core/project"
+import { ProjectTable } from "@ninecode/core/project/sql"
+import { App } from "@ninecode/core/app"
+import { Agent } from "@ninecode/core/agent"
+import { Model } from "@ninecode/core/model"
+import { Provider } from "@ninecode/core/provider"
+import { AbsolutePath } from "@ninecode/core/schema"
+import { Money } from "@ninecode/schema/money"
+import { Skill } from "@ninecode/schema/skill"
+import { Shell } from "@ninecode/schema/shell"
 import { DateTime, Deferred, Effect, Fiber, Layer, Schema, Stream, Tracer } from "effect"
 import { TestClock } from "effect/testing"
 import { asc, eq, inArray, sql } from "drizzle-orm"
@@ -729,15 +729,15 @@ it.effect("manual compaction summarizes short context instead of no-op", () =>
     expect(requests).toHaveLength(1)
     expect(requests[0]?.affinity).toBe(parentID)
     expect(requests[0]?.http?.headers).toEqual({
-      "x-opencode-session-id": session.id,
-      "x-opencode-parent-session-id": parentID,
+      "x-ninecode-session-id": session.id,
+      "x-ninecode-parent-session-id": parentID,
       "x-session-affinity": parentID,
       "X-Session-Id": parentID,
       "x-parent-session-id": parentID,
       "User-Agent": App.useragent(App.make()),
-      "x-opencode-project": Project.ID.global,
-      "x-opencode-session": parentID,
-      "x-opencode-client": "opencode",
+      "x-ninecode-project": Project.ID.global,
+      "x-ninecode-session": parentID,
+      "x-ninecode-client": "ninecode",
     })
     expect(requests[0]?.maxTokens).toBe(30_000)
     expect(JSON.stringify(requests[0]?.messages)).toContain("Manual compaction should include this short conversation.")

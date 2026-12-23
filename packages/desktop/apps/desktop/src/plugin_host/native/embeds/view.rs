@@ -5,7 +5,7 @@
 use rune::el;
 use rune::{Align, El, col, icon, text};
 use rune_psychoscript::NodeArgs;
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 
 use super::{EMBEDS, EmbedPhase, UNAVAILABLE_MSG};
 #[cfg(not(target_arch = "wasm32"))]

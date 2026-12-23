@@ -2,7 +2,7 @@
 //! draft tab's new-session page, or a session on one of the servers the app keeps live at once
 //! (`/server/<base64 server>/session/<id>`).
 
-use opencode_kit::servers::ServerKey;
+use ninecode_kit::servers::ServerKey;
 
 impl crate::App {
     /// Home is still the persisted fallback for an empty window. Resolve it after
@@ -47,7 +47,7 @@ pub enum Route {
     /// Empty window, including restored legacy Home routes and server setup.
     #[default]
     Home,
-    /// Automations screen (`/automations`, opencode#66393).
+    /// Automations screen (`/automations`, ninecode#66393).
     Automations,
     /// Session `id` on `server`. The window works against `server` while it shows it
     /// (`servers::runtime`'s checkout).

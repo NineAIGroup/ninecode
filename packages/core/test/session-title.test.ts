@@ -1,32 +1,32 @@
-import { TestAI } from "@opencode/ai/testing"
+import { TestAI } from "@ninecode/ai/testing"
 import { beforeEach, expect } from "bun:test"
-import { ai, AI, AIError, StreamEvent, Message, SystemPart, type LLMRequest } from "@opencode/ai/effect"
-import { ChatCompletions } from "@opencode/ai/apis"
-import { openai } from "@opencode/ai/providers/openai"
-import { Agent } from "@opencode/core/agent"
-import { Database } from "@opencode/core/database/database"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { aiClient } from "@opencode/core/effect/app-node-platform"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Bus } from "@opencode/core/bus"
-import { SessionEvent } from "@opencode/core/session/event"
-import { SessionMessage } from "@opencode/core/session/message"
-import { SessionProjector } from "@opencode/core/session/projector"
-import { SessionRunnerModel } from "@opencode/core/session/runner/model"
-import { SessionTable } from "@opencode/core/session/sql"
-import { SessionStore } from "@opencode/core/session/store"
-import { SessionTitle } from "@opencode/core/session/title"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { PluginSupervisor } from "@opencode/core/plugin/supervisor"
-import { Location } from "@opencode/core/location"
-import { Session } from "@opencode/core/session"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { App } from "@opencode/core/app"
-import { Model } from "@opencode/core/model"
-import { Provider } from "@opencode/core/provider"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Money } from "@opencode/schema/money"
+import { ai, AI, AIError, StreamEvent, Message, SystemPart, type LLMRequest } from "@ninecode/ai/effect"
+import { ChatCompletions } from "@ninecode/ai/apis"
+import { openai } from "@ninecode/ai/providers/openai"
+import { Agent } from "@ninecode/core/agent"
+import { Database } from "@ninecode/core/database/database"
+import { AppNodeBuilder } from "@ninecode/core/effect/app-node-builder"
+import { aiClient } from "@ninecode/core/effect/app-node-platform"
+import { LayerNode } from "@ninecode/util/effect/layer-node"
+import { Bus } from "@ninecode/core/bus"
+import { SessionEvent } from "@ninecode/core/session/event"
+import { SessionMessage } from "@ninecode/core/session/message"
+import { SessionProjector } from "@ninecode/core/session/projector"
+import { SessionRunnerModel } from "@ninecode/core/session/runner/model"
+import { SessionTable } from "@ninecode/core/session/sql"
+import { SessionStore } from "@ninecode/core/session/store"
+import { SessionTitle } from "@ninecode/core/session/title"
+import { PluginHooks } from "@ninecode/core/plugin/hooks"
+import { PluginSupervisor } from "@ninecode/core/plugin/supervisor"
+import { Location } from "@ninecode/core/location"
+import { Session } from "@ninecode/core/session"
+import { Project } from "@ninecode/core/project"
+import { ProjectTable } from "@ninecode/core/project/sql"
+import { App } from "@ninecode/core/app"
+import { Model } from "@ninecode/core/model"
+import { Provider } from "@ninecode/core/provider"
+import { AbsolutePath } from "@ninecode/core/schema"
+import { Money } from "@ninecode/schema/money"
 import { Deferred, Effect, Fiber, Layer, Stream } from "effect"
 import { FetchHttpClient } from "effect/http"
 import { testEffect } from "./lib/effect"
@@ -208,13 +208,13 @@ it.effect("generates a title from the sole user message and renames the session"
 
     expect(requests).toHaveLength(1)
     expect(requests[0]?.http?.headers).toEqual({
-      "x-opencode-session-id": sessionID,
+      "x-ninecode-session-id": sessionID,
       "x-session-affinity": sessionID,
       "X-Session-Id": sessionID,
       "User-Agent": App.useragent(App.make()),
-      "x-opencode-project": Project.ID.global,
-      "x-opencode-session": sessionID,
-      "x-opencode-client": "opencode",
+      "x-ninecode-project": Project.ID.global,
+      "x-ninecode-session": sessionID,
+      "x-ninecode-client": "ninecode",
     })
     expect(requests[0]?.affinity).toBe(sessionID)
     expect(requests[0]?.tools).toEqual([])

@@ -3,9 +3,9 @@
 
 #![forbid(unsafe_code)]
 
-use opencode_search::query::percent_encode as encode_component;
-use opencode_plugin_runtime::bindings::{Bytes, TypedCompleter};
-use opencode_plugin_spec as spec;
+use ninecode_search::query::percent_encode as encode_component;
+use ninecode_plugin_runtime::bindings::{Bytes, TypedCompleter};
+use ninecode_plugin_spec as spec;
 use rune_psychoscript::Data;
 
 use super::raw_workspace_dir;
@@ -30,7 +30,7 @@ fn clean_rel(path: &str) -> Result<String, String> {
     Ok(norm.to_owned())
 }
 
-fn live_workspace() -> Option<(opencode_kit::client::Server, String)> {
+fn live_workspace() -> Option<(ninecode_kit::client::Server, String)> {
     cx::with_app(|app| {
         if !app.live() {
             return None;
@@ -148,12 +148,12 @@ fn missing_stat() -> spec::StatResult {
 }
 
 async fn fetch_dir_entries(
-    srv: &opencode_kit::client::Server,
+    srv: &ninecode_kit::client::Server,
     dir: &str,
     rel: &str,
     limit: Option<usize>,
 ) -> Option<Vec<spec::DirEntry>> {
-    let entries = opencode_kit::servers::fs::list_entries(srv, dir, rel).await.ok()??;
+    let entries = ninecode_kit::servers::fs::list_entries(srv, dir, rel).await.ok()??;
     let cap = limit.map_or(entries.len(), |n| entries.len().min(n));
     let mut out = Vec::with_capacity(cap);
     for (raw_path, is_dir) in entries.into_iter().take(cap) {

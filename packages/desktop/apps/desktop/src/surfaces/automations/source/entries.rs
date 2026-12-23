@@ -4,8 +4,8 @@ use std::borrow::Cow;
 use std::cell::OnceCell;
 use std::rc::Rc;
 
-use opencode_kit::model::{AutomationAction, AutomationInfo, AutomationTarget, AutomationTrigger};
-use opencode_kit::servers::ServerKey;
+use ninecode_kit::model::{AutomationAction, AutomationInfo, AutomationTarget, AutomationTrigger};
+use ninecode_kit::servers::ServerKey;
 use rustc_hash::FxHashMap;
 use serde_json::{Map, Value};
 
@@ -341,7 +341,7 @@ pub fn projection(s: &App) -> Projection {
         ),
         sessions: crate::session_cost::sessions_structural_version(s),
         tabs: (rune::Tracked::id(&s.tabs), rune::Tracked::version(&s.tabs)),
-        locale: opencode_i18n::I18N.locale(),
+        locale: ninecode_i18n::I18N.locale(),
         tz_offsets: local_tz_offsets(*s.now_ms),
     };
     if let Ok(cache) = st.entries_cache.try_borrow()

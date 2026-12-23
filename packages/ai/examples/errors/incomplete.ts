@@ -1,5 +1,5 @@
-import { AI, AIError } from "@opencode/ai"
-import { openai } from "@opencode/ai/providers"
+import { AI, AIError } from "@ninecode/ai"
+import { openai } from "@ninecode/ai/providers"
 
 export async function main(fetch?: typeof globalThis.fetch) {
   const ai = AI.make({ fetch })

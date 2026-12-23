@@ -1,11 +1,11 @@
-//! Desktop and web host adapter for `opencode-feature-notifications` (`features/notifications`).
+//! Desktop and web host adapter for `ninecode-feature-notifications` (`features/notifications`).
 //!
 //! Uses `rune-notify` (Notification Center on macOS, Windows toasts on Windows, D-Bus on Linux,
 //! and the browser `Notification` API on `wasm32`), with a Service Worker `showNotification`
 //! fallback on `wasm32` for PWAs where page-level `new Notification(...)` throws `TypeError`.
 
 #[allow(unused_imports)]
-pub use opencode_feature_notifications::{
+pub use ninecode_feature_notifications::{
     Ask, CAP, Choice, Coordinator, Kind, Kinds, Note, NotificationReply, NotificationsHost,
     Notifier, Outcome, PLUGIN_CAP, PluginNotice, Sink, WaitState, actions, answered, claim_plugin_notice,
     clear_all_extensions, clear_extension, clear_plugin_notifications, extension_notifications_allowed,
@@ -13,9 +13,9 @@ pub use opencode_feature_notifications::{
     seen, seen_if_shown, take_extension_evicted,
 };
 
-use opencode_kernel::{Feature, KernelBuilder, Slot};
-use opencode_kit::client::Server;
-use opencode_kit::servers::ServerKey;
+use ninecode_kernel::{Feature, KernelBuilder, Slot};
+use ninecode_kit::client::Server;
+use ninecode_kit::servers::ServerKey;
 use rune::Tx;
 
 use crate::App;
@@ -46,7 +46,7 @@ pub(crate) fn request_permission() {
 
 /// Drops queued actionable clicks (and their wait state) targeting `server`.
 pub(crate) fn forget_server(s: &App, server: &ServerKey) {
-    opencode_feature_notifications::forget_server(s, server);
+    ninecode_feature_notifications::forget_server(s, server);
 }
 
 /// Clears any delivered `"Response ready"` / `"Session error"` notification for the session
@@ -63,7 +63,7 @@ pub(crate) fn seen_routed(s: &mut App) {
         crate::launch::saved::page_tab::root_of(s, &id).to_owned()
     });
     let root = found.unwrap_or(id);
-    opencode_feature_notifications::seen_on(s, &server, &root);
+    ninecode_feature_notifications::seen_on(s, &server, &root);
 }
 
 impl NotificationsHost for App {
@@ -116,10 +116,10 @@ impl NotificationsHost for App {
         let transcript = rune::Tracked::untracked(&self.transcripts).get(session_id)?;
         for msg in transcript.messages.iter().rev() {
             match msg {
-                opencode_kit::model::Message::User { .. } => break,
-                opencode_kit::model::Message::Assistant(a) => {
+                ninecode_kit::model::Message::User { .. } => break,
+                ninecode_kit::model::Message::Assistant(a) => {
                     for part in a.parts.iter().rev() {
-                        if let opencode_kit::model::Part::Text { text } = part
+                        if let ninecode_kit::model::Part::Text { text } = part
                             && !text.is_blank()
                         {
                             return Some(text.as_cow().into_owned());
@@ -136,8 +136,8 @@ impl NotificationsHost for App {
         let transcript = rune::Tracked::untracked(&self.transcripts).get(session_id)?;
         for msg in transcript.messages.iter().rev() {
             match msg {
-                opencode_kit::model::Message::User { .. } => break,
-                opencode_kit::model::Message::Assistant(a) => {
+                ninecode_kit::model::Message::User { .. } => break,
+                ninecode_kit::model::Message::Assistant(a) => {
                     if let Some(failure) = a.failure() {
                         let detail = failure.message.trim();
                         if !detail.is_empty() {
@@ -340,25 +340,25 @@ pub fn event(app: &mut App, e: &crate::events::StreamEvent, sid: &str) {
 /// A notification's link, opened with the app (`deep_links`).
 #[cfg(not(target_arch = "wasm32"))]
 pub fn clicked(_: &mut App, click: &rune_notify::Click) {
-    opencode_feature_notifications::clicked(click);
+    ninecode_feature_notifications::clicked(click);
 }
 
 /// Gives a windowed run the app's identity before its window opens.
 #[cfg(not(target_arch = "wasm32"))]
 pub fn identify() {
-    opencode_feature_notifications::identify(&crate::launch::product(), crate::headless());
+    ninecode_feature_notifications::identify(&crate::launch::product(), crate::headless());
 }
 
 /// Settles Windows toast registration and starts serving toast activations off the UI thread.
 pub fn settle_identity() {
     #[cfg(not(target_arch = "wasm32"))]
-    opencode_feature_notifications::settle_identity(&crate::launch::product(), crate::headless());
+    ninecode_feature_notifications::settle_identity(&crate::launch::product(), crate::headless());
 }
 
 /// Captures a COM toast-button activation when launched after quit.
 #[cfg(not(target_arch = "wasm32"))]
 pub fn take_activation(args: &[String]) {
-    opencode_feature_notifications::take_activation(args, &crate::launch::product());
+    ninecode_feature_notifications::take_activation(args, &crate::launch::product());
 }
 
 impl App {
@@ -461,8 +461,8 @@ impl App {
                 return false;
             }
             let (form, required) = match self.pending.iter().find(|p| p.id() == req_id.as_str()) {
-                Some(opencode_kit::model::Pending::Form { .. }) => (true, false),
-                Some(opencode_kit::model::Pending::Permission { required, .. }) => (false, *required),
+                Some(ninecode_kit::model::Pending::Form { .. }) => (true, false),
+                Some(ninecode_kit::model::Pending::Permission { required, .. }) => (false, *required),
                 None => (!req_id.starts_with("per"), false),
             };
             form || (!sent.busy(req_id) && (!self.auto_accepts(session) || required))

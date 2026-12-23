@@ -1,59 +1,59 @@
-import { Database } from "@opencode/core/database/database"
-import { V1Migration } from "@opencode/core/database/v1-migration"
-import { App } from "@opencode/core/app"
-import { CodeModeApi } from "@opencode/core/codemode/api"
-import { ServerHandoff } from "@opencode/core/codemode/handoff-signal"
-import { CodeModeSnapshotFile } from "@opencode/core/codemode/snapshot-file"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Node } from "@opencode/util/effect/app-node"
-import { fetchLayer, httpClient, httpFetch } from "@opencode/util/effect/app-node-platform"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Bus } from "@opencode/core/bus"
-import { EventLogger } from "@opencode/core/event-logger"
-import { FileSystemSearch } from "@opencode/core/filesystem/search"
-import { Credential } from "@opencode/core/credential"
-import { EnvSecret } from "@opencode/core/env-secret"
-import { Config } from "@opencode/core/config"
-import { PermissionSaved } from "@opencode/core/permission/saved"
-import { BrowserTunnelGateway } from "@opencode/core/experimental/browser-tunnel"
-import { PtyTicket } from "@opencode/core/pty/ticket"
-import { PersistentPty } from "@opencode/core/persistent-pty"
-import { Project } from "@opencode/core/project"
-import { BlobStore } from "@opencode/core/blob-store"
-import { VideoGeneration } from "@opencode/core/video-generation"
-import { Worktree } from "@opencode/core/worktree"
-import { Session } from "@opencode/core/session"
-import { Instance } from "@opencode/core/instance/service"
-import { SessionAsset } from "@opencode/core/session/asset"
-import { SessionTransfer } from "@opencode/core/session/transfer"
-import { InstructionEntry } from "@opencode/core/session/instruction-entry"
-import { ShellSelect } from "@opencode/core/shell/select"
-import { Shell } from "@opencode/core/shell"
-import { Job } from "@opencode/core/job"
-import { KV } from "@opencode/core/kv"
-import { Mcp } from "@opencode/core/mcp/index"
-import { Global } from "@opencode/util/global"
-import { FSUtil } from "@opencode/util/fs-util"
-import { InstructionDiscovery } from "@opencode/core/instruction-discovery"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { LocationActivity } from "@opencode/core/location-activity"
-import { Identity } from "@opencode/core/machine/identity"
-import { Machines } from "@opencode/core/machine/machines"
-import { SessionSearchBuild } from "@opencode/core/session/search-build"
-import { ModelsDev } from "@opencode/core/models-dev"
-import { SessionRestart } from "@opencode/core/session/execution/restart"
-import { Automation } from "@opencode/core/automation"
-import { PluginUpdate } from "@opencode/core/plugin/update"
-import { SdkPlugins } from "@opencode/core/plugin/sdk"
-import { WellKnown } from "@opencode/core/wellknown"
-import { PushList } from "@opencode/core/push/list"
-import { PushSender } from "@opencode/core/push/sender"
-import { PushWatcher } from "@opencode/core/push/watcher"
-import { Workspace } from "@opencode/core/workspace"
-import { Environments } from "@opencode/core/environments"
-import { WorkspaceConnector } from "@opencode/core/environment/workspace-connector"
-import { Watcher } from "@opencode/core/filesystem/watcher"
-import { FileWatch } from "@opencode/core/filesystem/file-watch"
+import { Database } from "@ninecode/core/database/database"
+import { V1Migration } from "@ninecode/core/database/v1-migration"
+import { App } from "@ninecode/core/app"
+import { CodeModeApi } from "@ninecode/core/codemode/api"
+import { ServerHandoff } from "@ninecode/core/codemode/handoff-signal"
+import { CodeModeSnapshotFile } from "@ninecode/core/codemode/snapshot-file"
+import { LayerNode } from "@ninecode/util/effect/layer-node"
+import { Node } from "@ninecode/util/effect/app-node"
+import { fetchLayer, httpClient, httpFetch } from "@ninecode/util/effect/app-node-platform"
+import { AppNodeBuilder } from "@ninecode/core/effect/app-node-builder"
+import { Bus } from "@ninecode/core/bus"
+import { EventLogger } from "@ninecode/core/event-logger"
+import { FileSystemSearch } from "@ninecode/core/filesystem/search"
+import { Credential } from "@ninecode/core/credential"
+import { EnvSecret } from "@ninecode/core/env-secret"
+import { Config } from "@ninecode/core/config"
+import { PermissionSaved } from "@ninecode/core/permission/saved"
+import { BrowserTunnelGateway } from "@ninecode/core/experimental/browser-tunnel"
+import { PtyTicket } from "@ninecode/core/pty/ticket"
+import { PersistentPty } from "@ninecode/core/persistent-pty"
+import { Project } from "@ninecode/core/project"
+import { BlobStore } from "@ninecode/core/blob-store"
+import { VideoGeneration } from "@ninecode/core/video-generation"
+import { Worktree } from "@ninecode/core/worktree"
+import { Session } from "@ninecode/core/session"
+import { Instance } from "@ninecode/core/instance/service"
+import { SessionAsset } from "@ninecode/core/session/asset"
+import { SessionTransfer } from "@ninecode/core/session/transfer"
+import { InstructionEntry } from "@ninecode/core/session/instruction-entry"
+import { ShellSelect } from "@ninecode/core/shell/select"
+import { Shell } from "@ninecode/core/shell"
+import { Job } from "@ninecode/core/job"
+import { KV } from "@ninecode/core/kv"
+import { Mcp } from "@ninecode/core/mcp/index"
+import { Global } from "@ninecode/util/global"
+import { FSUtil } from "@ninecode/util/fs-util"
+import { InstructionDiscovery } from "@ninecode/core/instruction-discovery"
+import { LocationServiceMap } from "@ninecode/core/location-service-map"
+import { LocationActivity } from "@ninecode/core/location-activity"
+import { Identity } from "@ninecode/core/machine/identity"
+import { Machines } from "@ninecode/core/machine/machines"
+import { SessionSearchBuild } from "@ninecode/core/session/search-build"
+import { ModelsDev } from "@ninecode/core/models-dev"
+import { SessionRestart } from "@ninecode/core/session/execution/restart"
+import { Automation } from "@ninecode/core/automation"
+import { PluginUpdate } from "@ninecode/core/plugin/update"
+import { SdkPlugins } from "@ninecode/core/plugin/sdk"
+import { WellKnown } from "@ninecode/core/wellknown"
+import { PushList } from "@ninecode/core/push/list"
+import { PushSender } from "@ninecode/core/push/sender"
+import { PushWatcher } from "@ninecode/core/push/watcher"
+import { Workspace } from "@ninecode/core/workspace"
+import { Environments } from "@ninecode/core/environments"
+import { WorkspaceConnector } from "@ninecode/core/environment/workspace-connector"
+import { Watcher } from "@ninecode/core/filesystem/watcher"
+import { FileWatch } from "@ninecode/core/filesystem/file-watch"
 import { HttpEffect, HttpRouter, UrlParams } from "effect/http"
 import { HttpApiBuilder } from "effect/http-api"
 import { Context, Effect, Layer, Option } from "effect"
@@ -173,9 +173,9 @@ function makeRoutes(
   overrides: LayerNode.Replacements,
 ) {
   const auth = ServerAuth.Config.configLayer({ password })
-  // Code Mode `opencode://` fetches go straight to this router, set once the router below is built. They carry the
+  // Code Mode `ninecode://` fetches go straight to this router, set once the router below is built. They carry the
   // server's own credential, added here after the script handed the request over, so the script never sees it.
-  const credential = Option.map(password, (value) => `Basic ${Base64.encode(`opencode:${value}`)}`)
+  const credential = Option.map(password, (value) => `Basic ${Base64.encode(`ninecode:${value}`)}`)
   let internal: ((request: Request) => Promise<Response>) | undefined
   const standard: LayerNode.Replacements = [
     CodeModeApi.node.replace(
@@ -185,7 +185,7 @@ function makeRoutes(
           fetch: (request) =>
             Effect.suspend(() => {
               const handle = internal
-              if (!handle) return Effect.fail(new Error("The OpenCode API is not ready yet."))
+              if (!handle) return Effect.fail(new Error("The NineCode API is not ready yet."))
               if (Option.isSome(credential)) request.headers.set("authorization", credential.value)
               return Effect.tryPromise({
                 try: () => handle(request),
@@ -224,7 +224,7 @@ function makeRoutes(
     Mcp.node.replace(
       Mcp.configured({
         clientInfo: {
-          name: "opencode",
+          name: "ninecode",
           version: options.app?.version ?? "unknown",
         },
       }),
@@ -235,7 +235,7 @@ function makeRoutes(
   const serviceLayer = options.simulation
     ? Layer.unwrap(
         Effect.gen(function* () {
-          const { simulationReplacements } = yield* Effect.promise(() => import("@opencode/simulation/backend"))
+          const { simulationReplacements } = yield* Effect.promise(() => import("@ninecode/simulation/backend"))
           const simulation = yield* simulationReplacements({ version: App.make(options.app).version })
           return build([...overrides, ...simulation])
         }),

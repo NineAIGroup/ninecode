@@ -1,16 +1,16 @@
-import { Npm } from "@opencode/util/npm"
+import { Npm } from "@ninecode/util/npm"
 import { describe, expect } from "bun:test"
 import { Cause, Effect, Layer } from "effect"
 import fs from "fs/promises"
 import os from "os"
 import path from "path"
-import { AISDK } from "@opencode/core/aisdk"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Model } from "@opencode/core/model"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { DynamicProviderPlugin } from "@opencode/core/plugin/provider/dynamic"
-import { Provider } from "@opencode/core/provider"
+import { AISDK } from "@ninecode/core/aisdk"
+import { AppNodeBuilder } from "@ninecode/core/effect/app-node-builder"
+import { Model } from "@ninecode/core/model"
+import { Plugin } from "@ninecode/core/plugin"
+import { PluginHost } from "@ninecode/core/plugin/host"
+import { DynamicProviderPlugin } from "@ninecode/core/plugin/provider/dynamic"
+import { Provider } from "@ninecode/core/provider"
 import { testEffect } from "../lib/effect"
 import { PluginTestLayer } from "./fixture"
 
@@ -39,7 +39,7 @@ const addPlugin = Effect.fn(function* (npm?: Npm.Interface) {
 function tempPackage(source: string) {
   return Effect.acquireRelease(
     Effect.promise(async () => {
-      const directory = await fs.mkdtemp(path.join(os.tmpdir(), "opencode-provider-dynamic-"))
+      const directory = await fs.mkdtemp(path.join(os.tmpdir(), "ninecode-provider-dynamic-"))
       await Bun.write(path.join(directory, "provider.mjs"), source)
       await Bun.write(
         path.join(directory, "package.json"),

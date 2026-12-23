@@ -1,5 +1,5 @@
 //! `PluginHost`: plugins as PsychoScript (CommonJS JavaScript) source and a `plugin.toml` against
-//! the engine-agnostic contract (`opencode-plugin-spec`), run on `rune-psychoscript`, one VM per plugin half.
+//! the engine-agnostic contract (`ninecode-plugin-spec`), run on `rune-psychoscript`, one VM per plugin half.
 //!
 //! - **Two hosts.** A window's [`PluginHost`] (`WindowPluginHost`) runs every plugin's window
 //!   half, `init.js`; the process's `AppPluginHost` ([`app_half`]) runs each `app.js` once,
@@ -15,7 +15,7 @@
 //!   version, its props, the theme and a stamp of what it read last time ([`cx::Dep`]); an
 //!   unchanged frame enters no VM.
 //! - **Host-kept state** ([`bridge::shared`]): each plugin's stores, what the app knows that
-//!   plugins ask about, and their images; processes (`opencode_plugin_runtime::process`) and background work ([`tasks`])
+//!   plugins ask about, and their images; processes (`ninecode_plugin_runtime::process`) and background work ([`tasks`])
 //!   off the app's thread; icons and strings interned for Rune's `&'static` data ([`icons`]).
 
 pub mod aux_windows;
@@ -27,7 +27,7 @@ mod scopes;
 pub mod services;
 pub(crate) mod ui;
 
-pub use opencode_plugin_runtime::{catalogs, flyout, icons, images, machines, tasks};
+pub use ninecode_plugin_runtime::{catalogs, flyout, icons, images, machines, tasks};
 
 pub use bridge::{commands, console, cx, project_request, requests, server_sources, servers, stores};
 pub(crate) use bridge::contrib;
@@ -193,7 +193,7 @@ pub struct PluginHost {
     /// Per-plugin model-picker row annotations (`Models:SetBadges`), keyed by plugin id and tagged
     /// with the VM id that set them so reload/stop drops stale entries.
     pub(crate) model_badges: BTreeMap<String, (u64, ModelBadgeMap)>,
-    /// Per-plugin OpenCode Go usage windows for the model picker header (`Models:SetGoUsage`).
+    /// Per-plugin NineCode Go usage windows for the model picker header (`Models:SetGoUsage`).
     pub(crate) go_usage: BTreeMap<String, (u64, session_view::pickers::GoUsage)>,
     pub overlay: Overlay,
     pub dialog: Option<OpenDialog>,
@@ -256,7 +256,7 @@ pub struct PluginHost {
     /// Last idle/bucketed `app.side_width(laid_w)` across active horizontal divider drags for `Dep::SideWidth`.
     pub(crate) drag_side_width: Cell<Option<f32>>,
     /// In-flight MCP tool calls owned by this window's plugin VMs, with their deadlines.
-    pub(crate) mcp_calls: RefCell<HashMap<u64, (opencode_kit::client_mcp::McpCall, rune::time::Instant)>>,
+    pub(crate) mcp_calls: RefCell<HashMap<u64, (ninecode_kit::client_mcp::McpCall, rune::time::Instant)>>,
     /// Next MCP tool call id for this window.
     pub(crate) next_mcp_call: Cell<u64>,
     /// Server events plugins listen for, waiting for the next poll: `(server_id, ty, data)`.
@@ -338,12 +338,12 @@ impl PluginHost {
         }
     }
 
-    /// Active OpenCode Go usage windows published for the model picker header (`Models:SetGoUsage`).
+    /// Active NineCode Go usage windows published for the model picker header (`Models:SetGoUsage`).
     pub fn go_usage(&self) -> Option<session_view::pickers::GoUsage> {
         self.go_usage.values().next().map(|(_, go)| *go)
     }
 
-    /// Replaces `plugin`'s OpenCode Go usage windows (`None` clears them).
+    /// Replaces `plugin`'s NineCode Go usage windows (`None` clears them).
     pub fn set_go_usage(&mut self, plugin: &str, vm: u64, go: Option<session_view::pickers::GoUsage>) {
         match go {
             Some(go) => { self.go_usage.insert(plugin.to_owned(), (vm, go)); }
@@ -489,16 +489,16 @@ fn has_running_listener(app: &App, ty: &str) -> bool {
 pub(crate) fn drop_arc_value_off_ui(val: std::sync::Arc<serde_json::Value>) {
     const LARGE_VALUE_DROP_BYTES: usize = 16 * 1024;
     if let Some(inner) = std::sync::Arc::into_inner(val)
-        && opencode_kit::json::value_heap_bytes_capped(&inner, LARGE_VALUE_DROP_BYTES)
+        && ninecode_kit::json::value_heap_bytes_capped(&inner, LARGE_VALUE_DROP_BYTES)
             >= LARGE_VALUE_DROP_BYTES
     {
-        opencode_ui::drop_off_ui(inner);
+        ninecode_ui::drop_off_ui(inner);
     }
 }
 
 #[inline]
-fn server_id_str(key: &opencode_kit::servers::ServerKey) -> &str {
-    if key.is_sidecar() { opencode_kit::servers::ServerScope::LOCAL } else { key.as_str() }
+fn server_id_str(key: &ninecode_kit::servers::ServerKey) -> &str {
+    if key.is_sidecar() { ninecode_kit::servers::ServerScope::LOCAL } else { key.as_str() }
 }
 
 /// Whether a currently running plugin registered a matching listener for `ty` on the checked-out
@@ -546,7 +546,7 @@ pub fn server_event(app: &mut App, ty: &str, data: &std::sync::Arc<serde_json::V
         let has_prefix_listener = plugins
             .running()
             .any(|(_, p)| p.half.events.borrow().iter().any(|(_, prefix, _, _)| ty.starts_with(prefix.as_str())));
-        let deferred_goal = ty == "rpc.opencode.goal.changed" && plugins.is_deferred("goal");
+        let deferred_goal = ty == "rpc.ninecode.goal.changed" && plugins.is_deferred("goal");
         (has_prefix_listener, deferred_goal)
     };
     if !dormant_hit && !loading_hit && !has_prefix_listener && !deferred_goal {

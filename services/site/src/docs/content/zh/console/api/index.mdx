@@ -1,28 +1,28 @@
 ---
 title: "API 概览"
-description: "使用个人 API 密钥或服务账号密钥向 OpenCode 控制台 API 验证身份，并限定每个密钥能做什么。"
+description: "使用个人 API 密钥或服务账号密钥向 NineCode 控制台 API 验证身份，并限定每个密钥能做什么。"
 ---
 
 控制台 API 让你的脚本和集成能够调用模型、导出用量，并管理工作区成员、标签、角色和邀请。每个请求都使用 API 密钥认证。
 
 ```bash
-curl --fail-with-body "https://opencode.ai/inference/v1/models" \
+curl --fail-with-body "https://ninecode.ai/inference/v1/models" \
   --header "Authorization: Bearer oc_sk_..."
 ```
 
 | API                                                     | 端点                                             |
 | ------------------------------------------------------- | ------------------------------------------------ |
-| [模型](/console/api/models)                             | `https://opencode.ai/console/api/v1/models`       |
-| [推理](/console/api/inference)                          | `https://opencode.ai/inference/...`               |
-| [Responses WebSocket](/console/api/responses-websocket) | OpenCode Models `wss://opencode.ai/inference/openai/v1/responses`<br />Go `wss://opencode.ai/inference/go/openai/v1/responses` |
+| [模型](/console/api/models)                             | `https://ninecode.ai/console/api/v1/models`       |
+| [推理](/console/api/inference)                          | `https://ninecode.ai/inference/...`               |
+| [Responses WebSocket](/console/api/responses-websocket) | NineCode Models `wss://ninecode.ai/inference/openai/v1/responses`<br />Go `wss://ninecode.ai/inference/go/openai/v1/responses` |
 | [图片](/console/api/images)                             | 各提供商的原生 API                               |
 | [视频](/console/api/videos)                             | 各提供商的原生 API                               |
-| [Batch API](/console/api/batches)                       | `https://opencode.ai/inference/v1/batches`        |
-| [AI SDK](/console/api/ai-sdk)                           | `@opencode/ai-sdk-provider`                       |
-| [提供商](/console/api/providers)                        | `https://opencode.ai/inference/custom/...`        |
-| [用量导出](/console/api/usage-export)                   | `https://opencode.ai/console/api/v2/usage/export` |
-| [预算策略](/console/api/budget-policies) | `https://opencode.ai/console/api/v2/budget-policies` |
-| [管理](/console/api/management)                         | `https://opencode.ai/console/api/v2/...`          |
+| [Batch API](/console/api/batches)                       | `https://ninecode.ai/inference/v1/batches`        |
+| [AI SDK](/console/api/ai-sdk)                           | `@ninecode/ai-sdk-provider`                       |
+| [提供商](/console/api/providers)                        | `https://ninecode.ai/inference/custom/...`        |
+| [用量导出](/console/api/usage-export)                   | `https://ninecode.ai/console/api/v2/usage/export` |
+| [预算策略](/console/api/budget-policies) | `https://ninecode.ai/console/api/v2/budget-policies` |
+| [管理](/console/api/management)                         | `https://ninecode.ai/console/api/v2/...`          |
 
 ## 发现
 
@@ -30,9 +30,9 @@ curl --fail-with-body "https://opencode.ai/inference/v1/models" \
 
 | URL                                                | 返回内容                                                                                                                     |
 | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `https://opencode.ai/console/api/v2`               | 一个 JSON 索引，列出密钥可以访问的每个端点及其 `access` 和 `conditional_access`，以及该部署的 `links`。                      |
-| `https://opencode.ai/console/api/v2/llms.txt`      | 供 agent 使用的 Markdown 参考文档，也可从 `https://opencode.ai/console/llms.txt` 获取。                                      |
-| `https://opencode.ai/console/api/v2/openapi.json`  | OpenAPI 3.1 文档。                                                                                                           |
+| `https://ninecode.ai/console/api/v2`               | 一个 JSON 索引，列出密钥可以访问的每个端点及其 `access` 和 `conditional_access`，以及该部署的 `links`。                      |
+| `https://ninecode.ai/console/api/v2/llms.txt`      | 供 agent 使用的 Markdown 参考文档，也可从 `https://ninecode.ai/console/llms.txt` 获取。                                      |
+| `https://ninecode.ai/console/api/v2/openapi.json`  | OpenAPI 3.1 文档。                                                                                                           |
 
 索引和 OpenAPI 文档都会说明每项操作要求密钥具备什么：索引中为 `access`，文档中为 `x-required-access`。某项操作仅在部分请求中需要的范围，在索引中带有 `conditional_access`，在文档中带有 `x-conditional-access`，两者都是 `{ when, requires }` 规则组成的列表。如果某个响应取值的集合可能扩大，例如错误的 `code`，它就是开放字符串，`x-known-values` 中给出本次发布包含的取值。
 

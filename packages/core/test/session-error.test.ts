@@ -1,11 +1,11 @@
 import { describe, expect, test } from "bun:test"
-import { AIError, ProviderID, ToolFailure, HttpContext } from "@opencode/ai/effect"
-import { Permission } from "@opencode/core/permission"
-import { ID } from "@opencode/core/model"
-import { ModelResolver } from "@opencode/core/model-resolver"
-import { Provider } from "@opencode/core/provider"
-import { Tool } from "@opencode/schema/tool"
-import { toSessionError } from "@opencode/core/session/to-session-error"
+import { AIError, ProviderID, ToolFailure, HttpContext } from "@ninecode/ai/effect"
+import { Permission } from "@ninecode/core/permission"
+import { ID } from "@ninecode/core/model"
+import { ModelResolver } from "@ninecode/core/model-resolver"
+import { Provider } from "@ninecode/core/provider"
+import { Tool } from "@ninecode/schema/tool"
+import { toSessionError } from "@ninecode/core/session/to-session-error"
 import { Effect } from "effect"
 import { httpFailure } from "./fixture/provider-failure"
 
@@ -66,7 +66,7 @@ describe("toSessionError", () => {
       }),
     )
     expect(toSessionError(selfSigned).message).toContain("NODE_EXTRA_CA_CERTS")
-    expect(toSessionError(selfSigned).message).toContain("opencode service restart")
+    expect(toSessionError(selfSigned).message).toContain("ninecode service restart")
     expect(
       toSessionError(
         llm(
@@ -77,7 +77,7 @@ describe("toSessionError", () => {
           }),
         ),
       ).message,
-    ).toContain("opencode service restart")
+    ).toContain("ninecode service restart")
     expect(
       toSessionError(
         llm(
@@ -89,7 +89,7 @@ describe("toSessionError", () => {
           }),
         ),
       ).message,
-    ).not.toContain("opencode service restart")
+    ).not.toContain("ninecode service restart")
   })
 
   test("separates the free and Go usage limits from paid rate limits, credit limits, and other providers' 429s", async () => {
@@ -100,12 +100,12 @@ describe("toSessionError", () => {
       type: "error",
       error: { type: "FreeUsageLimitError", message: "Rate limit exceeded. Please try again later." },
     }
-    const free = await fail("https://opencode.ai/inference/openai/v1", freeBody, { "retry-after": "3600" })
+    const free = await fail("https://ninecode.ai/inference/openai/v1", freeBody, { "retry-after": "3600" })
     expect(free.isRetryable).toBe(false)
     expect(toSessionError(free)).toEqual({
       type: "provider.free-limit",
       message:
-        "Free usage limit reached. Connect a provider or subscribe to OpenCode Go to keep going, or switch models.",
+        "Free usage limit reached. Connect a provider or subscribe to NineCode Go to keep going, or switch models.",
       status: 429,
       response: { body: JSON.stringify(freeBody) },
       retryAfterMs: 3_600_000,
@@ -116,26 +116,26 @@ describe("toSessionError", () => {
       error: {
         type: "FreeLimitGoActiveError",
         message:
-          "Free usage limit reached. This workspace has OpenCode Go: switch to an OpenCode Go model to keep going.",
+          "Free usage limit reached. This workspace has NineCode Go: switch to an NineCode Go model to keep going.",
       },
       metadata: { workspace: "wrk_go_active", reason: "go_active" },
     }
     // A sampled retry hint never makes a Go-active refusal retryable: switching models is the fix.
-    const goActive = await fail("https://opencode.ai/inference/openai/v1", goActiveBody, {
+    const goActive = await fail("https://ninecode.ai/inference/openai/v1", goActiveBody, {
       "retry-after": "3600",
       "x-should-retry": "true",
     })
     expect(goActive.isRetryable).toBe(false)
     expect(toSessionError(goActive)).toEqual({
       type: "provider.go-active",
-      message: "OpenCode Go is active. Switch to an OpenCode Go model to keep going.",
+      message: "NineCode Go is active. Switch to an NineCode Go model to keep going.",
       status: 429,
       response: { body: JSON.stringify(goActiveBody) },
       retryAfterMs: 3_600_000,
     })
 
     const paid = await fail(
-      "https://opencode.ai/inference/openai/v1",
+      "https://ninecode.ai/inference/openai/v1",
       { error: { type: "server_error", message: "Upstream request failed: Rate limit exceeded." } },
       { "retry-after": "45" },
     )
@@ -147,12 +147,12 @@ describe("toSessionError", () => {
       error: { type: "GoUsageLimitError", message: "Go usage limit exceeded" },
       metadata: { workspace: "wrk_go_limit", limitName: "5 hour" },
     }
-    const go = await fail("https://opencode.ai/inference/go/openai/v1", goBody, { "retry-after": "120" })
+    const go = await fail("https://ninecode.ai/inference/go/openai/v1", goBody, { "retry-after": "120" })
     expect(go.isRetryable).toBe(false)
     expect(toSessionError(go)).toEqual({
       type: "provider.go-limit",
       message:
-        "OpenCode Go 5 hour usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in OpenCode Console to keep going.",
+        "NineCode Go 5 hour usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in NineCode Console to keep going.",
       status: 429,
       response: { body: JSON.stringify(goBody) },
       retryAfterMs: 120_000,
@@ -160,7 +160,7 @@ describe("toSessionError", () => {
 
     const credit = await Effect.runPromise(
       httpFailure({
-        baseURL: "https://opencode.ai/inference/openai/v1",
+        baseURL: "https://ninecode.ai/inference/openai/v1",
         status: 402,
         body: JSON.stringify({
           type: "error",
@@ -179,19 +179,19 @@ describe("toSessionError", () => {
     expect(toSessionError(other)).toMatchObject({ type: "provider.rate-limit", retryAfterMs: 10_000 })
   })
 
-  test("types OpenCode Go's refusals for its subscription's standing apart from bad credentials", async () => {
+  test("types NineCode Go's refusals for its subscription's standing apart from bad credentials", async () => {
     const refuse = async (body: unknown) =>
       toSessionError(
         await Effect.runPromise(
-          httpFailure({ baseURL: "https://opencode.ai/zen/go/v1", status: 403, body: JSON.stringify(body) }),
+          httpFailure({ baseURL: "https://ninecode.ai/zen/go/v1", status: 403, body: JSON.stringify(body) }),
         ),
       )
     const metadata = {
       workspace: "wrk_go",
       reason: "ended",
-      action: { kind: "renew", url: "https://opencode.ai/console/wrk_go/go?comeback=1" },
+      action: { kind: "renew", url: "https://ninecode.ai/console/wrk_go/go?comeback=1" },
     }
-    const message = "An active OpenCode Go subscription is required to use OpenCode Go models."
+    const message = "An active NineCode Go subscription is required to use NineCode Go models."
     const openai = { error: { type: "permission_error", message }, metadata }
     expect(await refuse(openai)).toEqual({
       type: "provider.go-access",
@@ -219,7 +219,7 @@ describe("toSessionError", () => {
   test("tells a budget on the requested model from one pausing all model use", async () => {
     const refuse = (body: unknown) =>
       Effect.runPromise(
-        httpFailure({ baseURL: "https://opencode.ai/inference/openai/v1", status: 429, body: JSON.stringify(body) }),
+        httpFailure({ baseURL: "https://ninecode.ai/inference/openai/v1", status: 429, body: JSON.stringify(body) }),
       )
     const modelBody = {
       type: "error",
@@ -245,7 +245,7 @@ describe("toSessionError", () => {
           {
             "@type": "type.googleapis.com/google.rpc.ErrorInfo",
             reason: "BudgetLimitError",
-            domain: "opencode.ai",
+            domain: "ninecode.ai",
             metadata: { coverage: "all", resetsAt: "2026-11-01T00:00:00.000Z" },
           },
         ],
@@ -389,7 +389,7 @@ describe("toSessionError", () => {
     const configuration = new ModelResolver.ModelConfigurationError({
       providerID: Provider.ID.make("azure"),
       modelID: ID.make("gpt-5.4-nano"),
-      package: "@opencode/ai/providers/azure/responses",
+      package: "@ninecode/ai/providers/azure/responses",
       detail: "Azure requires resourceName or baseURL",
     })
     expect(toSessionError(configuration)).toEqual({
@@ -399,13 +399,13 @@ describe("toSessionError", () => {
     const initialization = new ModelResolver.ModelInitializationError({
       providerID: Provider.ID.make("custom"),
       modelID: ID.make("model"),
-      package: "@opencode/ai/providers/custom",
+      package: "@ninecode/ai/providers/custom",
       phase: "load",
-      detail: "Provider package @opencode/ai/providers/custom is broken",
+      detail: "Provider package @ninecode/ai/providers/custom is broken",
     })
     expect(toSessionError(initialization)).toEqual({
       type: "provider.no-route",
-      message: "Cannot initialize custom/model: Provider package @opencode/ai/providers/custom is broken",
+      message: "Cannot initialize custom/model: Provider package @ninecode/ai/providers/custom is broken",
     })
   })
 

@@ -1,15 +1,15 @@
 import { describe, expect, test } from "bun:test"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Bus } from "@opencode/core/bus"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { AppNodeBuilder } from "@ninecode/core/effect/app-node-builder"
+import { Bus } from "@ninecode/core/bus"
+import { LayerNode } from "@ninecode/util/effect/layer-node"
 import { drain } from "./lib/clock"
-import { App } from "@opencode/core/app"
-import { Config } from "@opencode/core/config"
-import { Flag } from "@opencode/core/flag"
-import { Document, Event, Info } from "@opencode/schema/config"
-import { ConfigExperimental } from "@opencode/schema/config/experimental"
-import { ConfigFlag } from "@opencode/schema/config/flag"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { App } from "@ninecode/core/app"
+import { Config } from "@ninecode/core/config"
+import { Flag } from "@ninecode/core/flag"
+import { Document, Event, Info } from "@ninecode/schema/config"
+import { ConfigExperimental } from "@ninecode/schema/config/experimental"
+import { ConfigFlag } from "@ninecode/schema/config/flag"
+import { makeLocationNode } from "@ninecode/util/effect/app-node"
 import { Effect, Layer, Record, Stream } from "effect"
 import { testEffect } from "./lib/effect"
 
@@ -41,7 +41,7 @@ const every = (
   env_secrets: { enabled: false, source: "default" },
   model_speeds: { enabled: false, source: "default" },
   idle_compaction: { enabled: false, source: "default" },
-  opencode_api: local,
+  ninecode_api: local,
 })
 
 describe("Flag.resolve", () => {
@@ -57,7 +57,7 @@ describe("Flag.resolve", () => {
   })
 
   test.each(["todo", "codemode_wait", "env_secrets", "model_speeds", "idle_compaction"] as const)(
-    "%s is opt-in only: on only when named in OPENCODE_FLAGS or experimental.%s",
+    "%s is opt-in only: on only when named in NINECODE_FLAGS or experimental.%s",
     (key) => {
       expect(Flag.resolve({ entries: [], channel: "dev", overrides: "all" })[key]).toEqual({
         enabled: false,
@@ -74,19 +74,19 @@ describe("Flag.resolve", () => {
     },
   )
 
-  test("opencode_api defaults to on in local and dev builds and stays unavailable in releases", () => {
-    const resolve = (channel: string, overrides?: string, experimental?: { opencode_api?: boolean }) =>
-      Flag.resolve({ entries: experimental ? [document(experimental)] : [], channel, overrides }).opencode_api
+  test("ninecode_api defaults to on in local and dev builds and stays unavailable in releases", () => {
+    const resolve = (channel: string, overrides?: string, experimental?: { ninecode_api?: boolean }) =>
+      Flag.resolve({ entries: experimental ? [document(experimental)] : [], channel, overrides }).ninecode_api
     expect(resolve("local")).toEqual({ enabled: true, source: "default" })
     expect(resolve("dev")).toEqual({ enabled: true, source: "default" })
     expect(resolve("dev", "all")).toEqual({ enabled: true, source: "env" })
-    expect(resolve("dev", "-opencode_api")).toEqual({ enabled: false, source: "env" })
-    expect(resolve("dev", undefined, { opencode_api: false })).toEqual({ enabled: false, source: "config" })
+    expect(resolve("dev", "-ninecode_api")).toEqual({ enabled: false, source: "env" })
+    expect(resolve("dev", undefined, { ninecode_api: false })).toEqual({ enabled: false, source: "config" })
     for (const channel of ["beta", "latest", "my-branch", "unknown"])
       expect([
         resolve(channel),
-        resolve(channel, "opencode_api"),
-        resolve(channel, undefined, { opencode_api: true }),
+        resolve(channel, "ninecode_api"),
+        resolve(channel, undefined, { ninecode_api: true }),
       ]).toEqual([
         { enabled: false, source: "default" },
         { enabled: false, source: "default" },
@@ -135,7 +135,7 @@ describe("Flag.resolve", () => {
     },
   )
 
-  test("config overrides the default and OPENCODE_FLAGS overrides config", () => {
+  test("config overrides the default and NINECODE_FLAGS overrides config", () => {
     const entries = [document({ full_codemode: true, machines: false })]
     const flags = Flag.resolve({ entries, channel: "dev", overrides: " media_blob , -full_codemode,unknown_flag" })
     expect(
@@ -159,7 +159,7 @@ describe("Flag.resolve", () => {
     expect([flags.full_codemode.enabled, flags.full_codemode.source]).toEqual([false, "default"])
   })
 
-  test("OPENCODE_FLAGS=all turns every flag on, and a -key in the same list still wins", () => {
+  test("NINECODE_FLAGS=all turns every flag on, and a -key in the same list still wins", () => {
     const entries = [document({ media_blob: false })]
     expect(Flag.resolve({ entries, channel: "latest", overrides: "all" })).toEqual(
       every({ enabled: true, source: "env" }),
@@ -173,7 +173,7 @@ describe("Flag.resolve", () => {
     )
   })
 
-  test("experimental.all_flags turns every flag on below OPENCODE_FLAGS and below a per-flag setting", () => {
+  test("experimental.all_flags turns every flag on below NINECODE_FLAGS and below a per-flag setting", () => {
     const entries = [document({ all_flags: true, media_blob: false })]
     expect(Flag.resolve({ entries, channel: "latest", overrides: "-artifacts" })).toEqual({
       ...every({ enabled: true, source: "config" }),
@@ -182,7 +182,7 @@ describe("Flag.resolve", () => {
     })
   })
 
-  test("experimental.all_flags: false is not a kill switch, and all_flags in OPENCODE_FLAGS does nothing", () => {
+  test("experimental.all_flags: false is not a kill switch, and all_flags in NINECODE_FLAGS does nothing", () => {
     expect(Flag.resolve({ entries: [document({ all_flags: false })], channel: "dev" })).toEqual(
       every({ enabled: true, source: "default" }, { enabled: true, source: "default" }),
     )
@@ -239,7 +239,7 @@ describe("Flag.enabled", () => {
     }),
   )
 
-  it.effect("reads the Config, channel and OPENCODE_FLAGS in scope and follows config updates", () =>
+  it.effect("reads the Config, channel and NINECODE_FLAGS in scope and follows config updates", () =>
     Effect.gen(function* () {
       const config = yield* Config.Test
       const bus = yield* Bus.Service

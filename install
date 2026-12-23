@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
-APP=opencode
-SOURCE_APP=opencode
+APP=ninecode
+SOURCE_APP=ninecode
 DEFAULT_NPM_REGISTRY="https://registry.npmjs.org"
 
 MUTED='\033[0;2m'
@@ -11,7 +11,7 @@ NC='\033[0m' # No Color
 
 usage() {
     cat <<EOF
-OpenCode Installer
+NineCode Installer
 
 Usage: install.sh [options]
 
@@ -22,9 +22,9 @@ Options:
         --no-modify-path    Don't modify shell config files (.zshrc, .bashrc, etc.)
 
 Examples:
-    curl -fsSL https://opencode.ai/v2/install | bash
-    curl -fsSL https://opencode.ai/v2/install | bash -s -- --version 0.0.0-beta-17236
-    ./install --binary /path/to/opencode
+    curl -fsSL https://ninecode.ai/v2/install | bash
+    curl -fsSL https://ninecode.ai/v2/install | bash -s -- --version 0.0.0-beta-17236
+    ./install --binary /path/to/ninecode
 EOF
 }
 
@@ -67,7 +67,7 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-INSTALL_DIR=$HOME/.opencode/bin
+INSTALL_DIR=$HOME/.ninecode/bin
 mkdir -p "$INSTALL_DIR"
 
 # If --binary is provided, skip all download/detection logic
@@ -162,7 +162,7 @@ else
       fi
     fi
 
-    # Bun, which runs OpenCode, cannot start without these, so the binary would crash with "Illegal instruction".
+    # Bun, which runs NineCode, cannot start without these, so the binary would crash with "Illegal instruction".
     missing_cpu=""
     if [ "$arch" = "x64" ]; then
       if [ "$os" = "linux" ]; then
@@ -177,8 +177,8 @@ else
       fi
     fi
     if [ -n "$missing_cpu" ]; then
-      echo -e "${RED}This CPU is not supported: OpenCode needs an x86-64 CPU with $missing_cpu.${NC}"
-      echo -e "${MUTED}See https://opencode.ai/docs/troubleshooting#illegal-instruction-at-startup${NC}"
+      echo -e "${RED}This CPU is not supported: NineCode needs an x86-64 CPU with $missing_cpu.${NC}"
+      echo -e "${MUTED}See https://ninecode.ai/docs/troubleshooting#illegal-instruction-at-startup${NC}"
       exit 1
     fi
 
@@ -195,9 +195,9 @@ else
         exit 1
     fi
 
-    package_scope="@opencode"
+    package_scope="@ninecode"
     if [ -z "$requested_version" ]; then
-        metadata=$(curl -fsSL https://opencode.ai/update/api/latest/cli/npm || true)
+        metadata=$(curl -fsSL https://ninecode.ai/update/api/latest/cli/npm || true)
         specific_version=$(echo "$metadata" | sed -n 's/.*"version":"\([^"]*\)".*/\1/p')
         package=$(echo "$metadata" | sed -n 's/.*"package":"\([^"]*\)".*/\1/p')
 
@@ -236,8 +236,8 @@ else
     http_status=$(curl -sL --connect-timeout 10 -o /dev/null -w "%{http_code}" "$npm_registry/$package_scope%2fcli-$target/$specific_version" || true)
     # Older clients install the minimum release before they can migrate package names.
     if [ "$http_status" = "404" ] && [ -n "$requested_version" ]; then
-        package_name="@opencode-ai/cli-$target"
-        http_status=$(curl -sL --connect-timeout 10 -o /dev/null -w "%{http_code}" "$npm_registry/@opencode-ai%2fcli-$target/$specific_version" || true)
+        package_name="@ninecode-ai/cli-$target"
+        http_status=$(curl -sL --connect-timeout 10 -o /dev/null -w "%{http_code}" "$npm_registry/@ninecode-ai%2fcli-$target/$specific_version" || true)
     fi
 
     if [ "$http_status" = "404" ]; then
@@ -274,7 +274,7 @@ print_message() {
 
 check_version() {
     if command -v "$APP" >/dev/null 2>&1; then
-        opencode_path=$(which "$APP")
+        ninecode_path=$(which "$APP")
 
         ## Check the installed version
         installed_version=$("$APP" --version 2>/dev/null || echo "")
@@ -372,7 +372,7 @@ download_with_progress() {
 
 download_and_install() {
     print_message info "\n${MUTED}Installing ${NC}$APP ${MUTED}version: ${NC}$specific_version"
-    local tmp_dir="${TMPDIR:-/tmp}/opencode_install_$$"
+    local tmp_dir="${TMPDIR:-/tmp}/ninecode_install_$$"
     mkdir -p "$tmp_dir"
     install_tmp_dir="$tmp_dir"
     trap cleanup_download EXIT
@@ -420,20 +420,20 @@ install_legacy_shim() {
             MINGW*|MSYS*|CYGWIN*) shim_os="windows" ;;
         esac
     fi
-    rm -f "$INSTALL_DIR/opencode2" "$INSTALL_DIR/opencode2.exe" "$INSTALL_DIR/opencode2.cmd"
+    rm -f "$INSTALL_DIR/ninecode2" "$INSTALL_DIR/ninecode2.exe" "$INSTALL_DIR/ninecode2.cmd"
     if [[ "$shim_os" == "windows" ]]; then
-        cat > "$INSTALL_DIR/opencode2.cmd" <<'EOF'
+        cat > "$INSTALL_DIR/ninecode2.cmd" <<'EOF'
 @echo off
-"%~dp0opencode.exe" %*
+"%~dp0ninecode.exe" %*
 exit /b %errorlevel%
 EOF
         return
     fi
-    cat > "$INSTALL_DIR/opencode2" <<'EOF'
+    cat > "$INSTALL_DIR/ninecode2" <<'EOF'
 #!/bin/sh
-exec "$(dirname "$0")/opencode" "$@"
+exec "$(dirname "$0")/ninecode" "$@"
 EOF
-    chmod 755 "$INSTALL_DIR/opencode2"
+    chmod 755 "$INSTALL_DIR/ninecode2"
 }
 
 if [ -n "$binary_path" ]; then
@@ -453,10 +453,10 @@ add_to_path() {
     if grep -Fxq "$command" "$config_file"; then
         print_message info "Command already exists in $config_file, skipping write."
     elif [[ -w $config_file ]]; then
-        echo -e "\n# opencode" >> "$config_file"
+        echo -e "\n# ninecode" >> "$config_file"
         echo "$command" >> "$config_file"
         path_added=true
-        print_message info "${MUTED}Successfully added ${NC}opencode ${MUTED}to \$PATH in ${NC}$config_file"
+        print_message info "${MUTED}Successfully added ${NC}ninecode ${MUTED}to \$PATH in ${NC}$config_file"
     else
         print_message warning "Manually add the directory to $config_file (or similar):"
         print_message info "  $command"
@@ -497,7 +497,7 @@ if [[ "$no_modify_path" != "true" ]]; then
         fi
     done
 
-    # A new Mac has no ~/.zshrc, so create the shell's main config file rather than leaving opencode off PATH.
+    # A new Mac has no ~/.zshrc, so create the shell's main config file rather than leaving ninecode off PATH.
     if [[ -z $config_file ]]; then
         case $current_shell in
             zsh) new_config_file="${ZDOTDIR:-$HOME}/.zshrc" ;;
@@ -550,14 +550,14 @@ echo -e "${MUTED}█░░█ █░░█ █▀▀▀ █░░█ ${NC}█░
 echo -e "${MUTED}▀▀▀▀ █▀▀▀ ▀▀▀▀ ▀  ▀ ${NC}▀▀▀▀ ▀▀▀▀ ▀▀▀▀ ▀▀▀▀"
 echo -e ""
 echo -e ""
-echo -e "${MUTED}OpenCode includes free models, to start:${NC}"
+echo -e "${MUTED}NineCode includes free models, to start:${NC}"
 echo -e ""
 if [[ $path_added == "true" ]]; then
     echo -e "exec \$SHELL   ${MUTED}# Reload PATH (or open a new terminal)${NC}"
 fi
 echo -e "cd <project>  ${MUTED}# Open directory${NC}"
-echo -e "opencode      ${MUTED}# Run command${NC}"
+echo -e "ninecode      ${MUTED}# Run command${NC}"
 echo -e ""
-echo -e "${MUTED}For more information visit ${NC}https://opencode.ai/docs"
+echo -e "${MUTED}For more information visit ${NC}https://ninecode.ai/docs"
 echo -e ""
 echo -e ""

@@ -41,27 +41,27 @@ export const MODEL_NAME_ALIASES: Record<string, string> = {
   "cat-jam": "beam-1.0-501b-a23b",
   "crouton-alpha": "muse-ember-1.0",
   "deepseek-flash": "deepseek-v4.1-flash",
-  "deepseek-v4-1-flash-opencode-bo44an": "deepseek-v4.1-flash",
+  "deepseek-v4-1-flash-ninecode-bo44an": "deepseek-v4.1-flash",
   "deepseek-v4-flash-0731": "deepseek-v4-flash",
   "deepseek-v4-flash-dsv4-flash-final-rnaovd": "deepseek-v4-flash",
   "ll-alpha": "flint-40b",
   hungerg: "step-5",
-  "opencode-go/hungerg": "step-5",
-  "opencode/hungerg": "step-5",
-  "opencode-go/crux-alpha": "crux-alpha",
-  "opencode/crux-alpha": "crux-alpha",
-  "opencode-go/hy4-flash": "hy4-flash",
-  "opencode/hy4-flash": "hy4-flash",
-  "opencode/tinsel-alpha": "tinsel-alpha",
-  "opencode-go/union-alpha": "union-alpha",
-  "opencode/union-alpha": "union-alpha",
+  "ninecode-go/hungerg": "step-5",
+  "ninecode/hungerg": "step-5",
+  "ninecode-go/crux-alpha": "crux-alpha",
+  "ninecode/crux-alpha": "crux-alpha",
+  "ninecode-go/hy4-flash": "hy4-flash",
+  "ninecode/hy4-flash": "hy4-flash",
+  "ninecode/tinsel-alpha": "tinsel-alpha",
+  "ninecode-go/union-alpha": "union-alpha",
+  "ninecode/union-alpha": "union-alpha",
   "ox-alpha": "glm-5.3-flash",
   "x-preview-f": "glm-5.3-flash",
   "space-bunny": "minimax-m3.1-flash",
   "xiaomi/mimo-v2.5": "mimo-v2.5",
 }
 export const RETIRED_STAT_MODELS = ["big-pickle", ...Object.keys(MODEL_NAME_ALIASES)]
-export const RETIRED_STAT_PROVIDERS = ["opencode"]
+export const RETIRED_STAT_PROVIDERS = ["ninecode"]
 
 export function normalizeInferenceModel(value: string | undefined) {
   return (value || "unknown").toLowerCase().replace(/(-free|:free|:global)+$/, "") || "unknown"

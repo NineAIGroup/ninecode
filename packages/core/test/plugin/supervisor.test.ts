@@ -2,27 +2,27 @@ import { describe, expect } from "bun:test"
 import { Clock, Deferred, Duration, Effect, Layer, Stream } from "effect"
 import { TestClock } from "effect/testing"
 import type { LanguageModelV3 } from "@ai-sdk/provider"
-import { define } from "@opencode/plugin/effect/plugin"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Global } from "@opencode/util/global"
-import { Npm } from "@opencode/util/npm"
-import { AISDK } from "@opencode/core/aisdk"
-import { Command } from "@opencode/core/command"
-import { ConfigPluginSource } from "@opencode/core/config/plugin/source"
-import { Instance } from "@opencode/core/instance"
-import { LocationServiceMap } from "@opencode/core/location-services"
-import { Location } from "@opencode/core/location"
-import { Model } from "@opencode/core/model"
-import { Plugin } from "@opencode/core/plugin"
-import { Provider } from "@opencode/core/provider"
-import { SdkPlugins } from "@opencode/core/plugin/sdk"
-import { PluginUpdate } from "@opencode/core/plugin/update"
-import { AbsolutePath } from "@opencode/core/schema"
+import { define } from "@ninecode/plugin/effect/plugin"
+import { AppNodeBuilder } from "@ninecode/core/effect/app-node-builder"
+import { LayerNode } from "@ninecode/util/effect/layer-node"
+import { Global } from "@ninecode/util/global"
+import { Npm } from "@ninecode/util/npm"
+import { AISDK } from "@ninecode/core/aisdk"
+import { Command } from "@ninecode/core/command"
+import { ConfigPluginSource } from "@ninecode/core/config/plugin/source"
+import { Instance } from "@ninecode/core/instance"
+import { LocationServiceMap } from "@ninecode/core/location-services"
+import { Location } from "@ninecode/core/location"
+import { Model } from "@ninecode/core/model"
+import { Plugin } from "@ninecode/core/plugin"
+import { Provider } from "@ninecode/core/provider"
+import { SdkPlugins } from "@ninecode/core/plugin/sdk"
+import { PluginUpdate } from "@ninecode/core/plugin/update"
+import { AbsolutePath } from "@ninecode/core/schema"
 import { Database } from "../../src/database/database"
 import { Bus } from "../../src/bus"
 import { tempGlobalLayer } from "../fixture/global"
-import { Watcher } from "@opencode/core/filesystem/watcher"
+import { Watcher } from "@ninecode/core/filesystem/watcher"
 import { offlineModels } from "../fixture/models"
 import { tmpdirScoped } from "../fixture/tmpdir"
 import { advance, drain } from "../lib/clock"
@@ -161,7 +161,7 @@ describe("PluginSupervisor", () => {
       expect(state.instance).toBeUndefined()
       // Builtins stay active: the duplicate is a plugin failure, not a generation defect.
       expect(
-        state.inventory.some((plugin) => plugin.id?.startsWith("opencode.") && plugin.state.status === "active"),
+        state.inventory.some((plugin) => plugin.id?.startsWith("ninecode.") && plugin.state.status === "active"),
       ).toBe(true)
     }),
   )
@@ -339,7 +339,7 @@ describe("PluginSupervisor", () => {
     }),
   )
 
-  for (const targets of [["opencode.config.policy", "opencode.provider.opencode", "opencode.config.agent"], ["*"]]) {
+  for (const targets of [["ninecode.config.policy", "ninecode.provider.ninecode", "ninecode.config.agent"], ["*"]]) {
     it.effect(`keeps policy enforcement and the Console connection through plugin removals: ${targets}`, () =>
       Effect.gen(function* () {
         source.operations = targets.map((target) => ({ type: "remove", target }))
@@ -354,10 +354,10 @@ describe("PluginSupervisor", () => {
           Effect.provide(locations.get(Location.Ref.make({ directory: AbsolutePath.make(directory.path) }))),
         )
         const status = (id: string) => inventory.find((plugin) => plugin.id === id)?.state.status
-        expect(status("opencode.config.policy")).toBe("active")
-        expect(status("opencode.provider.opencode")).toBe("active")
+        expect(status("ninecode.config.policy")).toBe("active")
+        expect(status("ninecode.provider.ninecode")).toBe("active")
         // Removals still apply to everything else, including instance and builtin plugins.
-        expect(status("opencode.config.agent")).toBeUndefined()
+        expect(status("ninecode.config.agent")).toBeUndefined()
         expect(inventory.some((plugin) => plugin.id === id)).toBe(targets[0] !== "*")
       }).pipe(
         Effect.ensuring(
@@ -456,7 +456,7 @@ describe("PluginSupervisor", () => {
               .hook(
                 "sdk",
                 (evt) => {
-                  if (evt.package !== "agents/models/opencode") return Effect.void
+                  if (evt.package !== "agents/models/ninecode") return Effect.void
                   evt.sdk = { languageModel: () => fakeLanguageModel }
                   return Effect.void
                 },
@@ -475,7 +475,7 @@ describe("PluginSupervisor", () => {
           Model.Info.make({
             ...Model.Info.default(providerID, Model.ID.make("workers-ai")),
             modelID: Model.ID.make("workers-ai"),
-            package: "aisdk:agents/models/opencode",
+            package: "aisdk:agents/models/ninecode",
           }),
         )
       }).pipe(

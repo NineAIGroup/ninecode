@@ -12,76 +12,76 @@ import {
   ToolFailure,
   type UserMessage,
   TextPart,
-} from "@opencode/ai/effect"
-import { ChatCompletions, Messages } from "@opencode/ai/apis"
-import { openai } from "@opencode/ai/providers/openai"
-import { TestLLM, compileRequest } from "@opencode/ai/testing"
-import type { SessionHooks } from "@opencode/plugin/effect/session"
-import { Database } from "@opencode/core/database/database"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNodePlatform } from "@opencode/core/effect/app-node-platform"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Bus } from "@opencode/core/bus"
-import { Event } from "@opencode/schema/event"
-import { App } from "@opencode/core/app"
-import { Permission } from "@opencode/core/permission"
-import { EventTable } from "@opencode/core/event/sql"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { Form } from "@opencode/core/form"
-import { Job } from "@opencode/core/job"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Session } from "@opencode/core/session"
-import { Snapshot } from "@opencode/core/snapshot"
-import { StepFailedError } from "@opencode/core/session/error"
-import { SessionEvent } from "@opencode/core/session/event"
-import { SessionCompaction } from "@opencode/core/session/compaction"
-import { SessionInbox } from "@opencode/core/session/inbox"
-import { SessionMessage } from "@opencode/core/session/message"
-import { SessionModelTransport } from "@opencode/core/session/model-transport"
-import { Money } from "@opencode/schema/money"
-import { SessionProjector } from "@opencode/core/session/projector"
-import { SessionExecution } from "@opencode/core/session/execution"
-import { SessionRunCoordinator } from "@opencode/core/session/run-coordinator"
-import { SessionRunner } from "@opencode/core/session/runner/index"
-import { SessionRunnerLLM } from "@opencode/core/session/runner/llm"
-import { SessionRunnerModel } from "@opencode/core/session/runner/model"
-import { SessionUsage } from "@opencode/core/session/usage"
-import { PluginSupervisor } from "@opencode/core/plugin/supervisor"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { PluginPromise } from "@opencode/core/plugin/promise"
-import { OptimizePlugin } from "@opencode/core/plugin/optimize"
-import { IdentityPlugin } from "@opencode/core/plugin/identity"
-import { QuestionTool } from "@opencode/core/tool/plugin/question"
-import { Agent } from "@opencode/core/agent"
-import { Config } from "@opencode/core/config"
-import { Document, Info } from "@opencode/schema/config"
-import { ConfigCompaction } from "@opencode/schema/config/compaction"
-import { ConfigExperimental } from "@opencode/schema/config/experimental"
-import { Tool } from "@opencode/core/tool"
-import type { Info as ToolInfo } from "@opencode/schema/tool"
+} from "@ninecode/ai/effect"
+import { ChatCompletions, Messages } from "@ninecode/ai/apis"
+import { openai } from "@ninecode/ai/providers/openai"
+import { TestLLM, compileRequest } from "@ninecode/ai/testing"
+import type { SessionHooks } from "@ninecode/plugin/effect/session"
+import { Database } from "@ninecode/core/database/database"
+import { makeLocationNode } from "@ninecode/util/effect/app-node"
+import { AppNodeBuilder } from "@ninecode/core/effect/app-node-builder"
+import { LayerNodePlatform } from "@ninecode/core/effect/app-node-platform"
+import { LayerNode } from "@ninecode/util/effect/layer-node"
+import { Bus } from "@ninecode/core/bus"
+import { Event } from "@ninecode/schema/event"
+import { App } from "@ninecode/core/app"
+import { Permission } from "@ninecode/core/permission"
+import { EventTable } from "@ninecode/core/event/sql"
+import { Project } from "@ninecode/core/project"
+import { ProjectTable } from "@ninecode/core/project/sql"
+import { Form } from "@ninecode/core/form"
+import { Job } from "@ninecode/core/job"
+import { AbsolutePath } from "@ninecode/core/schema"
+import { Session } from "@ninecode/core/session"
+import { Snapshot } from "@ninecode/core/snapshot"
+import { StepFailedError } from "@ninecode/core/session/error"
+import { SessionEvent } from "@ninecode/core/session/event"
+import { SessionCompaction } from "@ninecode/core/session/compaction"
+import { SessionInbox } from "@ninecode/core/session/inbox"
+import { SessionMessage } from "@ninecode/core/session/message"
+import { SessionModelTransport } from "@ninecode/core/session/model-transport"
+import { Money } from "@ninecode/schema/money"
+import { SessionProjector } from "@ninecode/core/session/projector"
+import { SessionExecution } from "@ninecode/core/session/execution"
+import { SessionRunCoordinator } from "@ninecode/core/session/run-coordinator"
+import { SessionRunner } from "@ninecode/core/session/runner/index"
+import { SessionRunnerLLM } from "@ninecode/core/session/runner/llm"
+import { SessionRunnerModel } from "@ninecode/core/session/runner/model"
+import { SessionUsage } from "@ninecode/core/session/usage"
+import { PluginSupervisor } from "@ninecode/core/plugin/supervisor"
+import { Plugin } from "@ninecode/core/plugin"
+import { PluginHooks } from "@ninecode/core/plugin/hooks"
+import { PluginPromise } from "@ninecode/core/plugin/promise"
+import { OptimizePlugin } from "@ninecode/core/plugin/optimize"
+import { IdentityPlugin } from "@ninecode/core/plugin/identity"
+import { QuestionTool } from "@ninecode/core/tool/plugin/question"
+import { Agent } from "@ninecode/core/agent"
+import { Config } from "@ninecode/core/config"
+import { Document, Info } from "@ninecode/schema/config"
+import { ConfigCompaction } from "@ninecode/schema/config/compaction"
+import { ConfigExperimental } from "@ninecode/schema/config/experimental"
+import { Tool } from "@ninecode/core/tool"
+import type { Info as ToolInfo } from "@ninecode/schema/tool"
 import {
   InstructionStateTable,
   SessionInboxTable,
   SessionMessageTable,
   SessionPartTable,
   SessionTable,
-} from "@opencode/core/session/sql"
-import { InstructionEntry } from "@opencode/core/session/instruction-entry"
-import { SessionStore } from "@opencode/core/session/store"
-import { Instructions } from "@opencode/core/instructions/index"
-import { InstructionBuiltIns } from "@opencode/core/instructions/builtins"
-import { InstructionDiscovery } from "@opencode/core/instruction-discovery"
-import { SkillInstructions } from "@opencode/core/skill/instructions"
-import { ReferenceInstructions } from "@opencode/core/reference/instructions"
-import { McpInstructions } from "@opencode/core/mcp/instructions"
-import { SessionSystemPrompt } from "@opencode/core/session/system-prompt"
-import { ID, Model } from "@opencode/core/model"
-import { Credential } from "@opencode/schema/credential"
-import { Location } from "@opencode/core/location"
-import { Provider } from "@opencode/core/provider"
+} from "@ninecode/core/session/sql"
+import { InstructionEntry } from "@ninecode/core/session/instruction-entry"
+import { SessionStore } from "@ninecode/core/session/store"
+import { Instructions } from "@ninecode/core/instructions/index"
+import { InstructionBuiltIns } from "@ninecode/core/instructions/builtins"
+import { InstructionDiscovery } from "@ninecode/core/instruction-discovery"
+import { SkillInstructions } from "@ninecode/core/skill/instructions"
+import { ReferenceInstructions } from "@ninecode/core/reference/instructions"
+import { McpInstructions } from "@ninecode/core/mcp/instructions"
+import { SessionSystemPrompt } from "@ninecode/core/session/system-prompt"
+import { ID, Model } from "@ninecode/core/model"
+import { Credential } from "@ninecode/schema/credential"
+import { Location } from "@ninecode/core/location"
+import { Provider } from "@ninecode/core/provider"
 import {
   Cause,
   Context,
@@ -103,13 +103,13 @@ import { TestDatabase } from "./lib/database"
 import { testEffect } from "./lib/effect"
 import { promptLocationNode } from "./fixture/prompt-location"
 import { httpFailure } from "./fixture/provider-failure"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
+import { LocationServiceMap } from "@ninecode/core/location-service-map"
 import { Expected } from "./lib/session-message"
 import { permissionLayer } from "./lib/permission"
 import { agentHost, modelHost, host, noProviders } from "./plugin/host"
-import { CodeModeAgents } from "@opencode/core/codemode/agents"
-import { CodeModeCatalog } from "@opencode/core/codemode/catalog"
-import { CodeModeInstructions } from "@opencode/core/codemode/instructions"
+import { CodeModeAgents } from "@ninecode/core/codemode/agents"
+import { CodeModeCatalog } from "@ninecode/core/codemode/catalog"
+import { CodeModeInstructions } from "@ninecode/core/codemode/instructions"
 import { languageModel } from "../../ai/test/lib/model"
 
 const emptyCodeMode = `${CodeModeInstructions.render(CodeModeCatalog.build({ tools: [] }))}\n\n`
@@ -6072,13 +6072,13 @@ describe("SessionRunnerLLM", () => {
     yield* s.runPrompt("Run correlated request")
 
     expect(s.requests[0]?.http?.headers).toEqual({
-      "x-opencode-session-id": sessionID,
+      "x-ninecode-session-id": sessionID,
       "x-session-affinity": sessionID,
       "X-Session-Id": sessionID,
       "User-Agent": App.useragent(App.make()),
-      "x-opencode-project": Project.ID.global,
-      "x-opencode-session": sessionID,
-      "x-opencode-client": "opencode",
+      "x-ninecode-project": Project.ID.global,
+      "x-ninecode-session": sessionID,
+      "x-ninecode-client": "ninecode",
     })
   })
 
@@ -6094,12 +6094,12 @@ describe("SessionRunnerLLM", () => {
     yield* s.runPrompt("Run child request")
 
     expect(s.requests[0]?.http?.headers).toMatchObject({
-      "x-opencode-session-id": sessionID,
-      "x-opencode-parent-session-id": parentID,
+      "x-ninecode-session-id": sessionID,
+      "x-ninecode-parent-session-id": parentID,
       "x-session-affinity": parentID,
       "X-Session-Id": parentID,
       "x-parent-session-id": parentID,
-      "x-opencode-session": parentID,
+      "x-ninecode-session": parentID,
     })
     expect(s.requests[0]?.affinity).toBe(parentID)
   })
@@ -7444,7 +7444,7 @@ describe("SessionRunnerLLM", () => {
           .filter((span) => span.name === "SessionStep.attempt")
           .map((span) => ({
             error: span.attributes.get("error.type"),
-            attempt: span.attributes.get("opencode.retry.attempt"),
+            attempt: span.attributes.get("ninecode.retry.attempt"),
           })),
       ).toEqual([
         { error: "Transport", attempt: undefined },
@@ -8020,7 +8020,7 @@ describe("SessionRunnerLLM", () => {
     expect(yield* recordedEventTypes(sessionID)).not.toContain("session.retry.scheduled.1")
   })
 
-  scenario("records OpenCode Console's Go usage limit 429 as a typed step failure without retrying", function* (s) {
+  scenario("records NineCode Console's Go usage limit 429 as a typed step failure without retrying", function* (s) {
     // The exact refusal Console sends a Go subscriber at a limit.
     const body = JSON.stringify({
       type: "error",
@@ -8028,7 +8028,7 @@ describe("SessionRunnerLLM", () => {
       metadata: { workspace: "wrk_go_limit", limitName: "5 hour" },
     })
     const failure = yield* httpFailure({
-      baseURL: "https://opencode.ai/inference/go/openai/v1",
+      baseURL: "https://ninecode.ai/inference/go/openai/v1",
       status: 429,
       headers: { "retry-after": "3600" },
       body,
@@ -8047,7 +8047,7 @@ describe("SessionRunnerLLM", () => {
           error: {
             type: "provider.go-limit",
             message:
-              "OpenCode Go 5 hour usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in OpenCode Console to keep going.",
+              "NineCode Go 5 hour usage limit reached. Switch to a free model, or turn on Extra Usage on the Go page in NineCode Console to keep going.",
             status: 429,
             response: { body },
             retryAfterMs: 3_600_000,

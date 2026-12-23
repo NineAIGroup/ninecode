@@ -1,6 +1,6 @@
 //! Snapshot-based performance export (`perf/rune-perf-v1.json`) for `Export Logs`.
 //!
-//! Synthesizes an `opencode.export.perf-lite.v1` snapshot aligned with `rune.perf.v1`
+//! Synthesizes an `ninecode.export.perf-lite.v1` snapshot aligned with `rune.perf.v1`
 //! (`PerfAction::ExportTrace` in `shell/perf/export.rs`), populated even when the Perf Panel was
 //! never opened: live `procwatch::usage()` / `heap()`, `rune_perf_monitor::gauge_breakdown()`,
 //! `WindowHandle` residency + `layerPools`, and (when observed) rolling latency quantiles,
@@ -25,11 +25,11 @@ use super::perf_export::{
 use crate::shell::perf;
 use crate::{App, Route};
 
-const PERF_LITE_SCHEMA_VERSION: &str = "opencode.export.perf-lite.v1";
+const PERF_LITE_SCHEMA_VERSION: &str = "ninecode.export.perf-lite.v1";
 const MAX_SPIKES: usize = 16;
 
-/// Captures BOTH `perf.json` (`opencode.export.perf.v1`) and `perf/rune-perf-v1.json`
-/// (`opencode.export.perf-lite.v1`) on the UI thread with zero disk I/O and zero new perf sampling
+/// Captures BOTH `perf.json` (`ninecode.export.perf.v1`) and `perf/rune-perf-v1.json`
+/// (`ninecode.export.perf-lite.v1`) on the UI thread with zero disk I/O and zero new perf sampling
 /// leases.
 pub(super) fn build_perf_pair(app: &App, iso: &str) -> (Value, Value) {
     let snap = perf::snapshot_for_export(app);
@@ -135,7 +135,7 @@ fn build_meta_json(app: &App, viewport: [u32; 2], dark: bool, running_plugins: u
         .filter(|hz| hz.is_finite());
 
     json!({
-        "app": match channel { "prod" => "opencode", "beta" => "opencode-rune", _ => "opencode-dev" },
+        "app": match channel { "prod" => "ninecode", "beta" => "ninecode-rune", _ => "ninecode-dev" },
         "appVersion": crate::updater::build_version(),
         "channel": channel,
         "os": std::env::consts::OS,
@@ -338,7 +338,7 @@ fn build_memory_json(
     if plugins_vm_bytes > 0 {
         breakdown.insert("app.plugins.vm".into(), json!(plugins_vm_bytes));
     }
-    let (sqlite_used, _) = opencode_storage::sqlite_memory();
+    let (sqlite_used, _) = ninecode_storage::sqlite_memory();
     if let Ok(sqlite_bytes) = u64::try_from(sqlite_used)
         && sqlite_bytes > 0
     {

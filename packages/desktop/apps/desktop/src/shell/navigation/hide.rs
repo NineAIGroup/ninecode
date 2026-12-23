@@ -1,5 +1,5 @@
 //! Hide-until-reply tracking and automatic resurfacing on reply
-//! (`packages/app/src/shell/navigation/hide.ts`, `opencode#67795`).
+//! (`packages/app/src/shell/navigation/hide.ts`, `ninecode#67795`).
 
 use super::view_model::{NavSession, Status};
 use crate::{App, Route};

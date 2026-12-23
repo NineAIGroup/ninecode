@@ -1,28 +1,28 @@
 ---
 title: "ภาพรวม API"
-description: "ตรวจสอบสิทธิ์กับ OpenCode Console API ด้วยคีย์ API ส่วนตัวหรือคีย์ของบัญชีบริการ และกำหนดขอบเขตสิ่งที่แต่ละคีย์ทำได้"
+description: "ตรวจสอบสิทธิ์กับ NineCode Console API ด้วยคีย์ API ส่วนตัวหรือคีย์ของบัญชีบริการ และกำหนดขอบเขตสิ่งที่แต่ละคีย์ทำได้"
 ---
 
 Console API ให้สคริปต์และอินทิเกรชันของคุณเรียกโมเดล ส่งออกข้อมูลการใช้งาน และจัดการสมาชิก แท็ก บทบาท และคำเชิญของเวิร์กสเปซ ทุกคำขอยืนยันตัวตนด้วยคีย์ API
 
 ```bash
-curl --fail-with-body "https://opencode.ai/inference/v1/models" \
+curl --fail-with-body "https://ninecode.ai/inference/v1/models" \
   --header "Authorization: Bearer oc_sk_..."
 ```
 
 | API | เอนด์พอยต์ |
 | --- | --- |
-| [Models](/console/api/models) | `https://opencode.ai/console/api/v1/models` |
-| [Inference](/console/api/inference) | `https://opencode.ai/inference/...` |
-| [Responses WebSocket](/console/api/responses-websocket) | OpenCode Models `wss://opencode.ai/inference/openai/v1/responses`<br />Go `wss://opencode.ai/inference/go/openai/v1/responses` |
+| [Models](/console/api/models) | `https://ninecode.ai/console/api/v1/models` |
+| [Inference](/console/api/inference) | `https://ninecode.ai/inference/...` |
+| [Responses WebSocket](/console/api/responses-websocket) | NineCode Models `wss://ninecode.ai/inference/openai/v1/responses`<br />Go `wss://ninecode.ai/inference/go/openai/v1/responses` |
 | [รูปภาพ](/console/api/images) | API แบบเนทีฟของผู้ให้บริการแต่ละราย |
 | [วิดีโอ](/console/api/videos) | API แบบเนทีฟของผู้ให้บริการแต่ละราย |
-| [Batches](/console/api/batches) | `https://opencode.ai/inference/v1/batches` |
-| [AI SDK](/console/api/ai-sdk) | `@opencode/ai-sdk-provider` |
-| [Providers](/console/api/providers) | `https://opencode.ai/inference/custom/...` |
-| [Usage export](/console/api/usage-export) | `https://opencode.ai/console/api/v2/usage/export` |
-| [นโยบายงบประมาณ](/console/api/budget-policies) | `https://opencode.ai/console/api/v2/budget-policies` |
-| [Management](/console/api/management) | `https://opencode.ai/console/api/v2/...` |
+| [Batches](/console/api/batches) | `https://ninecode.ai/inference/v1/batches` |
+| [AI SDK](/console/api/ai-sdk) | `@ninecode/ai-sdk-provider` |
+| [Providers](/console/api/providers) | `https://ninecode.ai/inference/custom/...` |
+| [Usage export](/console/api/usage-export) | `https://ninecode.ai/console/api/v2/usage/export` |
+| [นโยบายงบประมาณ](/console/api/budget-policies) | `https://ninecode.ai/console/api/v2/budget-policies` |
+| [Management](/console/api/management) | `https://ninecode.ai/console/api/v2/...` |
 
 ## การค้นพบ
 
@@ -30,9 +30,9 @@ curl --fail-with-body "https://opencode.ai/inference/v1/models" \
 
 | URL | สิ่งที่คืน |
 | --- | --- |
-| `https://opencode.ai/console/api/v2` | ดัชนี JSON ของทุกเอนด์พอยต์ที่คีย์เข้าถึงได้ พร้อม `access` และ `conditional_access` และ `links` ของดีพลอยเมนต์ |
-| `https://opencode.ai/console/api/v2/llms.txt` | เอกสารอ้างอิงสำหรับเอเจนต์ในรูปแบบ Markdown ซึ่งให้บริการที่ `https://opencode.ai/console/llms.txt` ด้วย |
-| `https://opencode.ai/console/api/v2/openapi.json` | เอกสาร OpenAPI 3.1 |
+| `https://ninecode.ai/console/api/v2` | ดัชนี JSON ของทุกเอนด์พอยต์ที่คีย์เข้าถึงได้ พร้อม `access` และ `conditional_access` และ `links` ของดีพลอยเมนต์ |
+| `https://ninecode.ai/console/api/v2/llms.txt` | เอกสารอ้างอิงสำหรับเอเจนต์ในรูปแบบ Markdown ซึ่งให้บริการที่ `https://ninecode.ai/console/llms.txt` ด้วย |
+| `https://ninecode.ai/console/api/v2/openapi.json` | เอกสาร OpenAPI 3.1 |
 
 ดัชนีและเอกสาร OpenAPI ระบุว่าคีย์ต้องมีอะไรสำหรับแต่ละการดำเนินการ เป็น `access` ในดัชนีและ `x-required-access` ในเอกสาร สโคปที่การดำเนินการต้องใช้เฉพาะบางคำขอจะมี `conditional_access` ในดัชนีและ `x-conditional-access` ในเอกสาร ทั้งสองเป็นรายการกฎ `{ when, requires }` ค่าการตอบกลับที่ชุดค่าอาจเพิ่มขึ้น เช่น `code` ของข้อผิดพลาด เป็นสตริงเปิดที่มีค่าของรีลีสนี้ใน `x-known-values`
 

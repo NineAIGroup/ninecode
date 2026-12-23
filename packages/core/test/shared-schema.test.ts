@@ -1,32 +1,32 @@
 import { expect, test } from "bun:test"
 import { Schema } from "effect"
-import { Agent } from "@opencode/core/agent"
-import { Session } from "@opencode/core/session"
-import { SessionStore } from "@opencode/core/session/store"
-import { Location } from "@opencode/schema/location"
-import { Model } from "@opencode/schema/model"
-import { Provider } from "@opencode/schema/provider"
-import { Project } from "@opencode/schema/project"
-import { Worktree } from "@opencode/schema/worktree"
-import { Prompt } from "@opencode/schema/prompt"
-import { SessionInbox } from "@opencode/schema/session-inbox"
-import { SessionMessage } from "@opencode/schema/session-message"
-import { Workspace } from "@opencode/schema/workspace"
-import { Command } from "@opencode/schema/command"
-import { Connection } from "@opencode/schema/connection"
-import { Credential } from "@opencode/schema/credential"
-import { FileSystem } from "@opencode/schema/filesystem"
-import { Integration } from "@opencode/schema/integration"
-import { LLM } from "@opencode/schema/llm"
-import { Permission } from "@opencode/schema/permission"
-import { Pty } from "@opencode/schema/pty"
-import { Reference } from "@opencode/schema/reference"
-import { Skill } from "@opencode/schema/skill"
-import { AbsolutePath, optional, statics } from "@opencode/schema/schema"
+import { Agent } from "@ninecode/core/agent"
+import { Session } from "@ninecode/core/session"
+import { SessionStore } from "@ninecode/core/session/store"
+import { Location } from "@ninecode/schema/location"
+import { Model } from "@ninecode/schema/model"
+import { Provider } from "@ninecode/schema/provider"
+import { Project } from "@ninecode/schema/project"
+import { Worktree } from "@ninecode/schema/worktree"
+import { Prompt } from "@ninecode/schema/prompt"
+import { SessionInbox } from "@ninecode/schema/session-inbox"
+import { SessionMessage } from "@ninecode/schema/session-message"
+import { Workspace } from "@ninecode/schema/workspace"
+import { Command } from "@ninecode/schema/command"
+import { Connection } from "@ninecode/schema/connection"
+import { Credential } from "@ninecode/schema/credential"
+import { FileSystem } from "@ninecode/schema/filesystem"
+import { Integration } from "@ninecode/schema/integration"
+import { LLM } from "@ninecode/schema/llm"
+import { Permission } from "@ninecode/schema/permission"
+import { Pty } from "@ninecode/schema/pty"
+import { Reference } from "@ninecode/schema/reference"
+import { Skill } from "@ninecode/schema/skill"
+import { AbsolutePath, optional, statics } from "@ninecode/schema/schema"
 
 test("Core reuses the canonical shared schemas", async () => {
-  const schemaAgent = await import("@opencode/schema/agent")
-  const schemaSession = await import("@opencode/schema/session")
+  const schemaAgent = await import("@ninecode/schema/agent")
+  const schemaSession = await import("@ninecode/schema/session")
   const [
     coreCommand,
     coreConnection,
@@ -48,25 +48,25 @@ test("Core reuses the canonical shared schemas", async () => {
     coreSchema,
     coreWorkspace,
   ] = await Promise.all([
-    import("@opencode/core/command"),
-    import("@opencode/core/integration/connection"),
-    import("@opencode/core/credential"),
-    import("@opencode/core/filesystem"),
-    import("@opencode/core/integration"),
-    import("@opencode/core/location"),
-    import("@opencode/ai/effect"),
-    import("@opencode/core/model"),
-    import("@opencode/core/permission"),
-    import("@opencode/core/worktree"),
-    import("@opencode/core/pty"),
-    import("@opencode/core/project/schema"),
-    import("@opencode/core/provider"),
-    import("@opencode/core/reference"),
-    import("@opencode/core/session/inbox"),
-    import("@opencode/core/session/message"),
-    import("@opencode/core/skill"),
-    import("@opencode/core/schema"),
-    import("@opencode/core/workspace"),
+    import("@ninecode/core/command"),
+    import("@ninecode/core/integration/connection"),
+    import("@ninecode/core/credential"),
+    import("@ninecode/core/filesystem"),
+    import("@ninecode/core/integration"),
+    import("@ninecode/core/location"),
+    import("@ninecode/ai/effect"),
+    import("@ninecode/core/model"),
+    import("@ninecode/core/permission"),
+    import("@ninecode/core/worktree"),
+    import("@ninecode/core/pty"),
+    import("@ninecode/core/project/schema"),
+    import("@ninecode/core/provider"),
+    import("@ninecode/core/reference"),
+    import("@ninecode/core/session/inbox"),
+    import("@ninecode/core/session/message"),
+    import("@ninecode/core/skill"),
+    import("@ninecode/core/schema"),
+    import("@ninecode/core/workspace"),
   ])
 
   const schemas = [

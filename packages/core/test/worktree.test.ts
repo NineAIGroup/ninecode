@@ -4,30 +4,30 @@ import fs from "fs/promises"
 import path from "path"
 import { and, eq, isNull } from "drizzle-orm"
 import { Context, Effect, Exit, Fiber, Layer, Queue, Scope, Stream } from "effect"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Git } from "@opencode/core/git"
-import { Database } from "@opencode/core/database/database"
-import { Bus } from "@opencode/core/bus"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { Worktree } from "@opencode/core/worktree"
-import { WorktreeStrategies } from "@opencode/core/worktree/strategies"
-import { WorktreeDirectory } from "@opencode/core/worktree/directory"
-import { WorktreeTable } from "@opencode/core/worktree/sql"
-import { WorktreeGit } from "@opencode/core/worktree/git"
-import { EnvironmentHost } from "@opencode/core/environment/host"
-import { Location } from "@opencode/core/location"
-import { Global } from "@opencode/util/global"
-import { FSUtil } from "@opencode/util/fs-util"
-import { AppProcess } from "@opencode/util/process"
-import { Config } from "@opencode/core/config"
-import { ConfigNormalize } from "@opencode/core/config/normalize"
-import { ConfigObservers } from "@opencode/core/config/plugin/observers"
-import { Document, Event, Info } from "@opencode/schema/config"
-import { EventManifest } from "@opencode/schema/event-manifest"
-import { Workspace } from "@opencode/schema/workspace"
+import { AppNodeBuilder } from "@ninecode/core/effect/app-node-builder"
+import { LayerNode } from "@ninecode/util/effect/layer-node"
+import { AbsolutePath } from "@ninecode/core/schema"
+import { Git } from "@ninecode/core/git"
+import { Database } from "@ninecode/core/database/database"
+import { Bus } from "@ninecode/core/bus"
+import { Project } from "@ninecode/core/project"
+import { ProjectTable } from "@ninecode/core/project/sql"
+import { Worktree } from "@ninecode/core/worktree"
+import { WorktreeStrategies } from "@ninecode/core/worktree/strategies"
+import { WorktreeDirectory } from "@ninecode/core/worktree/directory"
+import { WorktreeTable } from "@ninecode/core/worktree/sql"
+import { WorktreeGit } from "@ninecode/core/worktree/git"
+import { EnvironmentHost } from "@ninecode/core/environment/host"
+import { Location } from "@ninecode/core/location"
+import { Global } from "@ninecode/util/global"
+import { FSUtil } from "@ninecode/util/fs-util"
+import { AppProcess } from "@ninecode/util/process"
+import { Config } from "@ninecode/core/config"
+import { ConfigNormalize } from "@ninecode/core/config/normalize"
+import { ConfigObservers } from "@ninecode/core/config/plugin/observers"
+import { Document, Event, Info } from "@ninecode/schema/config"
+import { EventManifest } from "@ninecode/schema/event-manifest"
+import { Workspace } from "@ninecode/schema/workspace"
 import { host } from "./plugin/host"
 import { initRepo } from "./fixture/git"
 import { tmpdir, tmpdirScoped } from "./fixture/tmpdir"
@@ -284,7 +284,7 @@ describe.concurrent("Worktree", () => {
         await $`git remote add origin git@github.com:owner/repo.git`.cwd(main).quiet()
         await $`git clone --no-hardlinks ${main} ${clone}`.quiet()
         await $`git remote set-url origin https://github.com/owner/repo.git`.cwd(clone).quiet()
-        await $`git -c user.name=Test -c user.email=test@opencode.test -c commit.gpgsign=false commit --allow-empty -m clone`
+        await $`git -c user.name=Test -c user.email=test@ninecode.test -c commit.gpgsign=false commit --allow-empty -m clone`
           .cwd(clone)
           .quiet()
       })
@@ -299,7 +299,7 @@ describe.concurrent("Worktree", () => {
       yield* config.setEntries([
         new Document({
           type: "document",
-          path: abs(path.join(root.path, "global/opencode.json")),
+          path: abs(path.join(root.path, "global/ninecode.json")),
           info: new Info({ worktree: { directory: ".lane/trees" } }),
         }),
       ])
@@ -308,7 +308,7 @@ describe.concurrent("Worktree", () => {
         projectID: initial.id,
         commands: {
           start:
-            "bun -e \"await Bun.write('setup.json', JSON.stringify([process.env.OPENCODE_WORKTREE_BASE, process.env.OPENCODE_WORKTREE_PATH, process.cwd()]))\"",
+            "bun -e \"await Bun.write('setup.json', JSON.stringify([process.env.NINECODE_WORKTREE_BASE, process.env.NINECODE_WORKTREE_PATH, process.cwd()]))\"",
         },
       })
 
@@ -913,12 +913,12 @@ describe.concurrent("Worktree", () => {
       const documents = [
         new Document({
           type: "document",
-          path: abs(path.join(input.root.path, "opencode.json")),
+          path: abs(path.join(input.root.path, "ninecode.json")),
           info: new Info({ worktree: { directory: "outer" } }),
         }),
         new Document({
           type: "document",
-          path: abs(path.join(input.root.path, "nested/opencode.json")),
+          path: abs(path.join(input.root.path, "nested/ninecode.json")),
           info: new Info({ worktree: { directory: "copies" } }),
         }),
       ]
@@ -972,7 +972,7 @@ describe.concurrent("Worktree", () => {
         yield* config.setEntries([
           new Document({
             type: "document",
-            path: abs(path.join(home, ".config/opencode/opencode.json")),
+            path: abs(path.join(home, ".config/ninecode/ninecode.json")),
             info: new Info({ worktree: { directory } }),
           }),
         ])

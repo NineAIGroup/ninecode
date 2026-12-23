@@ -171,7 +171,7 @@ pub trait ModelHover: PickerHost + Sized + 'static {
             match effect {
                 Effect::Activate(id) => {
                     tx.instant();
-                    opencode_ui::popover::jump_highlight();
+                    ninecode_ui::popover::jump_highlight();
                     self.pickers_mut().point(id);
                 }
                 Effect::Schedule { kind, attempt, delay } => {
@@ -258,7 +258,7 @@ pub trait ModelHover: PickerHost + Sized + 'static {
                 && machine::follows_pointer(&self.pickers().hover.state)
             {
                 tx.instant();
-                opencode_ui::popover::jump_highlight();
+                ninecode_ui::popover::jump_highlight();
                 self.flyout_event(Event::Scrolled { target: Some((key, point)) }, tx);
             } else {
                 tx.live_only();
@@ -387,7 +387,7 @@ pub fn poll<S: PickerHost + 'static>(s: &mut S, now: f64, tx: &mut Tx) -> bool {
     } else if changed {
         // Results that land later for the same query bring the lit row back into view, unless
         // it's the first, which shows from the top. A row the pointer lit leaves the list where
-        // it is (`search-list.tsx`: `pointed === key`, opencode#65649): the flyout's Unfavorite
+        // it is (`search-list.tsx`: `pointed === key`, ninecode#65649): the flyout's Unfavorite
         // moves its row to its group, and the list does not follow it.
         let active = s.picker_active();
         let pointed = active.as_deref().is_some_and(|a| s.pickers().active.pointed(a));
@@ -446,7 +446,7 @@ pub fn poll<S: PickerHost + 'static>(s: &mut S, now: f64, tx: &mut Tx) -> bool {
                 {
                     let point = s.pickers().hover.pointer.get().point().unwrap_or_default();
                     tx.instant();
-                    opencode_ui::popover::jump_highlight();
+                    ninecode_ui::popover::jump_highlight();
                     s.flyout_event(Event::Scrolled { target: Some((&row_key, point)) }, tx);
                     settled_change = true;
                 }

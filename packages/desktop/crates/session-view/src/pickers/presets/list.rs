@@ -105,15 +105,15 @@ pub(super) fn entries<'a>(
             out.push(Entry::Row { row, number: None, host: host.clone() });
         }
     };
-    section(opencode_i18n::t!("model.presets.view.presets"), favorites, favorite_hosts);
-    section(opencode_i18n::t!("dialog.model.recent"), recent, recent_hosts);
+    section(ninecode_i18n::t!("model.presets.view.presets"), favorites, favorite_hosts);
+    section(ninecode_i18n::t!("dialog.model.recent"), recent, recent_hosts);
 
     if catalog_offers_speeds(pk) && !pk.presets_store.speeds_noted() {
         out.push(Entry::Moved);
     }
     // Keep account groups stable when starring a model. Offers appear on their own rows.
     let mut listed = by_provider(pk, &[], listed_models(pk));
-    // OpenCode's free models last, as the model dialog lists them (`opencode#66847`): their
+    // NineCode's free models last, as the model dialog lists them (`ninecode#66847`): their
     // provider is the Console's own, whose first model by name would else decide which leads.
     listed.sort_by_key(|model| model.free());
     let models: Vec<Row<'a>> = listed

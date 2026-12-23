@@ -2,10 +2,10 @@
 
 use std::collections::HashMap;
 
-use opencode_ui::palette::Pal;
-use opencode_ui::style::SESSION as SPEECH_BUBBLE;
+use ninecode_ui::palette::Pal;
+use ninecode_ui::style::SESSION as SPEECH_BUBBLE;
 use rune::{Cx, El, icon};
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 
 use crate::list::{self, Row, Spec, popup};
 use crate::{AttachedItem, Item, Kind, MentionsHost, attachment, index};
@@ -20,8 +20,8 @@ fn row_icon(p: &Pal, item: &Item, attached: &HashMap<&str, &AttachedItem>) -> El
         Kind::Session => icon(&SPEECH_BUBBLE, 16.0).color(ink),
         Kind::Agent => icon(&ic::BRAIN, 14.0).color(info),
         Kind::Skill => icon(&ic::POST_SKILL, 16.0).color(ink),
-        Kind::File => icon(rune_theme_opencode::file_icons::file(&item.label), 16.0).color(p.text),
-        Kind::Reference => icon(rune_theme_opencode::file_icons::folder(item.key.strip_prefix("reference:").unwrap_or(&item.label), false), 16.0).color(p.text),
+        Kind::File => icon(rune_theme_ninecode::file_icons::file(&item.label), 16.0).color(p.text),
+        Kind::Reference => icon(rune_theme_ninecode::file_icons::folder(item.key.strip_prefix("reference:").unwrap_or(&item.label), false), 16.0).color(p.text),
     }
 }
 
@@ -34,7 +34,7 @@ fn prepare_view(host: &dyn MentionsHost, p: &Pal, width: f32, boundary: Option<f
     let attached_map: HashMap<&str, &AttachedItem> =
         attachment_list.iter().map(|a| (a.id.as_str(), a)).collect();
     let section = (att_count > 0 && att_count < items.len())
-        .then(|| (opencode_i18n::t!("ui.promptInput.attachmentsSection").to_owned(), att_count));
+        .then(|| (ninecode_i18n::t!("ui.promptInput.attachmentsSection").to_owned(), att_count));
     let rows = items
         .iter()
         .map(|i| Row {
@@ -48,8 +48,8 @@ fn prepare_view(host: &dyn MentionsHost, p: &Pal, width: f32, boundary: Option<f
         .collect();
     let spec = Spec {
         key: "mentions",
-        label: opencode_i18n::t!("rune.composer.mentions"),
-        empty: opencode_i18n::t!("ui.promptInput.noMatchingItems"),
+        label: ninecode_i18n::t!("rune.composer.mentions"),
+        empty: ninecode_i18n::t!("ui.promptInput.noMatchingItems"),
         width,
         boundary,
         search: None,

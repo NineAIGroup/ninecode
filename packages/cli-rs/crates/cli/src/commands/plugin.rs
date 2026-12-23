@@ -1,15 +1,15 @@
-//! Plugin subcommands: `types` and local script `check` run natively; package commands delegate to `opencode`.
+//! Plugin subcommands: `types` and local script `check` run natively; package commands delegate to `ninecode`.
 
 use std::path::Path;
 #[cfg(script)]
 use std::path::{Component, PathBuf};
 
-use opencode_local::cli_config::{self, CliConfig, Plugin};
-use opencode_local::paths::Paths;
-use opencode_plugin::source::is_plugin;
-use opencode_service::delegate;
-use opencode_service::ts_command::TsCommand;
-use opencode_util::error;
+use ninecode_local::cli_config::{self, CliConfig, Plugin};
+use ninecode_local::paths::Paths;
+use ninecode_plugin::source::is_plugin;
+use ninecode_service::delegate;
+use ninecode_service::ts_command::TsCommand;
+use ninecode_util::error;
 
 use super::Context;
 use crate::args::{PluginArgs, PluginCommand};
@@ -56,16 +56,16 @@ fn check(_dir: &Path) -> error::Result<()> {
 }
 
 #[cfg(script)]
-const STUB_FILE: &str = "opencode-plugin.d.ts";
+const STUB_FILE: &str = "ninecode-plugin.d.ts";
 #[cfg(script)]
 const GLOBALS_FILE: &str = "psychoscript.d.ts";
 
-/// Prints the embedded `opencode:plugin` TypeScript declarations to stdout, or writes `opencode-plugin.d.ts` and
+/// Prints the embedded `ninecode:plugin` TypeScript declarations to stdout, or writes `ninecode-plugin.d.ts` and
 /// `psychoscript.d.ts` into `dir`.
 #[cfg(script)]
 fn types(dir: Option<&str>) -> error::Result<()> {
     let Some(target) = dir else {
-        return crate::output::print(opencode_plugin::SCRIPT_TYPES);
+        return crate::output::print(ninecode_plugin::SCRIPT_TYPES);
     };
     let path = Path::new(target);
     if !path.is_dir() {
@@ -73,8 +73,8 @@ fn types(dir: Option<&str>) -> error::Result<()> {
     }
     let stub = path.join(STUB_FILE);
     let globals = path.join(GLOBALS_FILE);
-    std::fs::write(&stub, opencode_plugin::SCRIPT_TYPES)?;
-    std::fs::write(&globals, opencode_plugin::SCRIPT_GLOBALS)?;
+    std::fs::write(&stub, ninecode_plugin::SCRIPT_TYPES)?;
+    std::fs::write(&globals, ninecode_plugin::SCRIPT_GLOBALS)?;
     crate::output::print(&format!("wrote {}\nwrote {}\n", stub.display(), globals.display()))
 }
 
@@ -86,21 +86,21 @@ fn check(dir: &Path) -> error::Result<()> {
         return Err(error::Error::msg(format!("{}: not a directory", dir.display())));
     }
     if !is_plugin(dir) {
-        return Err(error::Error::msg(format!("{}: no {}", dir.display(), opencode_plugin::source::MANIFEST)));
+        return Err(error::Error::msg(format!("{}: no {}", dir.display(), ninecode_plugin::source::MANIFEST)));
     }
-    let sources = opencode_plugin::script::read(dir).map_err(error::Error::msg)?;
-    let manifest = opencode_plugin::script::parse_manifest(&sources).map_err(error::Error::msg)?;
+    let sources = ninecode_plugin::script::read(dir).map_err(error::Error::msg)?;
+    let manifest = ninecode_plugin::script::parse_manifest(&sources).map_err(error::Error::msg)?;
     sources.text(&manifest.entry).map_err(error::Error::msg)?;
     // The build first: its refusals (a .ts import) are the loader's, worded the same, where tsc would report them its
     // own way.
-    opencode_plugin::script::Built::new(&sources).map_err(error::Error::msg)?;
+    ninecode_plugin::script::Built::new(&sources).map_err(error::Error::msg)?;
 
     // Without Windows' verbatim prefix (`\\?\`): TypeScript 7 refuses such a path, and 5 prints it in its errors.
-    let root = opencode_util::path::realpath(dir)
+    let root = ninecode_util::path::realpath(dir)
         .ok_or_else(|| error::Error::msg(format!("{}: cannot be resolved", dir.display())))?;
     typecheck(&root, &root.join(&manifest.entry))?;
 
-    let count = sources.files().filter(|(path, _)| *path != opencode_plugin::source::MANIFEST).count();
+    let count = sources.files().filter(|(path, _)| *path != ninecode_plugin::source::MANIFEST).count();
     crate::output::print(&format!("ok: {} ({count} file(s))\n", manifest.id))
 }
 
@@ -108,12 +108,12 @@ fn check(dir: &Path) -> error::Result<()> {
 fn typecheck(root: &Path, entry: &Path) -> error::Result<()> {
     use std::io::{ErrorKind, Write};
 
-    let temp = opencode_util::temp::tempdir()?;
-    let temp_root = opencode_util::path::realpath(temp.path()).unwrap_or_else(|| temp.path().to_path_buf());
+    let temp = ninecode_util::temp::tempdir()?;
+    let temp_root = ninecode_util::path::realpath(temp.path()).unwrap_or_else(|| temp.path().to_path_buf());
     let globals = temp_root.join(GLOBALS_FILE);
     let stub = temp_root.join(STUB_FILE);
-    std::fs::write(&globals, opencode_plugin::SCRIPT_GLOBALS)?;
-    std::fs::write(&stub, opencode_plugin::SCRIPT_TYPES)?;
+    std::fs::write(&globals, ninecode_plugin::SCRIPT_GLOBALS)?;
+    std::fs::write(&stub, ninecode_plugin::SCRIPT_TYPES)?;
     let config = temp_root.join("tsconfig.json");
     let tsconfig = serde_json::json!({
         "compilerOptions": {
@@ -131,7 +131,7 @@ fn typecheck(root: &Path, entry: &Path) -> error::Result<()> {
     });
     std::fs::write(&config, serde_json::to_vec_pretty(&tsconfig)?)?;
 
-    let tsc = std::env::var_os("OPENCODE_TSC")
+    let tsc = std::env::var_os("NINECODE_TSC")
         .filter(|value| !value.is_empty())
         .map(PathBuf::from)
         .or_else(tsc_on_path)
@@ -140,7 +140,7 @@ fn typecheck(root: &Path, entry: &Path) -> error::Result<()> {
         std::process::Command::new(&tsc).current_dir(root).arg("-p").arg(&config).output().map_err(|error| {
             if error.kind() == ErrorKind::NotFound {
                 return error::Error::msg(format!(
-                    "could not run `{}`: install TypeScript (`tsc`) on PATH or set OPENCODE_TSC",
+                    "could not run `{}`: install TypeScript (`tsc`) on PATH or set NINECODE_TSC",
                     tsc.display()
                 ));
             }
@@ -162,7 +162,7 @@ fn tsc_on_path() -> Option<PathBuf> {
     if !cfg!(windows) {
         return None;
     }
-    opencode_service::ts_command::search(
+    ninecode_service::ts_command::search(
         &std::env::var_os("PATH")?,
         std::env::var_os("PATHEXT").as_deref(),
         "tsc",
@@ -239,19 +239,19 @@ fn add() -> error::Result<()> {
     Ok(())
 }
 
-/// What `plugin add` says of the TUI package `added` when `opencode-native` will not load it: this build has no JS host
-/// (ts-feature), or `OPENCODE_PLUGIN_JS` turns it off. With the JS host on it says nothing more, as TS.
+/// What `plugin add` says of the TUI package `added` when `ninecode-native` will not load it: this build has no JS host
+/// (ts-feature), or `NINECODE_PLUGIN_JS` turns it off. With the JS host on it says nothing more, as TS.
 fn not_loaded(added: &str) -> Option<String> {
     #[cfg(not(feature = "ts"))]
     return Some(format!(
-        "opencode-native will not load TUI plugin \"{added}\": this build has no TypeScript plugin support (built \
-         without the ts feature). The TypeScript client (opencode) loads it as it is."
+        "ninecode-native will not load TUI plugin \"{added}\": this build has no TypeScript plugin support (built \
+         without the ts feature). The TypeScript client (ninecode) loads it as it is."
     ));
     #[cfg(feature = "ts")]
-    return opencode_plugin::pipe::turned_off(std::env::var_os("OPENCODE_PLUGIN_JS").as_deref()).then(|| {
+    return ninecode_plugin::pipe::turned_off(std::env::var_os("NINECODE_PLUGIN_JS").as_deref()).then(|| {
         format!(
-            "opencode-native loads TUI plugin \"{added}\" on its JS host, which OPENCODE_PLUGIN_JS turns off: unset it \
-             to load it. The TypeScript client (opencode) loads it as it is."
+            "ninecode-native loads TUI plugin \"{added}\" on its JS host, which NINECODE_PLUGIN_JS turns off: unset it \
+             to load it. The TypeScript client (ninecode) loads it as it is."
         )
     });
 }

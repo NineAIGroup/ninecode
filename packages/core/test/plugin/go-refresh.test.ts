@@ -1,19 +1,19 @@
 import { describe, expect } from "bun:test"
 import { Context, Duration, Effect, Layer } from "effect"
 import { HttpClient, type HttpClientRequest, HttpClientResponse } from "effect/http"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Instance } from "@opencode/core/instance"
-import { Location } from "@opencode/core/location"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { Plugin } from "@opencode/core/plugin"
-import { Credential } from "@opencode/core/credential"
-import { Integration } from "@opencode/core/integration"
-import { UsageLimits } from "@opencode/core/usage-limits"
-import { Watcher } from "@opencode/core/filesystem/watcher"
-import { AbsolutePath } from "@opencode/core/schema"
-import { httpClient } from "@opencode/util/effect/app-node-platform"
-import { Global } from "@opencode/util/global"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { AppNodeBuilder } from "@ninecode/core/effect/app-node-builder"
+import { Instance } from "@ninecode/core/instance"
+import { Location } from "@ninecode/core/location"
+import { LocationServiceMap } from "@ninecode/core/location-service-map"
+import { Plugin } from "@ninecode/core/plugin"
+import { Credential } from "@ninecode/core/credential"
+import { Integration } from "@ninecode/core/integration"
+import { UsageLimits } from "@ninecode/core/usage-limits"
+import { Watcher } from "@ninecode/core/filesystem/watcher"
+import { AbsolutePath } from "@ninecode/core/schema"
+import { httpClient } from "@ninecode/util/effect/app-node-platform"
+import { Global } from "@ninecode/util/global"
+import { LayerNode } from "@ninecode/util/effect/layer-node"
 import { Database } from "../../src/database/database"
 import { tempGlobalLayer } from "../fixture/global"
 import { makeLocationServiceMap } from "../fixture/location-service-map"
@@ -55,7 +55,7 @@ describe("Go activation in a location", () => {
       )
       const credentials = yield* Credential.Service
       yield* credentials.create({
-        integrationID: Integration.ID.make("opencode"),
+        integrationID: Integration.ID.make("ninecode"),
         value: Credential.Key.make({
           type: "key",
           key: "secret",
@@ -63,7 +63,7 @@ describe("Go activation in a location", () => {
         }),
       })
 
-      // The real instance graph: the supervisor activates the OpenCode plugin and usage limits read Console, so a
+      // The real instance graph: the supervisor activates the NineCode plugin and usage limits read Console, so a
       // registration in one and a request from the other only meet if both resolve the same ProviderRefresh service.
       const instances = yield* makeLocationServiceMap(
         (ref) => Instance.layer(ref, { discovery: false, replacements: bindings }),

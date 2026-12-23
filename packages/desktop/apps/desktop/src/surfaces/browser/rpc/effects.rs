@@ -3,8 +3,8 @@
 
 use std::cell::Cell;
 
-use opencode_kit::browser_rpc::AttachEffect;
-use opencode_kit::servers::ServerKey;
+use ninecode_kit::browser_rpc::AttachEffect;
+use ninecode_kit::servers::ServerKey;
 use rune::Tx;
 
 use super::start_gate::drain_start_waiters;
@@ -194,7 +194,7 @@ pub(super) fn apply_batch_effects(
                             );
                         }
                         // A Location the server has only just started lists no plugin until its plugins
-                        // have loaded (`pane.ts` `loaded`, opencode#65720).
+                        // have loaded (`pane.ts` `loaded`, ninecode#65720).
                         AttachEffect::ListPlugins { attempt } => {
                             workers::list_plugins(att, attempt, worker_tx.clone(), waker.clone())
                         }

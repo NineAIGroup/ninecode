@@ -7,7 +7,7 @@
 use super::*;
 use super::super::section_head;
 use crate::tabs::sections::{self as sec, Drop, FIELD, LIVE, SECTIONS, Section, naming};
-use opencode_i18n::t;
+use ninecode_i18n::t;
 use rune::{Drag, Key};
 use rune_kit::shell::TabItemStatus;
 

@@ -8,7 +8,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::mpsc::{self, Receiver, Sender};
 use std::sync::{Arc, Mutex};
 
-use opencode_i18n::{plural, t};
+use ninecode_i18n::{plural, t};
 use rune::rewind::capture::{
     CaptureOptions, DEFAULT_CAPTURE_MAX_BYTES, PrivacyPolicy, Runecap, encode_runecap,
     prepare_from_runtime,
@@ -346,16 +346,16 @@ fn build_id() -> String {
     match crate::updater::build_commit() {
         Some(sha) => {
             let short = sha.get(..sha.len().min(9)).unwrap_or(sha);
-            format!("opencode-rune/{ver} ({ch}+{short})")
+            format!("ninecode-rune/{ver} ({ch}+{short})")
         }
-        None => format!("opencode-rune/{ver} ({ch})"),
+        None => format!("ninecode-rune/{ver} ({ch})"),
     }
 }
 
 pub(super) fn default_file_name(now_ms: i64) -> String {
     let iso = crate::motion_log::iso(now_ms as f64);
     let stamp = iso.get(..19).unwrap_or(&iso).replace(['-', ':'], "");
-    format!("opencode-capture-{stamp}.runecap")
+    format!("ninecode-capture-{stamp}.runecap")
 }
 
 pub(super) fn live_source_label(now_ms: i64) -> String {

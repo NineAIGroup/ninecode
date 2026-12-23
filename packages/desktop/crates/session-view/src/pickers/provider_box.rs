@@ -1,7 +1,7 @@
 //! The model button's provider glyph (⌘⇧K › Composer chrome › Provider icon): bare, or in a
 //! 20 pt whisper squircle box. A provider without a glyph shows its initial.
 
-use opencode_ui::palette::Pal;
+use ninecode_ui::palette::Pal;
 use rune::{Color, El, TextStyle, el, icon, text};
 
 /// The box: 20 pt, a quarter of that for its corners (`project-icon` `RADIUS`), the glyph 13.
@@ -53,7 +53,7 @@ fn tile_ink(p: &Pal) -> Color {
 /// The provider's own glyph: by the model's vendor prefix or downstream maker, the provider's id,
 /// or its id less `console-` (`provider_mark::icon_for`).
 fn named(provider: &str, model: &str) -> Option<&'static rune::Icon> {
-    opencode_ui::provider_mark::icon_for(provider, None, Some(model))
+    ninecode_ui::provider_mark::icon_for(provider, None, Some(model))
 }
 
 /// Whether [`glyph`] draws anything for `look`: a box always does, a bare look only with a glyph.

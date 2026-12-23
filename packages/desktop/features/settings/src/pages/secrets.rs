@@ -1,18 +1,18 @@
-//! Settings > Secrets (`packages/app/src/settings/secrets/secrets.tsx`, `opencode#68325`):
+//! Settings > Secrets (`packages/app/src/settings/secrets/secrets.tsx`, `ninecode#68325`):
 //! lists write-only environment secret metadata grouped into Global and Project sections,
 //! supports adding, rotating, and deleting secrets via `/api/experimental/secret`, and hides
 //! itself whenever the server's `env_secrets` flag is off.
 
-use opencode_i18n::t;
-use opencode_kit::model::{EnvSecretScope, EnvSecretSummary};
-use opencode_kit::servers::ServerKey;
-use opencode_ui::palette::{Pal, kit};
-use opencode_ui::popup::PopupHost;
-use opencode_ui::secret_bar::{self, BarState, ProjectOption, ValidatedSecret};
-use opencode_ui::widgets;
+use ninecode_i18n::t;
+use ninecode_kit::model::{EnvSecretScope, EnvSecretSummary};
+use ninecode_kit::servers::ServerKey;
+use ninecode_ui::palette::{Pal, kit};
+use ninecode_ui::popup::PopupHost;
+use ninecode_ui::secret_bar::{self, BarState, ProjectOption, ValidatedSecret};
+use ninecode_ui::widgets;
 use rune::{El, TextStyle, Tx, col, icon, row, text};
 use rune_kit::ButtonVariant;
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 
 use super::{Page, ghost_button, header_with, page_with, projects};
 use crate::host::SettingsHost;

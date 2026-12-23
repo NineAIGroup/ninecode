@@ -1,22 +1,22 @@
 import { describe, expect } from "bun:test"
-import { Message } from "@opencode/ai/effect"
-import { Agent } from "@opencode/core/agent"
-import { Config } from "@opencode/core/config"
-import { Database } from "@opencode/core/database/database"
-import { Location } from "@opencode/core/location"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { Provider } from "@opencode/core/provider"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Session } from "@opencode/core/session"
-import { SessionExecution } from "@opencode/core/session/execution"
-import { SessionInbox } from "@opencode/core/session/inbox"
-import { Tool } from "@opencode/core/tool"
-import { CrossSessionTools } from "@opencode/core/tool/plugin/cross-session"
-import { Document, Info } from "@opencode/schema/config"
-import { ConfigExperimental } from "@opencode/schema/config/experimental"
-import { Model } from "@opencode/schema/model"
+import { Message } from "@ninecode/ai/effect"
+import { Agent } from "@ninecode/core/agent"
+import { Config } from "@ninecode/core/config"
+import { Database } from "@ninecode/core/database/database"
+import { Location } from "@ninecode/core/location"
+import { Plugin } from "@ninecode/core/plugin"
+import { PluginHooks } from "@ninecode/core/plugin/hooks"
+import { PluginHost } from "@ninecode/core/plugin/host"
+import { Provider } from "@ninecode/core/provider"
+import { AbsolutePath } from "@ninecode/core/schema"
+import { Session } from "@ninecode/core/session"
+import { SessionExecution } from "@ninecode/core/session/execution"
+import { SessionInbox } from "@ninecode/core/session/inbox"
+import { Tool } from "@ninecode/core/tool"
+import { CrossSessionTools } from "@ninecode/core/tool/plugin/cross-session"
+import { Document, Info } from "@ninecode/schema/config"
+import { ConfigExperimental } from "@ninecode/schema/config/experimental"
+import { Model } from "@ninecode/schema/model"
 import { Effect } from "effect"
 import fs from "fs"
 import os from "os"
@@ -70,7 +70,7 @@ describe("cross-session tools", () => {
       const { root, run } = yield* setup
       const db = (yield* Database.Service).db
       const caller = yield* root()
-      const created = JSON.parse(yield* run(caller.id, `tools.opencode.session.create({ prompt: "hi" })`))
+      const created = JSON.parse(yield* run(caller.id, `tools.ninecode.session.create({ prompt: "hi" })`))
       expect(created.directory).toBe(ref.directory)
       expect(yield* SessionInbox.list(db, created.sessionID)).toMatchObject([
         { payload: { metadata: { [CrossSessionTools.originKey]: { sessionID: caller.id } } } },
@@ -82,7 +82,7 @@ describe("cross-session tools", () => {
     Effect.gen(function* () {
       const { root, run } = yield* setup
       const caller = yield* root()
-      expect(yield* run(caller.id, `tools.opencode.session.create({ agent: "compaction" })`)).toContain(
+      expect(yield* run(caller.id, `tools.ninecode.session.create({ agent: "compaction" })`)).toContain(
         "Agent compaction can't run a session.",
       )
     }),
@@ -95,7 +95,7 @@ describe("cross-session tools", () => {
       const caller = yield* root()
       const subagent = yield* child(caller.id)
       const prompt = (to: Session.ID) =>
-        run(caller.id, `tools.opencode.session.prompt({ sessionID: "${to}", text: "hi" })`)
+        run(caller.id, `tools.ninecode.session.prompt({ sessionID: "${to}", text: "hi" })`)
       expect(JSON.parse(yield* prompt(caller.id))).toEqual({ delivered: true })
       expect(yield* SessionInbox.list(db, caller.id)).toMatchObject([
         { payload: { metadata: { [CrossSessionTools.originKey]: { sessionID: caller.id } } } },
@@ -111,7 +111,7 @@ describe("cross-session tools", () => {
       const other = yield* root()
       const subagent = yield* child(parent.id)
       const prompt = (to: Session.ID) =>
-        run(subagent.id, `tools.opencode.session.prompt({ sessionID: "${to}", text: "hi" })`)
+        run(subagent.id, `tools.ninecode.session.prompt({ sessionID: "${to}", text: "hi" })`)
       // An automation's subagent run reports to no one, so prompting its parent is how it sends results back.
       expect(JSON.parse(yield* prompt(parent.id))).toEqual({ delivered: true })
       expect(JSON.parse(yield* prompt(other.id))).toEqual({ delivered: true })
@@ -124,7 +124,7 @@ describe("cross-session tools", () => {
       const config = yield* Config.Test
       const subagent = yield* child((yield* root()).id)
       const nested = yield* child(subagent.id)
-      const create = (id: Session.ID) => run(id, `tools.opencode.session.create({})`)
+      const create = (id: Session.ID) => run(id, `tools.ninecode.session.create({})`)
       expect(JSON.parse(yield* create(subagent.id))).toMatchObject({ directory: ref.directory })
       expect(yield* create(nested.id)).toContain(
         "Subagent depth limit reached (2), so this session can't reach other sessions.",

@@ -1,8 +1,8 @@
 //! Select a skill to insert it into the prompt.
 
-use opencode_api::generated::{SkillID, SkillInfo};
-use opencode_store::{Catalog, Location};
-use opencode_tui_ui::dialog::DIALOG_LIST_INSET;
+use ninecode_api::generated::{SkillID, SkillInfo};
+use ninecode_store::{Catalog, Location};
+use ninecode_tui_ui::dialog::DIALOG_LIST_INSET;
 
 use crate::prelude::*;
 

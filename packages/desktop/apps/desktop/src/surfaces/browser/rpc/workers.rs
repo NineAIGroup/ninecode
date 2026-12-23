@@ -1,6 +1,6 @@
 //! The attachment's calls that run off the UI thread and answer through `WorkerMsg`: the held
 //! `attach`, the plugin list a Location the server has only just started is asked for before the
-//! browser attaches (`packages/gui-plugins/src/browser/pane.ts` `loaded`, opencode#65720), and
+//! browser attaches (`packages/gui-plugins/src/browser/pane.ts` `loaded`, ninecode#65720), and
 //! command fetches (`experimental.browser/command`).
 
 use std::collections::BTreeSet;
@@ -43,8 +43,8 @@ pub(super) fn connected_bases_version() -> u64 {
     CONNECTED_BASES_VER.load(Ordering::Relaxed)
 }
 
-use opencode_kit::browser_rpc::{AbortHandle, AttachOutcome, RpcCallError};
-use opencode_kit::client::PluginEndpoint;
+use ninecode_kit::browser_rpc::{AbortHandle, AttachOutcome, RpcCallError};
+use ninecode_kit::client::PluginEndpoint;
 use rune::Waker;
 
 use super::WorkerMsg;
@@ -141,7 +141,7 @@ pub(super) fn list_plugins(att: &SessionAttachment, attempt: u64, tx: Sender<Wor
     let tx_err = tx.clone();
     let wake_err = wake.clone();
     if rune::task::spawn("browser-rpc-plugins", move || {
-        let any = matches!(opencode_kit::async_task::block_on_fast(server.list_plugins(Some(&directory))), Ok(PluginEndpoint::Supported(plugins)) if !plugins.is_empty());
+        let any = matches!(ninecode_kit::async_task::block_on_fast(server.list_plugins(Some(&directory))), Ok(PluginEndpoint::Supported(plugins)) if !plugins.is_empty());
         drop(tx.send(WorkerMsg::PluginsListed {
             server_key,
             session_id,

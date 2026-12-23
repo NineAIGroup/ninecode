@@ -1,11 +1,11 @@
 {
-  "name": "@opencode/ui",
+  "name": "@ninecode/ui",
   "version": "2.6.3",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anomalyco/opencode.git",
+    "url": "git+https://github.com/anomalyco/ninecode.git",
     "directory": "packages/ui"
   },
   "publishConfig": {
@@ -133,7 +133,7 @@
   "dependencies": {
     "@kitlangton/solid-motion": "0.2.2",
     "@kobalte/core": "catalog:",
-    "@opencode/util": "workspace:*",
+    "@ninecode/util": "workspace:*",
     "@pierre/diffs": "catalog:",
     "@pierre/highlights": "catalog:",
     "@solid-primitives/event-listener": "catalog:",

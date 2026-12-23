@@ -12,9 +12,9 @@ use std::cmp::Ordering;
 use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 
-use opencode_kit::model::SessionInfo;
-use opencode_kit::servers::ServerKey;
-use opencode_search::file_rank::file_tab_path;
+use ninecode_kit::model::SessionInfo;
+use ninecode_kit::servers::ServerKey;
+use ninecode_search::file_rank::file_tab_path;
 
 use crate::fuzzysort::{self, Target, rank_session_title};
 use crate::wire::session_id_ok;
@@ -98,11 +98,11 @@ struct ItemsKey {
     catalog: (usize, usize, usize),
     context_stamp: (u64, u64, u64),
     recent: Vec<String>,
-    /// Current prompt attachments `(id, label, detail)` for `@` attachment mentions (`opencode#68157`).
+    /// Current prompt attachments `(id, label, detail)` for `@` attachment mentions (`ninecode#68157`).
     attachments: Vec<(String, String, String)>,
 }
 
-/// `sortGroupsBy`'s order (`interaction.ts:354`, `opencode#68157`).
+/// `sortGroupsBy`'s order (`interaction.ts:354`, `ninecode#68157`).
 fn group(item: &Item) -> u8 {
     match item.kind {
         Kind::Attachment => 0,
@@ -415,7 +415,7 @@ pub fn mention_items_shared(host: &dyn MentionsHost) -> Rc<[Item]> {
     let rows = cache.sessions.as_ref().map_or(&[][..], |s| &s.rows[..]);
     let sessions = search_sessions(rows, &key.query);
     // Only session titles and attachment filenames hold spaces; fuzzy matches elsewhere would keep
-    // the popover over prose (`interaction.ts:319-324`, `opencode#68157`).
+    // the popover over prose (`interaction.ts:319-324`, `ninecode#68157`).
     let items = if key.query.chars().any(char::is_whitespace) {
         let mut space_attachments: Vec<Item> = key
             .attachments

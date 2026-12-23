@@ -1,12 +1,12 @@
 // What the Updater plugin draws: Preferences > Updates (`section.tsx`) and the release
 // highlights after an update (`whats-new.tsx`).
 
-const ui = require("@opencode/ui");
+const ui = require("@ninecode/ui");
 
 const view = {};
 
-// Preferences > Updates: Release notes, desktop automatic checks (opencode#68277), desktop
-// opt-in Install updates on quit (opencode#66501), and Check for updates.
+// Preferences > Updates: Release notes, desktop automatic checks (ninecode#68277), desktop
+// opt-in Install updates on quit (ninecode#66501), and Check for updates.
 view.section = function (i18n, v, input) {
     const rows = [
         ui.settingsRow(

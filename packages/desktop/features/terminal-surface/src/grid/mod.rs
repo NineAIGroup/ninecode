@@ -13,7 +13,7 @@ mod shell;
 
 use std::sync::Arc;
 
-use opencode_ui::palette::Pal;
+use ninecode_ui::palette::Pal;
 use rune::{Cursor, Cx, El, PointerButton, el, row};
 use terminal::TerminalSnapshot;
 
@@ -115,12 +115,12 @@ fn render_terminal_pane_inner<H: TerminalSurfaceHost + 'static>(
         PaneState::Missing => empty_terminal_el(p, "terminal-empty", true),
         PaneState::Failed(err) => {
             let wk = ws_key.to_owned();
-            let retry = opencode_ui::widgets::button(
-                opencode_i18n::t!("rune.home.noServer.retryShort"),
+            let retry = ninecode_ui::widgets::button(
+                ninecode_i18n::t!("rune.home.noServer.retryShort"),
                 rune_kit::ButtonVariant::Neutral,
             )
             .on_press(move |s: &mut H, tx: &mut rune::Tx| crate::calls::retry(s, &wk, tx))
-            .build(&opencode_ui::palette::kit(p))
+            .build(&ninecode_ui::palette::kit(p))
             .key("terminal-retry");
             failed_terminal_el(p, err, retry)
         }

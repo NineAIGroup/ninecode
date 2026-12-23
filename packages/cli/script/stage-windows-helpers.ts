@@ -4,11 +4,11 @@ import { $ } from "bun"
 import { copyFile, mkdir, rm } from "node:fs/promises"
 import path from "node:path"
 import pkg from "../package.json"
-import { resolveOpencodePty } from "./opencode-pty"
+import { resolveNinecodePty } from "./ninecode-pty"
 import { resolveRipgrep } from "./ripgrep"
 
-if (process.env.OPENCODE_SIGNED_HELPERS_DIR) {
-  throw new Error("OPENCODE_SIGNED_HELPERS_DIR must not be set when staging unsigned helpers")
+if (process.env.NINECODE_SIGNED_HELPERS_DIR) {
+  throw new Error("NINECODE_SIGNED_HELPERS_DIR must not be set when staging unsigned helpers")
 }
 
 const dir = path.resolve(import.meta.dirname, "..")
@@ -32,9 +32,9 @@ for (const arch of ["x64", "arm64"] as const) {
   await mkdir(path.dirname(rgDest), { recursive: true })
   await copyFile(ripgrep.path, rgDest)
 
-  const pty = await resolveOpencodePty({ platform: "win32", arch })
-  if (!pty) throw new Error(`Missing opencode-pty target for win32-${arch}`)
-  const ptyDest = path.join(outdir, "opencode-pty", `win32-${arch}`, "opencode-pty.exe")
+  const pty = await resolveNinecodePty({ platform: "win32", arch })
+  if (!pty) throw new Error(`Missing ninecode-pty target for win32-${arch}`)
+  const ptyDest = path.join(outdir, "ninecode-pty", `win32-${arch}`, "ninecode-pty.exe")
   await mkdir(path.dirname(ptyDest), { recursive: true })
   await copyFile(pty.source, ptyDest)
 }

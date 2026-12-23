@@ -1,14 +1,14 @@
 export * as SessionTitle from "./title.js"
 
 import { isDeepStrictEqual } from "node:util"
-import { AI, Message, SystemPart } from "@opencode/ai/effect"
-import type { Agent } from "@opencode/schema/agent"
+import { AI, Message, SystemPart } from "@ninecode/ai/effect"
+import type { Agent } from "@ninecode/schema/agent"
 import { Context, Data, DateTime, Effect, Layer, Stream } from "effect"
 import { Database } from "../database/database.js"
 import { Bus } from "../bus.js"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
-import { isExactRootFallback } from "@opencode/util/session-title-fallback"
-import { TextBoundary } from "@opencode/util/text-boundary"
+import { makeLocationNode } from "@ninecode/util/effect/app-node"
+import { isExactRootFallback } from "@ninecode/util/session-title-fallback"
+import { TextBoundary } from "@ninecode/util/text-boundary"
 import { aiClient } from "../effect/app-node-platform.js"
 import { SessionContext } from "./context.js"
 import { SessionEvent } from "./event.js"
@@ -29,7 +29,7 @@ export interface Interface {
   readonly generate: (sessionID: SessionSchema.ID) => Effect.Effect<void>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/SessionTitle") {}
+export class Service extends Context.Service<Service, Interface>()("@ninecode/SessionTitle") {}
 
 const truncate = (value: string) =>
   value.length <= MAX_LENGTH ? value : `${TextBoundary.head(value, MAX_LENGTH - 3)}...`

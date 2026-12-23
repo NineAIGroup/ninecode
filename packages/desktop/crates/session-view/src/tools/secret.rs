@@ -1,13 +1,13 @@
 //! Inline timeline card for the `request_secret` tool (`packages/session-ui/src/tools/secret.tsx`,
-//! `secret.css`, `opencode#68325`).
+//! `secret.css`, `ninecode#68325`).
 //!
 //! Renders an interactive 78 pt masked input card while a matching `env-secret` form is pending in
 //! the active session, and a settled / waiting / declined status card otherwise. Cancelled secret
 //! tool errors render the declined card rather than a generic tool error box.
 
-use opencode_kit::model::{EnvSecretScope, ToolPayload, ToolStatus};
+use ninecode_kit::model::{EnvSecretScope, ToolPayload, ToolStatus};
 use rune::{El, TextStyle, Tx, col, icon, row, text};
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 use serde_json::Value;
 
 use crate::TimelineHost;
@@ -50,8 +50,8 @@ fn parse_info(input: &Value, metadata: &Value) -> SecretInfo {
 
 fn scope_label(scope: EnvSecretScope) -> &'static str {
     match scope {
-        EnvSecretScope::Global => opencode_i18n::t!("ui.secret.scope.global"),
-        EnvSecretScope::Project => opencode_i18n::t!("ui.secret.scope.project"),
+        EnvSecretScope::Global => ninecode_i18n::t!("ui.secret.scope.global"),
+        EnvSecretScope::Project => ninecode_i18n::t!("ui.secret.scope.project"),
     }
 }
 
@@ -113,12 +113,12 @@ fn pending_card<S: TimelineHost>(s: &S, p: &Pal, call_id: &str, req: &PendingSec
             labels: SecretLabels {
                 scope: scope_label(scope),
                 scope_tip: None,
-                placeholder: opencode_i18n::t!("ui.secret.placeholder"),
-                show: opencode_i18n::t!("ui.secret.showValue"),
-                hide: opencode_i18n::t!("ui.secret.hideValue"),
-                dismiss: opencode_i18n::t!("ui.secret.dismiss"),
-                save: opencode_i18n::t!("ui.secret.save"),
-                empty_err: opencode_i18n::t!("ui.secret.emptyError"),
+                placeholder: ninecode_i18n::t!("ui.secret.placeholder"),
+                show: ninecode_i18n::t!("ui.secret.showValue"),
+                hide: ninecode_i18n::t!("ui.secret.hideValue"),
+                dismiss: ninecode_i18n::t!("ui.secret.dismiss"),
+                save: ninecode_i18n::t!("ui.secret.save"),
+                empty_err: ninecode_i18n::t!("ui.secret.emptyError"),
             },
             is_busy: |_, _| false,
             mut_draft: S::secret_draft_mut,
@@ -133,13 +133,13 @@ fn settled_card(p: &Pal, call_id: &str, status: &ToolStatus, info: &SecretInfo) 
     let declined = *status == ToolStatus::Error;
     let waiting = matches!(status, ToolStatus::Pending | ToolStatus::Running);
     let status_text = if declined {
-        opencode_i18n::t!("ui.secret.status.declined")
+        ninecode_i18n::t!("ui.secret.status.declined")
     } else if waiting {
-        opencode_i18n::t!("ui.secret.status.waiting")
+        ninecode_i18n::t!("ui.secret.status.waiting")
     } else if info.already_set {
-        opencode_i18n::t!("ui.secret.status.alreadySet")
+        ninecode_i18n::t!("ui.secret.status.alreadySet")
     } else {
-        opencode_i18n::t!("ui.secret.status.saved")
+        ninecode_i18n::t!("ui.secret.status.saved")
     };
     let scope_pill = info.scope.map(|sc| scope_pill_box(p, "secret-scope", scope_label(sc)));
     let subtitle = info.reason.as_deref().map(|r| secret_reason_text(p, "secret-reason", r, false));

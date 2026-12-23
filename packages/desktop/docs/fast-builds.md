@@ -11,10 +11,10 @@ Most UI features belong in `plugins/*` (Psychoscript JS).
 
 ```sh
 # Debug build (or use scripts/dev-fast.{sh,ps1}, which pass --live --plugin-hot)
-opencode-desktop --live --plugin-hot
+ninecode-desktop --live --plugin-hot
 
 # Prebuilt release binary watching a local plugins/ folder
-opencode-desktop --live --plugin-dir ./plugins --plugin-hot
+ninecode-desktop --live --plugin-dir ./plugins --plugin-hot
 ```
 
 **Across multiple machines:** build once (or pull a dev build), sync only `plugins/` across machines, and launch with `--live --plugin-dir <path> --plugin-hot`. Zero Rust compiles on remote machines.
@@ -27,8 +27,8 @@ Skip Vello, BetterOffice, ~6 MB of Office font packs (`office`), and the standal
 # macOS / Linux
 scripts/dev-fast.sh
 scripts/dev-fast.sh --server http://127.0.0.1:4096
-OPENCODE_DEV_SCCACHE=1 scripts/dev-fast.sh         # cross-worktree sccache remap (/w)
-OPENCODE_DEV_OFFICE=1 scripts/dev-fast.sh          # opt back into Word/Excel/PPT previews
+NINECODE_DEV_SCCACHE=1 scripts/dev-fast.sh         # cross-worktree sccache remap (/w)
+NINECODE_DEV_OFFICE=1 scripts/dev-fast.sh          # opt back into Word/Excel/PPT previews
 ```
 
 ```powershell
@@ -39,7 +39,7 @@ pwsh scripts/dev-fast.ps1 --server http://127.0.0.1:4096
 pwsh scripts/dev-fast.ps1 -Office                  # opt back into Word/Excel/PPT previews
 ```
 
-Workspace `dev` builds default to `debug = "line-tables-only"` (preserving `file:line` backtraces without full local-variable/type debuginfo; pass `--config profile.dev.debug=2` when stepping through locals in a debugger). In Cargo, `[profile.dev.package."*"]` takes precedence over `build-override` for external crates, so `[profile.dev.build-override]` (`opt-level = 0`, `debug = false`) keeps **workspace build scripts** and workspace host build-deps (`opencode-i18n`, `apps/desktop/build.rs`, `crates/terminal/build.rs`, `opencode-ui`, `opencode-plugin-spec`) unoptimized, while `[profile.dev.package."*"]` sets `opt-level = 2`, `debug = false`, and `codegen-units = 32` (unifying host and target external deps in `dev-fast` instead of splitting them at `16` vs `64`; `opt-level = 1` is avoided until the toolchain moves past `rustc 1.99.1`, which miscompiles a safe `#[derive(PartialEq)]` comparison on AArch64 at `-O1`; `0` and `2` are both safe). Explicit `opt-level = 0` overrides drop external proc-macros/build-deps, cold tooling/OS-shell/non-streaming target crates (`rune-devtools`, `rune-shell`, `rune-headless`, `rune-wgsl`, `rune-update`, `toml_edit`/`toml_parser`/`toml_datetime`/`serde_spanned`), and the background-worker `wasmi*`/`wasmparser`/`libm`/`spin` LaTeX sandbox out of `-O2` in `dev` (`rune-mermaid` stays at `-O2` for live streaming Markdown; release profiles are unchanged). Full `opt-level = 3` in `dev` stays only on the frame-hot crates (`project-icon`, `rune-cpu-boot`, `rune-paint`, `rune-text`, `rune-image`, `flate2`, `crc32fast`, `opencode-search`, `memchr`); the `rune` re-export facade inherits `opt-level = 2`.
+Workspace `dev` builds default to `debug = "line-tables-only"` (preserving `file:line` backtraces without full local-variable/type debuginfo; pass `--config profile.dev.debug=2` when stepping through locals in a debugger). In Cargo, `[profile.dev.package."*"]` takes precedence over `build-override` for external crates, so `[profile.dev.build-override]` (`opt-level = 0`, `debug = false`) keeps **workspace build scripts** and workspace host build-deps (`ninecode-i18n`, `apps/desktop/build.rs`, `crates/terminal/build.rs`, `ninecode-ui`, `ninecode-plugin-spec`) unoptimized, while `[profile.dev.package."*"]` sets `opt-level = 2`, `debug = false`, and `codegen-units = 32` (unifying host and target external deps in `dev-fast` instead of splitting them at `16` vs `64`; `opt-level = 1` is avoided until the toolchain moves past `rustc 1.99.1`, which miscompiles a safe `#[derive(PartialEq)]` comparison on AArch64 at `-O1`; `0` and `2` are both safe). Explicit `opt-level = 0` overrides drop external proc-macros/build-deps, cold tooling/OS-shell/non-streaming target crates (`rune-devtools`, `rune-shell`, `rune-headless`, `rune-wgsl`, `rune-update`, `toml_edit`/`toml_parser`/`toml_datetime`/`serde_spanned`), and the background-worker `wasmi*`/`wasmparser`/`libm`/`spin` LaTeX sandbox out of `-O2` in `dev` (`rune-mermaid` stays at `-O2` for live streaming Markdown; release profiles are unchanged). Full `opt-level = 3` in `dev` stays only on the frame-hot crates (`project-icon`, `rune-cpu-boot`, `rune-paint`, `rune-text`, `rune-image`, `flate2`, `crc32fast`, `ninecode-search`, `memchr`); the `rune` re-export facade inherits `opt-level = 2`.
 
 ## 3. Profile matrix
 
@@ -91,7 +91,7 @@ Fast linkers are enabled automatically out of the box when installed on `$PATH`;
 | **Linux** | `ld.lld`, `ld.mold`, or `wild` | `sudo apt install lld` / `mold` or `cargo install --locked wild-linker` | Auto-detected by `apps/desktop/scripts/link-order-linux.sh` (`ld.lld` → `ld.mold` on Clang/GCC 12+ → `wild` on Clang, falling back to default `cc` if absent or if the auto-selected linker fails). Override in `~/.cargo/config.toml` with `[target.'cfg(target_os = "linux")']` and `rustflags = ["-C", "link-arg=-fuse-ld=..."]` |
 | **macOS** | `ld_prime` (default) / `lld` | Built into Xcode 15+ (`brew install lld` optional) | Default is fast; optional `[target.'cfg(target_os = "macos")']`<br>`rustflags = ["-C", "link-arg=-fuse-ld=lld"]` |
 
-For an explicit `wild` override on Linux with Clang, use `rustflags = ["-C", "link-arg=--ld-path=wild"]`. On Windows, **never** set a global `RUSTFLAGS` env var — it overrides `.cargo/config.toml`'s `+crt-static` flags (use `-Sccache` / `OPENCODE_DEV_SCCACHE=1` with `scripts/dev-fast`, which passes `--remap-path-prefix` via a target-triple `--config` array that concatenates with `[target.'cfg(...)']`).
+For an explicit `wild` override on Linux with Clang, use `rustflags = ["-C", "link-arg=--ld-path=wild"]`. On Windows, **never** set a global `RUSTFLAGS` env var — it overrides `.cargo/config.toml`'s `+crt-static` flags (use `-Sccache` / `NINECODE_DEV_SCCACHE=1` with `scripts/dev-fast`, which passes `--remap-path-prefix` via a target-triple `--config` array that concatenates with `[target.'cfg(...)']`).
 
 ### Reclaim `target/` disk space
 

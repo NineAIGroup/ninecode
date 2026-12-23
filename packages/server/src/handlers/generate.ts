@@ -1,8 +1,8 @@
-import { Generate } from "@opencode/core/generate"
-import { VideoGeneration } from "@opencode/core/video-generation"
-import { Location } from "@opencode/core/location"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { AbsolutePath } from "@opencode/core/schema"
+import { Generate } from "@ninecode/core/generate"
+import { VideoGeneration } from "@ninecode/core/video-generation"
+import { Location } from "@ninecode/core/location"
+import { LocationServiceMap } from "@ninecode/core/location-service-map"
+import { AbsolutePath } from "@ninecode/core/schema"
 import {
   VideoNotFoundError,
   InvalidRequestError,
@@ -10,7 +10,7 @@ import {
   ProviderRequestError,
   ServiceUnavailableError,
   UnsupportedModelError,
-} from "@opencode/protocol/errors"
+} from "@ninecode/protocol/errors"
 import type {
   DecisionRequest,
   VideoID,
@@ -18,9 +18,9 @@ import type {
   SpeechRequest,
   TranscriptionRequest,
   VideoRequest,
-} from "@opencode/schema/generate"
-import { Global } from "@opencode/util/global"
-import { Model } from "@opencode/schema/model"
+} from "@ninecode/schema/generate"
+import { Global } from "@ninecode/util/global"
+import { Model } from "@ninecode/schema/model"
 import { Effect } from "effect"
 import { HttpServerResponse } from "effect/http"
 import { HttpApiBuilder } from "effect/http-api"

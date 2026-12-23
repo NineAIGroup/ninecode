@@ -1,19 +1,19 @@
 //! Key chords in progress (`shell/commands/command.tsx`, `keymap.ts`, `key-sequence.tsx`,
-//! opencode#64395) and the terminal leader key: a shortcut of several strokes (`"Ctrl+K Ctrl+C"`)
+//! ninecode#64395) and the terminal leader key: a shortcut of several strokes (`"Ctrl+K Ctrl+C"`)
 //! holds the keys it has so far via `rune::ChordMachine` (no-timeout mode), and a card at the
 //! window's foot lists the reachable continuations from `rune::Keymap::pending_continuations_in`.
 //! Escape clears it, Backspace pops its last stroke, and a key that doesn't continue it ends it
 //! and passes on. Inside a focused terminal, an optional leader key arms a single-shot prefix
-//! that dispatches OpenCode shortcuts (with bare-key shorthand and double-tap passthrough).
+//! that dispatches NineCode shortcuts (with bare-key shorthand and double-tap passthrough).
 //! Desktop reads these keys on the document before the focused element: here a focused field asks
 //! first ([`field_key`], from `App::shortcut`) and the window's key handler asks before anything
 //! else ([`window_key`]).
 
-use opencode_i18n::t;
-use opencode_kernel::OverlayKind;
-use opencode_ui::keycap::{self, Size as KeycapSize, Tone as KeycapTone};
-use opencode_ui::keymap::sequence;
-use opencode_ui::palette::{Elevate, Pal};
+use ninecode_i18n::t;
+use ninecode_kernel::OverlayKind;
+use ninecode_ui::keycap::{self, Size as KeycapSize, Tone as KeycapTone};
+use ninecode_ui::keymap::sequence;
+use ninecode_ui::palette::{Elevate, Pal};
 use rune::{
     BufferedKey, Chord, ChordEffect, ChordEvent, ChordKey, ChordMachine, ChordMod, El, Key,
     KeyContext, KeyEvent, KeyPlatform, Modifier, Mods, PendingScope, StrokeRef, TextStyle, Tx, col,
@@ -43,7 +43,7 @@ pub(crate) struct State {
     leave_focus_key: Option<KeyEvent>,
 }
 
-pub(crate) static SEQUENCE: opencode_kernel::Slot<State> = opencode_kernel::Slot::new();
+pub(crate) static SEQUENCE: ninecode_kernel::Slot<State> = ninecode_kernel::Slot::new();
 
 /// `key-sequence.tsx`'s row text: 13px on the compact 16px line.
 const ROW: TextStyle = TextStyle::new(13.0, 440.0).lh(16.0).tracking(-0.04);
@@ -357,7 +357,7 @@ fn key(s: &mut App, ev: &KeyEvent, editing: bool, tx: &mut Tx) -> bool {
     // A modifier going down is no stroke, and a fired command's stand-in key is none either.
     // Desktop's keymap takes the modifier's own keydown for a key that continues nothing, so there
     // Ctrl+K Ctrl+C runs only with Ctrl held from the first key to the last. That is a bug there
-    // (opencode#65734, draft fix opencode#65735), not copied: letting the modifier go is fine here.
+    // (ninecode#65734, draft fix ninecode#65735), not copied: letting the modifier go is fine here.
     if matches!(ev.key, Key::Modifier { .. }) {
         return false;
     }

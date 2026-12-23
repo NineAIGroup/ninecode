@@ -1,20 +1,20 @@
 import { describe, expect } from "bun:test"
 import { Context, Effect, Layer } from "effect"
 import type { HttpClientError } from "effect/http"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Config } from "@opencode/core/config"
-import { Flag } from "@opencode/core/flag"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Permission } from "@opencode/core/permission"
-import { KV } from "@opencode/core/kv"
-import { Form } from "@opencode/core/form"
-import { WebSearch } from "@opencode/core/websearch"
-import { Session } from "@opencode/core/session"
-import { toSessionError } from "@opencode/core/session/to-session-error"
-import { Tool } from "@opencode/core/tool"
-import { WebSearchTool } from "@opencode/core/tool/plugin/websearch"
-import { WebSearchMcp } from "@opencode/core/plugin/websearch/mcp"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { AppNodeBuilder } from "@ninecode/core/effect/app-node-builder"
+import { Config } from "@ninecode/core/config"
+import { Flag } from "@ninecode/core/flag"
+import { LayerNode } from "@ninecode/util/effect/layer-node"
+import { Permission } from "@ninecode/core/permission"
+import { KV } from "@ninecode/core/kv"
+import { Form } from "@ninecode/core/form"
+import { WebSearch } from "@ninecode/core/websearch"
+import { Session } from "@ninecode/core/session"
+import { toSessionError } from "@ninecode/core/session/to-session-error"
+import { Tool } from "@ninecode/core/tool"
+import { WebSearchTool } from "@ninecode/core/tool/plugin/websearch"
+import { WebSearchMcp } from "@ninecode/core/plugin/websearch/mcp"
+import { makeLocationNode } from "@ninecode/util/effect/app-node"
 import { testEffect } from "./lib/effect"
 import { permissionLayer } from "./lib/permission"
 import { toolIdentity, executeTool, registerToolPlugin, toolDefinitions, toolNodeReplacements } from "./lib/tool"
@@ -238,7 +238,7 @@ describe("WebSearchTool registration", () => {
           fields: [
             {
               key: "choice",
-              description: "Allow OpenCode to search the web for up-to-date information?",
+              description: "Allow NineCode to search the web for up-to-date information?",
               type: "string",
               required: true,
               custom: false,
@@ -467,8 +467,8 @@ describe("WebSearchTool registration", () => {
       const tools = yield* registry.snapshot()
       yield* fixture.websearch.transform((editor) =>
         editor.add({
-          id: WebSearch.ID.make("opencode"),
-          name: "OpenCode Web Search",
+          id: WebSearch.ID.make("ninecode"),
+          name: "NineCode Web Search",
           execute: () => Effect.fail(fixture.error),
         }),
       )
@@ -477,16 +477,16 @@ describe("WebSearchTool registration", () => {
         [
           { provider: "exa", status: 402, message: "Web search request failed (HTTP 402)" },
           {
-            provider: "opencode",
+            provider: "ninecode",
             status: 402,
             message:
-              "OpenCode Web Search requires payment (HTTP 402). Check workspace credits in Console → Settings → Billing or choose another websearch.provider.",
+              "NineCode Web Search requires payment (HTTP 402). Check workspace credits in Console → Settings → Billing or choose another websearch.provider.",
           },
           { provider: "exa", status: 403, message: "Web search request failed (HTTP 403)" },
           { provider: "exa", status: 429, message: "Web search rate limited (HTTP 429)" },
           { provider: "exa", status: 401, message: "Web search authentication failed (HTTP 401)" },
-          { provider: "opencode", status: 401, message: "Web search authentication failed (HTTP 401)" },
-          { provider: "opencode", status: 429, message: "Web search rate limited (HTTP 429)" },
+          { provider: "ninecode", status: 401, message: "Web search authentication failed (HTTP 401)" },
+          { provider: "ninecode", status: 429, message: "Web search rate limited (HTTP 429)" },
         ],
         ({ provider, status, message }, index) =>
           Effect.gen(function* () {

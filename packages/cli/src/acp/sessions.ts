@@ -1,11 +1,11 @@
 import { isDeepStrictEqual } from "node:util"
 import type { McpServer, SessionConfigOption } from "@agentclientprotocol/sdk"
-import type { OpenCodeClient, OpenCodeEvent } from "@opencode/client/effect"
-import { Goal } from "@opencode/schema/goal"
-import { Mcp } from "@opencode/schema/mcp"
-import type { Model } from "@opencode/schema/model"
-import type { Session } from "@opencode/schema/session"
-import { FSUtil } from "@opencode/util/fs-util"
+import type { NineCodeClient, NineCodeEvent } from "@ninecode/client/effect"
+import { Goal } from "@ninecode/schema/goal"
+import { Mcp } from "@ninecode/schema/mcp"
+import type { Model } from "@ninecode/schema/model"
+import type { Session } from "@ninecode/schema/session"
+import { FSUtil } from "@ninecode/util/fs-util"
 import { Cause, Deferred, Effect, Exit, Queue, Ref, Scope, Stream } from "effect"
 import type { ACPCatalog, Catalog } from "./catalog"
 import { ACPClient } from "./client"
@@ -51,13 +51,13 @@ type McpState = {
   readonly registered: Map<string, Mcp.ServerConfig>
 }
 
-const GoalMeta = "opencode/goal"
+const GoalMeta = "ninecode/goal"
 
-type SelectedEvent = Extract<OpenCodeEvent, { type: "session.model.selected" | "session.agent.selected" }>
-type ForwardedEvent = Extract<OpenCodeEvent, { type: "session.renamed" | "location.shutdown" }> | SelectedEvent
+type SelectedEvent = Extract<NineCodeEvent, { type: "session.model.selected" | "session.agent.selected" }>
+type ForwardedEvent = Extract<NineCodeEvent, { type: "session.renamed" | "location.shutdown" }> | SelectedEvent
 
 export const make = Effect.fnUntraced(function* (input: {
-  readonly client: OpenCodeClient
+  readonly client: NineCodeClient
   readonly connection: ACPConnection.Interface
   readonly catalog: ACPCatalog.Interface
 }) {

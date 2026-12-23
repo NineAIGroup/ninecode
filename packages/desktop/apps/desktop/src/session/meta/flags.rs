@@ -13,13 +13,13 @@ use std::borrow::{Borrow, Cow};
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::hash::{Hash, Hasher};
 
-use opencode_kit::client::{FlagsOutcome, Request};
-use opencode_kit::servers::ServerKey;
+use ninecode_kit::client::{FlagsOutcome, Request};
+use ninecode_kit::servers::ServerKey;
 
 use crate::{App, Route, Source};
 
-/// Per-window resolved server UI feature flags, stored in `opencode_kernel::StateSlots`.
-pub(crate) static FLAGS: opencode_kernel::Slot<LocationFlags> = opencode_kernel::Slot::new();
+/// Per-window resolved server UI feature flags, stored in `ninecode_kernel::StateSlots`.
+pub(crate) static FLAGS: ninecode_kernel::Slot<LocationFlags> = ninecode_kernel::Slot::new();
 
 /// Backoff bounds, in seconds of the app clock.
 const BASE_RETRY: f64 = 2.0;

@@ -3,8 +3,8 @@
 use std::collections::VecDeque;
 use std::sync::Weak;
 
-use opencode_i18n::t;
-use opencode_kit::servers::ServerKey;
+use ninecode_i18n::t;
+use ninecode_kit::servers::ServerKey;
 #[cfg(all(target_arch = "wasm32", rune_wasm_split))]
 use rune::lazy::{LazyError, LazyState};
 #[cfg(all(target_arch = "wasm32", rune_wasm_split))]
@@ -220,7 +220,7 @@ pub(crate) fn try_handle_immediate_link(
         }
         return true;
     }
-    if is_web && !href.starts_with(opencode_ui::style::CODE_LINK) {
+    if is_web && !href.starts_with(ninecode_ui::style::CODE_LINK) {
         if crate::plugin_host::open_link(s, href, tx) {
             return true;
         }
@@ -372,7 +372,7 @@ pub(crate) fn failed_pane(
 #[cfg(target_arch = "wasm32")]
 fn try_apply_web_update(window: &web_sys::Window) -> bool {
     use wasm_bindgen::{JsCast, JsValue};
-    js_sys::Reflect::get(window, &JsValue::from_str("opencodeApplyWebUpdate"))
+    js_sys::Reflect::get(window, &JsValue::from_str("ninecodeApplyWebUpdate"))
         .ok()
         .and_then(|v| v.dyn_into::<js_sys::Function>().ok())
         .and_then(|f| f.call0(window).ok())

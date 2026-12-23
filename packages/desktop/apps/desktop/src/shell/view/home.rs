@@ -1,5 +1,5 @@
 use super::*;
-use opencode_i18n::t;
+use ninecode_i18n::t;
 use rune_kit::{ButtonVariant, ScrollBar, ScrollBarStyle};
 
 pub(crate) mod fold;
@@ -102,7 +102,7 @@ pub(super) fn picked(s: &mut App, tx: &mut Tx) {
 }
 
 /// `max-w-[1056px]`, and the 256 pt projects column 32 from the sessions (`lg:gap-8`): the
-/// columns Settings' sidebar and content line up with (opencode#65998).
+/// columns Settings' sidebar and content line up with (ninecode#65998).
 /// Home's labels: Desktop's rows, headings and project list leave letter-spacing normal (13 px at
 /// 440 or 530), where its controls take -0.04 (`UI`), on Desktop's 24 px line: a 16 pt line centred
 /// in the row put the text half a device pixel lower at 1.875x, a pixel lower once rounded.
@@ -140,7 +140,7 @@ pub(super) fn shared_stamp(s: &App, p: &Pal) -> u64 {
         super::shell_region_stamp(p),
         (crate::start_location::no_project(s), s.settings.start_in, crate::start_location::server_directory(s)),
         (super::project_servers_stamp(), crate::projects::home::store_version(), s.session_search.version()),
-        crate::plugin_host::ui::slots::slot_surfaces_version(s, opencode_plugin_spec::SlotName::HomeMain),
+        crate::plugin_host::ui::slots::slot_surfaces_version(s, ninecode_plugin_spec::SlotName::HomeMain),
         ["home-projects-scroll", "home-projects-menu-scroll", "home-search-list", "browse-projects-scroll"]
             .map(|k| session_view::scroller::gutter(k) > 0.0),
     )
@@ -201,9 +201,9 @@ pub(crate) fn home(s: &App, p: &Pal, [panel_w, panel_h]: [f32; 2], window: [f32;
             Tier::Medium | Tier::Narrow => col().key("home-grid").w_full().max_w(GRID_MAX).px(pad).child(sessions),
         }
     });
-    // Out of the Tab order, as Desktop's `ScrollView` (`tabIndex={-1}`, opencode#65758): the items
+    // Out of the Tab order, as Desktop's `ScrollView` (`tabIndex={-1}`, ninecode#65758): the items
     // inside take Tab focus, and a click still focuses it so the keys scroll it. No ring
-    // (opencode#65690).
+    // (ninecode#65690).
     let viewport = col()
         .w_full()
         .shrink()
@@ -212,7 +212,7 @@ pub(crate) fn home(s: &App, p: &Pal, [panel_w, panel_h]: [f32; 2], window: [f32;
         .focusable(true)
         .tab_index(-1)
         .role("region")
-        .label_static(opencode_i18n::t!("ui.scrollView.ariaLabel"))
+        .label_static(ninecode_i18n::t!("ui.scrollView.ariaLabel"))
         .no_focus_ring()
         .on_wheel(|s: &mut App, _, tx: &mut Tx| {
             list::on_home_wheel(s, tx);
@@ -284,7 +284,7 @@ fn sessions_column(s: &App, p: &Pal, selected: Option<&model::Project>, tier: Ti
     if count > 0 { list = list.pt(tier.pick(4.0, 12.0)).pb(64.0); }
     // Headers and rows are siblings, as Desktop's are, so a stuck header stays until the next
     // one, drawn over it, takes its place; its title fades out as that one comes up
-    // (`packages/app/src/home/scroll.ts`: `fadeEnd = stickyTop + 16` over 16, opencode#64665).
+    // (`packages/app/src/home/scroll.ts`: `fadeEnd = stickyTop + 16` over 16, ninecode#64665).
     let mut row_idx = 0usize;
     let mut row_of = |ses: &SessionInfo, mb: f32| {
         let index = row_idx;
@@ -362,12 +362,12 @@ fn sessions_column(s: &App, p: &Pal, selected: Option<&model::Project>, tier: Ti
     }
     // The focused server's list phase (`load-machine.ts`): placeholder rows while it connects, a
     // notice while it can't be reached, signs us out or is too old, or its list failed.
-    use opencode_servers::home_load::{Failure, ListView, Unavailable};
+    use ninecode_servers::home_load::{Failure, ListView, Unavailable};
     let list = match crate::projects::home::list_view(s) {
         ListView::Ready { .. } => list,
         ListView::Loading { skeleton } => {
             // A server that took the launch's connection and hasn't answered says so (`Link::Slow`).
-            let slow = matches!(crate::reconnect::link_of(s, crate::servers::runtime::active(s).as_str()), opencode_kit::servers::link::Link::Slow { .. });
+            let slow = matches!(crate::reconnect::link_of(s, crate::servers::runtime::active(s).as_str()), ninecode_kit::servers::link::Link::Slow { .. });
             let note = slow.then(|| rune::text(t!("rune.session.slowCopy").to_owned()).key("home-slow").font(crate::view::UI_SMALL).color(p.faint).mb(8.0));
             col().key("groups").w_full().children(note).children(skeleton.then(|| placeholder_rows(p, tier, show_project)))
         }
@@ -433,7 +433,7 @@ fn empty(p: &Pal, can_create: bool, loading: bool) -> El {
         e = e.child(
             new_session_row(p, "home-empty-new", 11.0, p.text, p.text, UI_MED.lh(20.0))
                 .fill(p.q.neutral)
-                .elevate(opencode_ui::toast::neutral_lift(p)),
+                .elevate(ninecode_ui::toast::neutral_lift(p)),
         );
     }
     e
@@ -544,17 +544,17 @@ pub(crate) fn home_modifiers(s: &mut App, mods: rune::Mods, tx: &mut Tx) {
 }
 
 /// `--service` writes the server's address and password to `service.json`, where the app finds them;
-/// a plain `opencode serve` (2.x) makes up a password the app can't know, and shows Signed out.
-const SERVE_CMD: &str = "opencode serve --service";
+/// a plain `ninecode serve` (2.x) makes up a password the app can't know, and shows Signed out.
+const SERVE_CMD: &str = "ninecode serve --service";
 
 fn no_server_home(s: &App, p: &Pal) -> El {
     let addr = match (&s.launch.story_addr, &*s.source) {
         (Some(a), _) => a.as_str(),
         (None, crate::Source::Live { server, .. }) => server.base.as_str(),
-        (None, crate::Source::Fixture) => opencode_kit::client::DEFAULT_SERVER,
+        (None, crate::Source::Fixture) => ninecode_kit::client::DEFAULT_SERVER,
     };
     // Only the local default is a server to start; any other address is one to reach.
-    let local = addr == opencode_kit::client::DEFAULT_SERVER;
+    let local = addr == ninecode_kit::client::DEFAULT_SERVER;
     let checking = crate::launch::checking(s);
     let copy_key = "no-server-copy";
     let cmd_row = row()

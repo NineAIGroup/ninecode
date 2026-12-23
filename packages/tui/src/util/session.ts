@@ -1,6 +1,6 @@
-import type { JobInfo, ModelInfo, SessionMessageInfo } from "@opencode/client"
-import { lastAssistantWithUsage } from "@opencode/client/solid"
-import { SessionTurn } from "@opencode/util/session-turn"
+import type { JobInfo, ModelInfo, SessionMessageInfo } from "@ninecode/client"
+import { lastAssistantWithUsage } from "@ninecode/client/solid"
+import { SessionTurn } from "@ninecode/util/session-turn"
 import { Locale } from "./locale"
 
 type SessionNode = {

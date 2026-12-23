@@ -21,8 +21,8 @@ use std::sync::mpsc::{Receiver, TryRecvError, channel};
 use std::task::Poll;
 use std::time::Duration;
 
-use opencode_kit::client::Server;
-use opencode_kit::persistent_pty::{PersistentPtySnapshot, attachment_id};
+use ninecode_kit::client::Server;
+use ninecode_kit::persistent_pty::{PersistentPtySnapshot, attachment_id};
 use rune_core::Waker;
 use rune_core::time::Instant;
 use wasm_bindgen::JsCast;

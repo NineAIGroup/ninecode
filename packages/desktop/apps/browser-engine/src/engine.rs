@@ -149,9 +149,9 @@ pub struct EngineManager {
     dark: Option<bool>,
     /// The user's home directory, for filtering overly broad workspace `file_roots`.
     home: Option<String>,
-    /// The pages' downloads, in the profile's `opencode-page-downloads` folder.
+    /// The pages' downloads, in the profile's `ninecode-page-downloads` folder.
     downloads: Arc<crate::downloads::Downloads>,
-    /// Engine profile directory holding `opencode-page-downloads` and `opencode-page-uploads`.
+    /// Engine profile directory holding `ninecode-page-downloads` and `ninecode-page-uploads`.
     profile_dir: std::path::PathBuf,
     /// Shared prompt-handling toggle (`Hello.prompts`) and monotonic ID counter.
     prompt_shared: crate::prompts::PromptShared,

@@ -1,30 +1,30 @@
 import { expect, test } from "bun:test"
 import { Cause, Deferred, Effect, Exit, Fiber } from "effect"
 import { eq } from "drizzle-orm"
-import { StreamEvent } from "@opencode/ai/effect"
-import { Money } from "@opencode/schema/money"
-import { Bus } from "@opencode/core/bus"
-import { Database } from "@opencode/core/database/database"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { EventTable } from "@opencode/core/event/sql"
-import { Event } from "@opencode/schema/event"
-import { Agent } from "@opencode/core/agent"
-import { SessionEvent } from "@opencode/core/session/event"
-import { SessionMessage } from "@opencode/core/session/message"
-import { Session } from "@opencode/core/session"
-import { SessionProjector } from "@opencode/core/session/projector"
-import { SessionMessageTable, SessionTable } from "@opencode/core/session/sql"
-import { SessionHistory } from "@opencode/core/session/history"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { Model } from "@opencode/core/model"
-import { Provider } from "@opencode/core/provider"
-import { AbsolutePath, RelativePath } from "@opencode/core/schema"
-import { Snapshot } from "@opencode/core/snapshot"
-import { createStreamEventPublisher } from "@opencode/core/session/runner/publish-stream-event"
-import { HOSTED_JSON_RESULT_KEY } from "@opencode/core/session/runner/to-llm-message"
-import { SessionUsage } from "@opencode/core/session/usage"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { StreamEvent } from "@ninecode/ai/effect"
+import { Money } from "@ninecode/schema/money"
+import { Bus } from "@ninecode/core/bus"
+import { Database } from "@ninecode/core/database/database"
+import { AppNodeBuilder } from "@ninecode/core/effect/app-node-builder"
+import { EventTable } from "@ninecode/core/event/sql"
+import { Event } from "@ninecode/schema/event"
+import { Agent } from "@ninecode/core/agent"
+import { SessionEvent } from "@ninecode/core/session/event"
+import { SessionMessage } from "@ninecode/core/session/message"
+import { Session } from "@ninecode/core/session"
+import { SessionProjector } from "@ninecode/core/session/projector"
+import { SessionMessageTable, SessionTable } from "@ninecode/core/session/sql"
+import { SessionHistory } from "@ninecode/core/session/history"
+import { Project } from "@ninecode/core/project"
+import { ProjectTable } from "@ninecode/core/project/sql"
+import { Model } from "@ninecode/core/model"
+import { Provider } from "@ninecode/core/provider"
+import { AbsolutePath, RelativePath } from "@ninecode/core/schema"
+import { Snapshot } from "@ninecode/core/snapshot"
+import { createStreamEventPublisher } from "@ninecode/core/session/runner/publish-stream-event"
+import { HOSTED_JSON_RESULT_KEY } from "@ninecode/core/session/runner/to-llm-message"
+import { SessionUsage } from "@ninecode/core/session/usage"
+import { LayerNode } from "@ninecode/util/effect/layer-node"
 import { it, testEffect } from "./lib/effect"
 import { TestClock } from "effect/testing"
 
@@ -64,7 +64,7 @@ const capture = (
       agent: Agent.ID.make("build"),
       model: {
         id: Model.ID.make("model"),
-        providerID: Provider.ID.opencode,
+        providerID: Provider.ID.ninecode,
       },
       metadataKey,
       pendingSnapshot: options?.pendingSnapshot,
@@ -265,7 +265,7 @@ testEffect(
         sessionID,
         assistantMessageID,
         agent: Agent.defaultID,
-        model: { id: Model.ID.make("test-model"), providerID: Provider.ID.opencode },
+        model: { id: Model.ID.make("test-model"), providerID: Provider.ID.ninecode },
         metadataKey: "openai",
         started: 0,
       },

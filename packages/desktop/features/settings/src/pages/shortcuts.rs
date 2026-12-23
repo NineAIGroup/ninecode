@@ -3,7 +3,7 @@
 //! shortcut or Unassigned. Pressing one records the next key: Escape stops, Backspace or Delete
 //! alone unbinds, a key another command's shortcut starts with (or that starts with it) is refused
 //! with a toast naming it, any other becomes the command's. The row just saved offers + to add a
-//! key, up to four: a chord such as Ctrl+K Ctrl+C (opencode#64395). Unbind clears it while
+//! key, up to four: a chord such as Ctrl+K Ctrl+C (ninecode#64395). Unbind clears it while
 //! recording; Reset to defaults clears every change.
 
 mod cache;
@@ -11,8 +11,8 @@ mod render;
 
 pub use render::view;
 
-use opencode_i18n::t;
-use opencode_ui::keymap::{overrides, sequence};
+use ninecode_i18n::t;
+use ninecode_ui::keymap::{overrides, sequence};
 use rune::{Chord, ChordKey, ChordMod, Key, KeyBindings, KeyEvent, KeyPlatform, KeySequence, Keymap, TextEdit, Tx};
 
 use self::cache::entries;
@@ -22,7 +22,7 @@ use crate::host::SettingsHost;
 /// Reserved capture id for the single-chord terminal leader key (`Settings::terminal_leader_key`).
 pub const LEADER_KEY_ID: &str = "terminal.leaderKey";
 
-/// Element key for the shortcuts search bar's Record-keys toggle button (`opencode#63521`).
+/// Element key for the shortcuts search bar's Record-keys toggle button (`ninecode#63521`).
 const RECORD_KEYS_BUTTON_KEY: &str = "settings-shortcuts-record-keys";
 
 /// Whether `chord` carries a shortcut modifier suitable for a terminal leader prefix.
@@ -69,7 +69,7 @@ pub struct State {
 }
 
 /// Recording a shortcut (`KeybindCaptureState`, `keybinds/machine.ts`) or recording keys to
-/// filter the shortcuts list (`opencode#63521`). Assignment capture and key-search capture are
+/// filter the shortcuts list (`ninecode#63521`). Assignment capture and key-search capture are
 /// mutually exclusive variants of one explicit state machine.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub enum Capture {
@@ -80,7 +80,7 @@ pub enum Capture {
     /// The next key becomes command `id`'s shortcut, added to `prefix`: the strokes it has, from +.
     Recording { id: String, prefix: Vec<Chord> },
     /// Read-only key-search capture: pressed chords filter the shortcuts list without executing
-    /// or rebinding any command (`opencode#63521`).
+    /// or rebinding any command (`ninecode#63521`).
     SearchRecord { strokes: Vec<Chord> },
 }
 
@@ -90,7 +90,7 @@ pub enum Event {
     Toggled(String),
     /// + on a row: the next key is added to `chord`, the row's shortcut.
     Extended { id: String, chord: Vec<Chord> },
-    /// The search bar's Record-keys toggle button (`opencode#63521`).
+    /// The search bar's Record-keys toggle button (`ninecode#63521`).
     SearchToggled,
     /// Clear button while recording search keys.
     SearchCleared,

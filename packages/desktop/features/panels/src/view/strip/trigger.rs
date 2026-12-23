@@ -2,12 +2,12 @@ use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};
 use std::rc::Rc;
 
-use opencode_ui::focus::FocusExt;
-use opencode_ui::one_line::one_line;
-use opencode_ui::palette::Pal;
-use opencode_ui::tab::TabExt;
+use ninecode_ui::focus::FocusExt;
+use ninecode_ui::one_line::one_line;
+use ninecode_ui::palette::Pal;
+use ninecode_ui::tab::TabExt;
 use rune::{Color, Drag, El, PointerPress, Tx, el, icon, row, text};
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 
 use crate::drag::{choose_side_new_tab, side_new_tab_gesture, side_tab_gesture};
 use crate::host::PanelsHost;
@@ -114,7 +114,7 @@ pub(super) fn new_tab_trigger<H: PanelsHost + 'static>(
     let middle_sid = sid.clone();
     let shown = active && focused;
     tab_pill_shell(p, format!("side-new-{nid}"), width, 10.0, 4.0, active)
-        .label_static(opencode_i18n::t!("session.tab.new"))
+        .label_static(ninecode_i18n::t!("session.tab.new"))
         // Selected as the mouse button goes down, as the pane's other tabs are (Kobalte's
         // `Tabs.Trigger`); a key or a tap selects it on the press.
         .on_drag(move |s: &mut H, d: &mut Drag, tx: &mut Tx| {
@@ -122,7 +122,7 @@ pub(super) fn new_tab_trigger<H: PanelsHost + 'static>(
         })
         .on_press(move |s: &mut H, tx: &mut Tx| on_new_tab_press(s, pane, &press_nid, tx))
         .child(
-            text(opencode_i18n::t!("session.tab.new"))
+            text(ninecode_i18n::t!("session.tab.new"))
                 .font(TAB_UI)
                 .color(if active && focused { p.text } else { p.muted })
                 .truncate_fade()
@@ -186,10 +186,10 @@ pub(super) fn tab_trigger<H: PanelsHost + 'static>(
     hash_icon_source(entry.tab.icon.as_ref(), &mut h);
     (
         (
-            (p.theme, p.generation, p.dark, p.forced, p.readable, opencode_ui::readability::stamp()),
-            opencode_ui::scroller::device_scale().to_bits(),
+            (p.theme, p.generation, p.dark, p.forced, p.readable, ninecode_ui::readability::stamp()),
+            ninecode_ui::scroller::device_scale().to_bits(),
             rune::text::font_epoch(),
-            opencode_i18n::locale().id(),
+            ninecode_i18n::locale().id(),
         ),
         (
             pane as u8,
@@ -382,7 +382,7 @@ fn close_button<H: PanelsHost + 'static>(
     el().key(key)
         .ml(2.0)
         .role("button")
-        .label_static(opencode_i18n::t!("common.closeTab"))
+        .label_static(ninecode_i18n::t!("common.closeTab"))
         .size(20.0, 20.0)
         .radius(4.0)
         .center()

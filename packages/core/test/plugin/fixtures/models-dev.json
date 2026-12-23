@@ -31,13 +31,13 @@
           "generate-content": {
             "base_url": "https://api.acme.test/v1",
             "sdk": {
-              "opencodeai": "@opencode/ai/providers/google"
+              "ninecodeai": "@ninecode/ai/providers/google"
             }
           },
           "interactions": {
             "base_url": "https://api.acme.test/v1beta",
             "sdk": {
-              "opencodeai": "@opencode/ai/providers/google/interactions"
+              "ninecodeai": "@ninecode/ai/providers/google/interactions"
             }
           }
         }
@@ -50,9 +50,9 @@
     "env": [],
     "models": {}
   },
-  "opencode": {
-    "id": "opencode",
-    "name": "OpenCode",
+  "ninecode": {
+    "id": "ninecode",
+    "name": "NineCode",
     "env": [],
     "models": {
       "gpt-5.5": {
@@ -80,7 +80,7 @@
         },
         "api": {
           "responses": {
-            "base_url": "https://console.opencode.ai/inference/openai/v1",
+            "base_url": "https://console.ninecode.ai/inference/openai/v1",
             "sdk": {
               "aisdk": "@ai-sdk/openai"
             }

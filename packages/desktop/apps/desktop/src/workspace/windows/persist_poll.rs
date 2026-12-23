@@ -10,7 +10,7 @@
 
 use std::cell::Cell;
 
-use opencode_kernel::Slot;
+use ninecode_kernel::Slot;
 use rune::{Tx, WakeKey};
 
 use crate::App;
@@ -133,7 +133,7 @@ pub(crate) fn poll(s: &mut App, now: f64, tx: &mut Tx) -> bool {
     // name can't tell windows apart.
     #[cfg(not(target_arch = "wasm32"))]
     if !*s.kernel.slots.untracked(&crate::app::FRAMED) && rune::Tracked::untracked(&s.window).id.is_empty() {
-        *s.kernel.slots.get_mut(&crate::app::FRAMED) = rune_mac::remember_frame("OpenCodeRuneMain");
+        *s.kernel.slots.get_mut(&crate::app::FRAMED) = rune_mac::remember_frame("NineCodeRuneMain");
     }
     false
 }

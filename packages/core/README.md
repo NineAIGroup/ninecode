@@ -1,3 +1,3 @@
-# @opencode/core
+# @ninecode/core
 
-Core runtime services for OpenCode.
+Core runtime services for NineCode.

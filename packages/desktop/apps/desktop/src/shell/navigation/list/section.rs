@@ -1,14 +1,14 @@
 use std::rc::Rc;
 
-use opencode_i18n::{plural, t};
-use opencode_kit::model::SharedStr;
-use opencode_kit::servers::ServerKey;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::Pal;
-use opencode_ui::popup::{self, Item, Menu};
+use ninecode_i18n::{plural, t};
+use ninecode_kit::model::SharedStr;
+use ninecode_kit::servers::ServerKey;
+use ninecode_ui::focus::FocusExt;
+use ninecode_ui::palette::Pal;
+use ninecode_ui::popup::{self, Item, Menu};
 use rune::{El, Tx, el, icon, row, spacer, text};
 use rune_kit::shell::TabItemStatus;
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 
 use super::super::view_model::{DateSection, HiddenMark, Section, SectionHeading, StatusBucket};
 use super::super::state_mut;
@@ -77,9 +77,9 @@ pub(super) fn render_section_header(s: &App, p: &Pal, sec: &Section, options: bo
             (pr.id.as_str(), pr.name.as_str(), pr.directory.as_str(), pr.icon.source(&pr.id), pr.icon.color.as_str())
         });
         (
-            (p.theme, p.generation, p.dark, p.forced, p.readable, opencode_ui::readability::stamp()),
-            opencode_i18n::locale().id(),
-            opencode_ui::scroller::device_scale().to_bits(),
+            (p.theme, p.generation, p.dark, p.forced, p.readable, ninecode_ui::readability::stamp()),
+            ninecode_i18n::locale().id(),
+            ninecode_ui::scroller::device_scale().to_bits(),
             icons_ver,
             (sec.id.as_str(), sec.collapsible, sec.collapsed, sec.running, sec.hidden_mark.map(|m| m as u8), hidden_draft),
             (sec.hidden_sessions.len(), sec.rows.len()),
@@ -165,7 +165,7 @@ pub(super) fn render_section_header(s: &App, p: &Pal, sec: &Section, options: bo
                 .radius(if tray { 0.0 } else { section_head::RADIUS }),
         );
         // A header that can't fold (Group by Date's Today) is only its name (`SectionHeader`'s
-        // fallback, `list.tsx`, `opencode#69418`).
+        // fallback, `list.tsx`, `ninecode#69418`).
         if sec.collapsible {
             hdr = hdr.role("button").hover(p.hover).focus_inset(p);
         }

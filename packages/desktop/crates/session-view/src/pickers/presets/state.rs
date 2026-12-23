@@ -1,9 +1,9 @@
 //! State, list derivation, and row actions for the model preset menu
-//! (`packages/app/src/providers/models/preset-menu.tsx`, `opencode#69456`).
+//! (`packages/app/src/providers/models/preset-menu.tsx`, `ninecode#69456`).
 
 use std::collections::{HashMap, HashSet};
 
-use opencode_kit::model::{Model, ModelRef};
+use ninecode_kit::model::{Model, ModelRef};
 
 use super::{
     Offer, OfferFilter, PRESET_SLOTS, Preset, account_name, account_of, offer_of, offer_query,
@@ -408,7 +408,7 @@ pub(super) fn group_rows<'a>(pk: &Pickers, rows: Vec<Row<'a>>) -> Vec<Entry<'a>>
 
 /// A search's hits, each with whether Desktop's own search finds it (`matchesModelSearch` in
 /// `providers/models/search.ts`: the query inside a name, an id or a provider). Those list alone.
-/// A model that only has the query's letters in order (`opencode_search::model_search`, a slip of
+/// A model that only has the query's letters in order (`ninecode_search::model_search`, a slip of
 /// the fingers) lists when nothing else does: this list keeps its providers' order, so it has no
 /// bottom to rank such a model to, and "glm" listed a Gemini among the GLMs.
 fn keep_named<T>(hits: Vec<(T, bool)>) -> Vec<T> {

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # verify-engine-runtime.sh: runs live signed sidecar engine runtime & OS renderer sandbox checks.
-#   verify-engine-runtime.sh linux-bin <path/to/opencode-browser-engine>
+#   verify-engine-runtime.sh linux-bin <path/to/ninecode-browser-engine>
 #   verify-engine-runtime.sh macos <sign-engines-macos-arm64-dir>
 #   verify-engine-runtime.sh windows <sign-engines-windows-dir>
 . "$(dirname "$0")/lib.sh"
@@ -49,15 +49,15 @@ def linux_tree(root):
             out.append(info[p]); q.extend(k for k, v in info.items() if v["ppid"] == p)
     return out
 
-work = tempfile.mkdtemp(prefix="opencode-sandbox-probe-")
+work = tempfile.mkdtemp(prefix="ninecode-sandbox-probe-")
 sock_path, prof, err_path = os.path.join(work, "e.sock"), os.path.join(work, "profile"), os.path.join(work, "err.txt")
 os.makedirs(prof, exist_ok=True)
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Handler)
 threading.Thread(target=srv.serve_forever, daemon=True).start()
 env = os.environ.copy()
-env.update({"OPENCODE_BROWSER_PROFILE": prof, "OPENCODE_RUNE_OTEL": "0"})
+env.update({"NINECODE_BROWSER_PROFILE": prof, "NINECODE_RUNE_OTEL": "0"})
 if platform == "macos":
-    env["OPENCODE_BROWSER_MOCK_KEYCHAIN"] = "1"
+    env["NINECODE_BROWSER_MOCK_KEYCHAIN"] = "1"
 else:
     env.pop("DISPLAY", None); env.pop("WAYLAND_DISPLAY", None)
 
@@ -116,7 +116,7 @@ run_windows_probe() {
   cat > "$script" <<'PS1'
 param([string]$EngineDir)
 $ErrorActionPreference = 'Stop'
-$exe = Join-Path $EngineDir 'opencode-browser-engine.exe'
+$exe = Join-Path $EngineDir 'ninecode-browser-engine.exe'
 & icacls $EngineDir /grant '*S-1-15-2-2:(OI)(CI)(RX)' /grant '*S-1-15-2-1:(OI)(CI)(RX)' /T /Q
 if ($LASTEXITCODE -ne 0) { throw "icacls LPAC grant failed on $EngineDir" }
 Add-Type -TypeDefinition @'
@@ -160,7 +160,7 @@ New-Item -ItemType Directory -Force -Path $prof | Out-Null
 $port = 0; $tcp = [WinSbox]::StartHttp([ref]$port)
 $psi = [Diagnostics.ProcessStartInfo]::new($exe, "--socket `"$sockPath`" --lang en-US")
 $psi.UseShellExecute = $false; $psi.RedirectStandardOutput = $true; $psi.RedirectStandardError = $true
-$psi.Environment['OPENCODE_BROWSER_PROFILE'] = $prof; $psi.Environment['OPENCODE_RUNE_OTEL'] = '0'
+$psi.Environment['NINECODE_BROWSER_PROFILE'] = $prof; $psi.Environment['NINECODE_RUNE_OTEL'] = '0'
 $proc = [Diagnostics.Process]::Start($psi)
 try {
   if ($proc.StandardOutput.ReadLine() -ne 'listening') { throw "Engine failed to listen: $($proc.StandardError.ReadToEnd())" }
@@ -206,49 +206,49 @@ case "$mode" in
   macos)
     req='anchor apple generic and certificate leaf[subject.OU] = "5NZ4Q7NXJ4" and notarized'
     if [ "${BROWSER_ENGINE:-false}" = true ]; then
-      cef_zip="$arg/OpenCode-Browser-CEF-$CEF_VERSION-macos-arm64.zip"
+      cef_zip="$arg/NineCode-Browser-CEF-$CEF_VERSION-macos-arm64.zip"
       if [ "${BROWSER_CEF:-false}" != true ]; then
         cef_zip="$work/cef.zip"
         bash "$release_dir/engine-feed.sh" --resolve-cef macos-arm64-cef --cef-version "$CEF_VERSION" --download "$cef_zip" > /dev/null
       fi
       mkdir -p "$work/split" "$work/cef" "$work/combined"
-      /usr/bin/ditto -x -k --norsrc "$arg/OpenCode-Browser-Engine-Wrapper-$BROWSER_VERSION-macos-arm64.zip" "$work/split"
+      /usr/bin/ditto -x -k --norsrc "$arg/NineCode-Browser-Engine-Wrapper-$BROWSER_VERSION-macos-arm64.zip" "$work/split"
       /usr/bin/ditto -x -k --norsrc "$cef_zip" "$work/cef"
-      app="$work/split/OpenCode Browser Engine.app"
+      app="$work/split/NineCode Browser Engine.app"
       cp -cR "$work/cef/Chromium Embedded Framework.framework" "$app/Contents/Frameworks/Chromium Embedded Framework.framework"
       xcrun stapler validate "$app"
       codesign --verify --deep --strict -R="$req" "$app"
-      run_unix_probe macos "$app/Contents/MacOS/opencode-browser-engine" --require-sandbox
-      /usr/bin/ditto -x -k --norsrc "$arg/OpenCode-Browser-Engine-$BROWSER_VERSION-macos-arm64.zip" "$work/combined"
-      xcrun stapler validate "$work/combined/OpenCode Browser Engine.app"
-      codesign --verify --deep --strict -R="$req" "$work/combined/OpenCode Browser Engine.app"
+      run_unix_probe macos "$app/Contents/MacOS/ninecode-browser-engine" --require-sandbox
+      /usr/bin/ditto -x -k --norsrc "$arg/NineCode-Browser-Engine-$BROWSER_VERSION-macos-arm64.zip" "$work/combined"
+      xcrun stapler validate "$work/combined/NineCode Browser Engine.app"
+      codesign --verify --deep --strict -R="$req" "$work/combined/NineCode Browser Engine.app"
     fi
     if [ "${OFFICE_ENGINE:-false}" = true ]; then
       mkdir -p "$work/office"
-      /usr/bin/ditto -x -k --norsrc "$arg/OpenCode-Office-Engine-$OFFICE_VERSION-macos-arm64.zip" "$work/office"
-      xcrun stapler validate "$work/office/OpenCode Office Engine.app"
-      codesign --verify --deep --strict -R="$req" "$work/office/OpenCode Office Engine.app"
-      "$work/office/OpenCode Office Engine.app/Contents/MacOS/opencode-office-engine" --self-check
+      /usr/bin/ditto -x -k --norsrc "$arg/NineCode-Office-Engine-$OFFICE_VERSION-macos-arm64.zip" "$work/office"
+      xcrun stapler validate "$work/office/NineCode Office Engine.app"
+      codesign --verify --deep --strict -R="$req" "$work/office/NineCode Office Engine.app"
+      "$work/office/NineCode Office Engine.app/Contents/MacOS/ninecode-office-engine" --self-check
     fi
     ;;
   windows)
     dir=$(posix "$arg")
     tar_exe="$(posix "${SYSTEMROOT:-C:\\Windows}")/System32/tar.exe"
     if [ "${BROWSER_ENGINE:-false}" = true ]; then
-      cef_tar="$dir/OpenCode-Browser-CEF-$CEF_VERSION-windows-x64.tar.zst"
+      cef_tar="$dir/NineCode-Browser-CEF-$CEF_VERSION-windows-x64.tar.zst"
       if [ "${BROWSER_CEF:-false}" != true ]; then
         cef_tar="$work/cef.tar.zst"
         bash "$release_dir/engine-feed.sh" --resolve-cef windows-x64-cef --cef-version "$CEF_VERSION" --download "$cef_tar" > /dev/null
       fi
       mkdir -p "$work/split"
       "$tar_exe" -xf "$(cygpath -w "$cef_tar")" -C "$(cygpath -w "$work/split")"
-      "$tar_exe" -xf "$(cygpath -w "$dir/OpenCode-Browser-Engine-Wrapper-$BROWSER_VERSION-windows-x64.tar.zst")" -C "$(cygpath -w "$work/split")"
-      run_windows_probe "$(cygpath -w "$work/split/OpenCode Browser Engine")"
+      "$tar_exe" -xf "$(cygpath -w "$dir/NineCode-Browser-Engine-Wrapper-$BROWSER_VERSION-windows-x64.tar.zst")" -C "$(cygpath -w "$work/split")"
+      run_windows_probe "$(cygpath -w "$work/split/NineCode Browser Engine")"
     fi
     if [ "${OFFICE_ENGINE:-false}" = true ]; then
       mkdir -p "$work/office"
-      "$tar_exe" -xf "$(cygpath -w "$dir/OpenCode-Office-Engine-$OFFICE_VERSION-windows-x64.tar.zst")" -C "$(cygpath -w "$work/office")"
-      "$work/office/OpenCode Office Engine/opencode-office-engine.exe" --self-check
+      "$tar_exe" -xf "$(cygpath -w "$dir/NineCode-Office-Engine-$OFFICE_VERSION-windows-x64.tar.zst")" -C "$(cygpath -w "$work/office")"
+      "$work/office/NineCode Office Engine/ninecode-office-engine.exe" --self-check
     fi
     ;;
   *) die "Usage: verify-engine-runtime.sh <linux-bin|macos|windows> <path>" ;;

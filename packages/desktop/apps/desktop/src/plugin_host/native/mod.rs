@@ -24,8 +24,8 @@ pub mod tree;
 
 use std::rc::Rc;
 
-use opencode_plugin_runtime::js::{HostCtx, JsResult, Val};
-use opencode_plugin_runtime::ui_nodes;
+use ninecode_plugin_runtime::js::{HostCtx, JsResult, Val};
+use ninecode_plugin_runtime::ui_nodes;
 use rune::{KeyEvent, Tx};
 use rune_psychoscript::{Data, HostNode, NodeArgs};
 

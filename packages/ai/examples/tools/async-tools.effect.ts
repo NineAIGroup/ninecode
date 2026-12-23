@@ -1,6 +1,6 @@
 import { Effect, Schema } from "effect"
-import { AI, ai, Message, tool } from "@opencode/ai/effect"
-import { openai } from "@opencode/ai/providers"
+import { AI, ai, Message, tool } from "@ninecode/ai/effect"
+import { openai } from "@ninecode/ai/providers"
 
 // #region async-tools
 const model = openai().model("gpt-6-luna")

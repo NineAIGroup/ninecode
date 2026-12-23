@@ -1,33 +1,33 @@
 import { describe, expect, spyOn } from "bun:test"
-import { SessionContextUsage as SessionContextUsageSchema } from "@opencode/schema/session-context-usage"
-import { Agent } from "@opencode/core/agent"
-import { Database } from "@opencode/core/database/database"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Instructions } from "@opencode/core/instructions/index"
-import { Location } from "@opencode/core/location"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { AbsolutePath } from "@opencode/core/schema"
-import { BlobStore } from "@opencode/core/blob-store"
-import { SessionBlob } from "@opencode/core/session/blob"
-import { BlobV2Table } from "@opencode/core/blob-store/sql"
-import { SessionCompaction } from "@opencode/core/session/compaction"
-import { SessionContext } from "@opencode/core/session/context"
-import { SessionContextUsage } from "@opencode/core/session/context-usage"
-import { routeSystemUpdate } from "@opencode/core/session/context-usage-classify"
-import { SessionMessage } from "@opencode/core/session/message"
-import { SessionSchema } from "@opencode/core/session/schema"
+import { SessionContextUsage as SessionContextUsageSchema } from "@ninecode/schema/session-context-usage"
+import { Agent } from "@ninecode/core/agent"
+import { Database } from "@ninecode/core/database/database"
+import { AppNodeBuilder } from "@ninecode/core/effect/app-node-builder"
+import { Instructions } from "@ninecode/core/instructions/index"
+import { Location } from "@ninecode/core/location"
+import { Project } from "@ninecode/core/project"
+import { ProjectTable } from "@ninecode/core/project/sql"
+import { AbsolutePath } from "@ninecode/core/schema"
+import { BlobStore } from "@ninecode/core/blob-store"
+import { SessionBlob } from "@ninecode/core/session/blob"
+import { BlobV2Table } from "@ninecode/core/blob-store/sql"
+import { SessionCompaction } from "@ninecode/core/session/compaction"
+import { SessionContext } from "@ninecode/core/session/context"
+import { SessionContextUsage } from "@ninecode/core/session/context-usage"
+import { routeSystemUpdate } from "@ninecode/core/session/context-usage-classify"
+import { SessionMessage } from "@ninecode/core/session/message"
+import { SessionSchema } from "@ninecode/core/session/schema"
 import {
   BlobRefTable,
   InstructionBlobTable,
   InstructionStateTable,
   SessionMessageTable,
   SessionTable,
-} from "@opencode/core/session/sql"
-import { SessionStored } from "@opencode/core/session/stored"
-import type { Tool } from "@opencode/core/tool"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Global } from "@opencode/util/global"
+} from "@ninecode/core/session/sql"
+import { SessionStored } from "@ninecode/core/session/stored"
+import type { Tool } from "@ninecode/core/tool"
+import { LayerNode } from "@ninecode/util/effect/layer-node"
+import { Global } from "@ninecode/util/global"
 import { DateTime, Effect, Layer, Schema } from "effect"
 import { testEffect } from "./lib/effect"
 
@@ -41,7 +41,7 @@ const t0 = 1_700_000_000_000
 const claudeRef = { providerID: "anthropic", id: "claude-sonnet-4" }
 const mockGlobal = Layer.succeed(Global.Service, {
   home: "/home/dev",
-  config: "/home/dev/.config/opencode",
+  config: "/home/dev/.config/ninecode",
 } as Global.Interface)
 
 const seedSession = (db: Database.Interface["db"], id: SessionSchema.ID) =>
@@ -126,7 +126,7 @@ describe("SessionContextUsage", () => {
 
         // Cold persisted instruction baseline with global + local AGENTS.md files + codemode catalog
         const instFiles = [
-          { path: "/home/dev/.config/opencode/AGENTS.md", content: "Global rules: be concise." },
+          { path: "/home/dev/.config/ninecode/AGENTS.md", content: "Global rules: be concise." },
           { path: "/project/AGENTS.md", content: "Local rules: keep PRs small." },
         ]
         const hInst = Instructions.hash(instFiles)
@@ -394,7 +394,7 @@ describe("SessionContextUsage", () => {
           key: Instructions.Key.make("core/instructions"),
           codec: Schema.toCodecJson(Schema.String),
           read: Effect.succeed(
-            "Instructions from: /home/dev/.config/opencode/AGENTS.md\nGlobal\n\nInstructions from: /project/AGENTS.md\nLocal",
+            "Instructions from: /home/dev/.config/ninecode/AGENTS.md\nGlobal\n\nInstructions from: /project/AGENTS.md\nLocal",
           ),
           render: { initial: (v) => v, changed: (_p, v) => v },
         })

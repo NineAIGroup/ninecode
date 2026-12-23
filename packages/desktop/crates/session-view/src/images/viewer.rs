@@ -7,13 +7,13 @@ use std::sync::Arc;
 use rune::{AnimExt, Cx, El, Image, Key, KeyEvent, Spring, SpringPair, Transition, Tx, el};
 use rune_kit::{ImageZoom, Preview};
 
-use opencode_kit::model::Attachment;
+use ninecode_kit::model::Attachment;
 
 use super::{Dragged, draggable};
 use crate::TimelineHost;
 use crate::palette::Pal;
 
-// The viewer: Desktop's image preview (`@opencode/ui` `image-preview.tsx`). A click on any
+// The viewer: Desktop's image preview (`@ninecode/ui` `image-preview.tsx`). A click on any
 // timeline image (an attachment, a tool's picture, a reply's markdown image) grows it out of its
 // place into the image, fitted to the window over a scrim with the zoom bar under it
 // (rune-kit's `Preview`: zoom, pan, keys); Escape, the close button or a click on the backdrop
@@ -187,7 +187,7 @@ impl Strip {
 }
 
 /// One picture in a lightbox strip: either an attachment (tool result or prompt) or a reply's
-/// markdown image (`opencode#68452`).
+/// markdown image (`ninecode#68452`).
 #[derive(Clone)]
 pub(crate) enum GalleryItem {
     Attachment {
@@ -321,7 +321,7 @@ pub fn view_image<S: TimelineHost>(
 
 /// Collects all previewable images (markdown images and tool-result galleries) in the agent reply
 /// that owns `target_id`, in timeline display order (`showImagePreview` / `replyItems`,
-/// `packages/session-ui/src/components/image-preview.tsx`, `opencode#68452`).
+/// `packages/session-ui/src/components/image-preview.tsx`, `ninecode#68452`).
 /// Returns `None` when `target_id` is not part of an assistant reply (such as a user prompt's
 /// attachments) or when the reply has fewer than 2 images.
 pub(crate) fn reply_strip<S: TimelineHost>(s: &S, target_id: &str) -> Option<GalleryStrip> {
@@ -371,7 +371,7 @@ fn push_media_images(
         {
             out.push(GalleryItem::Markdown {
                 id: crate::media::gallery::tile_id(gkey, path),
-                name: opencode_kit::path::basename(path).to_owned(),
+                name: ninecode_kit::path::basename(path).to_owned(),
                 directory: directory.map(str::to_owned),
                 src: resolved_src,
             });
@@ -404,17 +404,17 @@ fn push_attachments<'a>(
 }
 
 fn find_tool_files<'a>(
-    messages: &'a [opencode_kit::model::Message],
+    messages: &'a [ninecode_kit::model::Message],
     tool_id: &str,
 ) -> Option<&'a [Attachment]> {
     messages.iter().find_map(|m| {
         let step = match m {
-            opencode_kit::model::Message::Assistant(a) => Some(a),
-            opencode_kit::model::Message::Note { step, .. } => Some(&**step),
+            ninecode_kit::model::Message::Assistant(a) => Some(a),
+            ninecode_kit::model::Message::Note { step, .. } => Some(&**step),
             _ => None,
         };
         step?.parts.iter().find_map(|part| match part {
-            opencode_kit::model::Part::Tool(t) if &*t.id == tool_id => Some(t.files()),
+            ninecode_kit::model::Part::Tool(t) if &*t.id == tool_id => Some(t.files()),
             _ => None,
         })
     })
@@ -448,7 +448,7 @@ fn markdown_images(scope: &str, directory: Option<&str>, body: &str, out: &mut V
                     };
                     let id = format!("md-image:{place}:{nth}");
                     let name = if alt.is_empty() {
-                        opencode_i18n::t!("ui.imagePreview.alt").to_owned()
+                        ninecode_i18n::t!("ui.imagePreview.alt").to_owned()
                     } else {
                         alt
                     };
@@ -471,7 +471,7 @@ fn viewing<S: TimelineHost>(s: &S, strip: GalleryStrip) -> Option<Viewing> {
 }
 
 /// ← and →: the reply's or gallery's previous or next picture, fitted, stopping at either end
-/// (`packages/ui/src/components/image-preview.tsx`, `opencode#68452`). Zoomed in, the arrows
+/// (`packages/ui/src/components/image-preview.tsx`, `ninecode#68452`). Zoomed in, the arrows
 /// leave the current image alone. The viewer takes every bare arrow, so none moves the timeline's
 /// focus behind it.
 fn arrow<S: TimelineHost>(s: &mut S, ev: &KeyEvent, tx: &mut Tx) -> bool {
@@ -629,16 +629,16 @@ pub fn viewer<S: TimelineHost>(s: &S, p: &Pal, cx: &Cx<S>) -> Vec<El> {
     let landing = landing(s, cx, v);
     let preview = Preview::new(zoom::<S>, natural, image)
         .icons(
-            &rune_theme_opencode::icons::MINUS,
-            &rune_theme_opencode::icons::PLUS,
+            &rune_theme_ninecode::icons::MINUS,
+            &rune_theme_ninecode::icons::PLUS,
         )
         .labels(
-            opencode_i18n::t!("ui.imagePreview.zoomOut"),
-            opencode_i18n::t!("ui.imagePreview.zoomToFit"),
-            opencode_i18n::t!("ui.imagePreview.zoomIn"),
-            opencode_i18n::t!("ui.common.close"),
+            ninecode_i18n::t!("ui.imagePreview.zoomOut"),
+            ninecode_i18n::t!("ui.imagePreview.zoomToFit"),
+            ninecode_i18n::t!("ui.imagePreview.zoomIn"),
+            ninecode_i18n::t!("ui.common.close"),
         )
-        .format_level(|n| opencode_i18n::percent(f64::from(n) / 100.0))
+        .format_level(|n| ninecode_i18n::percent(f64::from(n) / 100.0))
         .controls_transition(Transition::opacity().springs(fade))
         // A zoomed image keeps the arrow: official's grab and grabbing there
         // (`packages/ui/src/components/image-preview.css:134,139`) are reset to the default

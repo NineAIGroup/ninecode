@@ -1,10 +1,10 @@
-//! Desktop host adapter for `opencode-feature-composer-input::slash`
+//! Desktop host adapter for `ninecode-feature-composer-input::slash`
 //! (`features/composer-input`).
 
-pub use opencode_feature_composer_input::slash::*;
+pub use ninecode_feature_composer_input::slash::*;
 
-use opencode_kit::client::Server;
-use opencode_kit::model::{SessionInfo, Transcript};
+use ninecode_kit::client::Server;
+use ninecode_kit::model::{SessionInfo, Transcript};
 use rune::{Cx, El, TextEdit, Tx};
 use session_view::palette::Pal;
 
@@ -136,7 +136,7 @@ impl SlashHost for App {
         &mut self.composer
     }
 
-    fn slash_server_key(&self) -> opencode_kit::servers::ServerKey {
+    fn slash_server_key(&self) -> ninecode_kit::servers::ServerKey {
         crate::servers::runtime::active(self).clone()
     }
 
@@ -189,7 +189,7 @@ impl SlashHost for App {
         (
             crate::keymap::overrides::version(),
             contrib_epoch,
-            opencode_i18n::locale().id(),
+            ninecode_i18n::locale().id(),
             session_id,
             active_server,
             active_dir.as_str(),
@@ -284,7 +284,7 @@ impl SlashHost for App {
 }
 
 impl App {
-    /// Runs `/btw` with pending composer quotes formatted via [`opencode_kit::quote::model_text`]
+    /// Runs `/btw` with pending composer quotes formatted via [`ninecode_kit::quote::model_text`]
     /// (including an unsaved open quote-comment draft, and leaving in-flight sends, file review
     /// comments, and plugin notes untouched), removing consumed quotes only when dispatch succeeds.
     fn run_btw_slash(&mut self, args: &str, tx: &mut Tx) {
@@ -324,7 +324,7 @@ impl App {
             crate::plugin_host::run_slash(self, "btw.ask", args, tx);
             return;
         }
-        let input = opencode_kit::quote::model_text(body, &quotes);
+        let input = ninecode_kit::quote::model_text(body, &quotes);
         crate::plugin_host::run_slash_then(self, "btw.ask", &input, Some(args), tx, move |app| {
             let slot = app.kernel.slots.get_mut(&crate::quote::QUOTE);
             for key in keys {
@@ -334,43 +334,43 @@ impl App {
     }
 
     pub fn slash_query(&self) -> Option<String> {
-        opencode_feature_composer_input::slash::slash_query(self)
+        ninecode_feature_composer_input::slash::slash_query(self)
     }
 
     pub fn slash_list(&self) -> Vec<Item> {
-        opencode_feature_composer_input::slash::slash_list(self)
+        ninecode_feature_composer_input::slash::slash_list(self)
     }
 
     pub fn slash_items(&self) -> Vec<Item> {
-        opencode_feature_composer_input::slash::slash_items(self)
+        ninecode_feature_composer_input::slash::slash_items(self)
     }
 
     pub fn slash_item_ids(&self) -> Vec<String> {
-        opencode_feature_composer_input::slash::slash_item_ids(self)
+        ninecode_feature_composer_input::slash::slash_item_ids(self)
     }
 
     pub fn slash_active(&self) -> Option<String> {
-        opencode_feature_composer_input::slash::slash_active(self)
+        ninecode_feature_composer_input::slash::slash_active(self)
     }
 
     pub fn pick_command(&mut self, id: &str, menu: bool, tx: &mut Tx) {
-        opencode_feature_composer_input::slash::pick_command(self, id, menu, tx);
+        ninecode_feature_composer_input::slash::pick_command(self, id, menu, tx);
     }
 
     pub fn run_slash(&mut self, text: &str, tx: &mut Tx) -> bool {
-        opencode_feature_composer_input::slash::run_slash(self, text, tx)
+        ninecode_feature_composer_input::slash::run_slash(self, text, tx)
     }
 
     pub fn poll_commands(&mut self, tx: &mut Tx) -> bool {
-        opencode_feature_composer_input::slash::poll_commands(self, tx)
+        ninecode_feature_composer_input::slash::poll_commands(self, tx)
     }
 
     pub fn slash_command(&self, text: &str) -> Option<(String, String)> {
-        opencode_feature_composer_input::slash::slash_command(self, text)
+        ninecode_feature_composer_input::slash::slash_command(self, text)
     }
 }
 
 /// The `/` popover over the composer.
 pub fn commands_view(s: &App, p: &Pal, cx: &Cx<App>) -> Option<El> {
-    opencode_feature_composer_input::slash::commands_view::<App>(s, p, cx)
+    ninecode_feature_composer_input::slash::commands_view::<App>(s, p, cx)
 }

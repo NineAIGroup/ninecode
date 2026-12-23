@@ -1,6 +1,6 @@
 //! Shell-mode prompt and bindings.
 
-use opencode_tui_ui::dialog::FocusId;
+use ninecode_tui_ui::dialog::FocusId;
 
 use super::editor::{Inner, Mode};
 

@@ -1,10 +1,10 @@
-import { LocationServiceMap } from "@opencode/core/location-service-map";
-import { Voice } from "@opencode/core/voice";
+import { LocationServiceMap } from "@ninecode/core/location-service-map";
+import { Voice } from "@ninecode/core/voice";
 import {
   InvalidRequestError,
   ServiceUnavailableError,
-} from "@opencode/protocol/errors";
-import { Global } from "@opencode/util/global";
+} from "@ninecode/protocol/errors";
+import { Global } from "@ninecode/util/global";
 import { Effect } from "effect";
 import { HttpServerRequest } from "effect/http";
 import { HttpApiBuilder } from "effect/http-api";

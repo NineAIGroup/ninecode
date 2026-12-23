@@ -4,8 +4,8 @@ use std::cell::Cell;
 use std::sync::Arc;
 use std::sync::atomic::Ordering;
 
-use opencode_kit::client::Server;
-use opencode_kit::persistent_pty::{PersistentPtyInfo, TerminalCreate};
+use ninecode_kit::client::Server;
+use ninecode_kit::persistent_pty::{PersistentPtyInfo, TerminalCreate};
 use rune::{Tx, Waker};
 use terminal::{RestoreState, TerminalConfig, TerminalSession};
 
@@ -66,7 +66,7 @@ pub fn terminal_waker(host: &dyn TerminalSurfaceHost) -> Waker {
 
 /// The workspace session `session_id`'s terminals are in: its side panel's (`AppEnv::panel_root`),
 /// so a subagent's page shows its root's terminals, as it shows the rest of its root's strip
-/// (opencode#65957). Desktop's terminal model loads the routed session's own terminals
+/// (ninecode#65957). Desktop's terminal model loads the routed session's own terminals
 /// (`packages/gui-plugins/src/terminal/model.ts` `load`), which on a subagent's page drops the
 /// root's terminal tabs from the shared strip: not copied.
 pub fn terminal_workspace_key_for_session(host: &dyn TerminalSurfaceHost, session_id: &str) -> String {
@@ -371,7 +371,7 @@ pub fn start_terminal(
             command,
             args,
         );
-        opencode_kit::async_task::block_on_fast(srv.terminal_create(sid, &create)).map_err(|e| e.to_string())
+        ninecode_kit::async_task::block_on_fast(srv.terminal_create(sid, &create)).map_err(|e| e.to_string())
     }
 }
 
@@ -385,7 +385,7 @@ fn terminal_launch(
     args: Vec<String>,
 ) -> TerminalCreate {
     let inputs = calls::launch_inputs(host, srv);
-    let (create, shell) = opencode_kit::async_task::block_on_fast(calls::launch(srv, &inputs, create, command, args));
+    let (create, shell) = ninecode_kit::async_task::block_on_fast(calls::launch(srv, &inputs, create, command, args));
     if let Some(shell) = shell {
         host.terminal().server_shells.borrow_mut().insert(srv.base.clone(), shell);
     }
@@ -528,7 +528,7 @@ fn insert_stream_with(
     Some(id.to_owned())
 }
 
-/// Runs a [`TerminalJob`] off-thread against the live OpenCode [`Server`].
+/// Runs a [`TerminalJob`] off-thread against the live NineCode [`Server`].
 pub async fn execute_job(srv: &Server, job: TerminalJob) -> TerminalReply {
     match job {
         TerminalJob::Rename { ws, pty_id, title, attempt } => {

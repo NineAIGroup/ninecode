@@ -1,14 +1,14 @@
 //! Which sessions attach their browser besides the one on screen, and when a session another
 //! window took comes back to this one (`packages/gui-plugins/src/browser/{model,prompt-gate}.ts`,
-//! opencode#65969).
+//! ninecode#65969).
 
 mod candidates;
 
 use std::collections::BTreeMap;
 
-use opencode_kit::browser_rpc::{AttachEffect, AttachEvent, AttachMachine, AttachState, BlockReason};
-use opencode_kit::model::BrowserGrant;
-use opencode_kit::servers::ServerKey;
+use ninecode_kit::browser_rpc::{AttachEffect, AttachEvent, AttachMachine, AttachState, BlockReason};
+use ninecode_kit::model::BrowserGrant;
+use ninecode_kit::servers::ServerKey;
 use rune::Tracked;
 use rune::time::Instant;
 use rustc_hash::FxHashSet;
@@ -329,7 +329,7 @@ pub fn on_location_shutdown(app: &mut App, server_key: &ServerKey, directory: &s
     if directory.is_empty() {
         return;
     }
-    let dir_key = opencode_servers::home::same_directory_key(directory);
+    let dir_key = ninecode_servers::home::same_directory_key(directory);
     let routed = match &*app.route {
         crate::Route::Session { server, id } if server == server_key => Some(id.as_str()),
         _ => None,
@@ -349,7 +349,7 @@ pub fn on_location_shutdown(app: &mut App, server_key: &ServerKey, directory: &s
                     || super::reconcile::parked_session_busy(app, server_key, sid)
             };
             k == server_key
-                && opencode_servers::home::same_directory_key(&att.location.directory) == dir_key
+                && ninecode_servers::home::same_directory_key(&att.location.directory) == dir_key
                 && routed != Some(sid.as_str())
                 && !busy
                 && !has_active_work(att)

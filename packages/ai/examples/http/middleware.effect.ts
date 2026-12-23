@@ -1,7 +1,7 @@
 import { Effect, Layer } from "effect"
 import { HttpClientRequest } from "effect/http"
-import { AI, ai } from "@opencode/ai/effect"
-import { openai } from "@opencode/ai/providers"
+import { AI, ai } from "@ninecode/ai/effect"
+import { openai } from "@ninecode/ai/providers"
 
 // #region client
 // Client-wide middleware is a layer over the one that sends: `AI.layerFetch` by default.

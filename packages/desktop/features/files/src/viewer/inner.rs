@@ -3,11 +3,11 @@
 use std::rc::Rc;
 use std::sync::Arc;
 
-use opencode_code_view::CodeDocState;
-use opencode_code_view::find_bar::over;
-use opencode_ui::palette::Pal;
-use opencode_ui::panel_chrome::{BAR_H, TOGGLE_INSET};
-use opencode_ui::style::{UI, UI_MED, UI_SMALL};
+use ninecode_code_view::CodeDocState;
+use ninecode_code_view::find_bar::over;
+use ninecode_ui::palette::Pal;
+use ninecode_ui::panel_chrome::{BAR_H, TOGGLE_INSET};
+use ninecode_ui::style::{UI, UI_MED, UI_SMALL};
 use rune::present::RetainedLayerId;
 use rune::{Anim, El, Icon, TextEdit, TextStyle, col, el, icon, row, text};
 
@@ -53,14 +53,14 @@ pub(super) fn files_placeholder(p: &Pal) -> El {
         .child(icon(&PLACEHOLDER_ICON, 20.0).color(p.muted))
         .child(el().h(16.0))
         .child(
-            text(opencode_i18n::t!("plugin.file.command.open"))
+            text(ninecode_i18n::t!("plugin.file.command.open"))
                 .font(UI_MED)
                 .color(p.text),
         )
         .child(el().h(8.0))
         .child(
             el().h(20.0).center().child(
-                text(opencode_i18n::t!("plugin.file.selectToOpen"))
+                text(ninecode_i18n::t!("plugin.file.selectToOpen"))
                     .font(UI)
                     .color(p.muted),
             ),
@@ -80,7 +80,7 @@ pub(super) fn files_crumb(
         .filter(|_| !rendered)
         .and_then(|d| d.selection())
         .map(|sel| sel.ordered());
-    let (dir_part, base_name) = opencode_kit::path::split(path);
+    let (dir_part, base_name) = ninecode_kit::path::split(path);
     let dir_part = (!dir_part.is_empty()).then_some(dir_part);
     let mut crumb = row()
         .key("files-crumb")
@@ -393,9 +393,9 @@ pub(super) fn code_area_inner(
             .and_then(|_| s.code_pose_layer_id(p, session_id, path))
     });
     // An artifact view draws its code on `bg-layer-01`, under the rows and past the last
-    // (`--opencode-diffs-bg`, `gui-plugins/src/file/artifact-view.css:3-7`). Plain text and code,
+    // (`--ninecode-diffs-bg`, `gui-plugins/src/file/artifact-view.css:3-7`). Plain text and code,
     // which have no preview to switch to, stay on the code view's own ground with their toolbar
-    // (`[data-source-only]`, opencode#65976).
+    // (`[data-source-only]`, ninecode#65976).
     let code_pal = code_view_palette(p, artifact, previewable);
     out.child(over((hooks.code_viewer)(&code_pal, pose_layer), bar))
 }
@@ -411,7 +411,7 @@ fn artifact_toolbar_hash(
     let mut h = std::hash::DefaultHasher::new();
     (
         (p.theme, p.generation, p.dark),
-        opencode_i18n::locale().id(),
+        ninecode_i18n::locale().id(),
         ids,
         flags,
         meta,

@@ -3,7 +3,7 @@
 
 use super::*;
 use crate::layout_state::PeekEvent;
-use opencode_i18n::t;
+use ninecode_i18n::t;
 
 /// The peek's edge zone starts this far below the sidebar's top, clear of the traffic lights
 /// and the toggle (`sidebar-peek.ts`); the corridor reaches this far past the sidebar.
@@ -120,7 +120,7 @@ pub(crate) fn toggle_button(s: &App, p: &Pal, open: bool, handoff: bool) -> El {
             s.toggle_sidebar(tx);
         });
     if handoff {
-        let icon_fade: rune::Anim = if opencode_ui::style::settled_software() {
+        let icon_fade: rune::Anim = if ninecode_ui::style::settled_software() {
             INSTANT
         } else {
             SIDEBAR_SPRING.into()
@@ -201,7 +201,7 @@ pub(crate) fn collapsed_width(s: &App) -> f32 {
 }
 
 pub(crate) fn collapsed_slot(s: &App) -> El {
-    let slot_spring = if opencode_ui::style::settled_software() {
+    let slot_spring = if ninecode_ui::style::settled_software() {
         Spring::NONE
     } else {
         SIDEBAR_SPRING

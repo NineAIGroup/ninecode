@@ -1,6 +1,6 @@
-import { ServerHandoff } from "@opencode/core/codemode/handoff-signal"
-import { CodeModeTool } from "@opencode/core/codemode/tool"
-import { PersistentPty } from "@opencode/core/persistent-pty"
+import { ServerHandoff } from "@ninecode/core/codemode/handoff-signal"
+import { CodeModeTool } from "@ninecode/core/codemode/tool"
+import { PersistentPty } from "@ninecode/core/persistent-pty"
 import { Duration, Effect, Exit } from "effect"
 
 /** Code Mode script saving takes part of the client's request budget, leaving the daemon one second. */

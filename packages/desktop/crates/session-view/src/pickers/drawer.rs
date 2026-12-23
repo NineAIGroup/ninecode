@@ -1,5 +1,5 @@
 //! The pickers in a narrow window (and the agent picker on touch composers): drawers from the
-//! window's foot ([`opencode_ui::sheet`]) in place of the model dialog and the agent and effort menus.
+//! window's foot ([`ninecode_ui::sheet`]) in place of the model dialog and the agent and effort menus.
 //!
 //! - **Models** (`ModelSelectorDrawer`, `select-dialog.tsx:309-471`, the narrow `ModelList`):
 //!   Search models on the base surface, each provider's models as Settings › Models draws a
@@ -8,11 +8,11 @@
 //! - **Agent and effort** (`editor.tsx:1114-1180`, `mobileDrawer`): their choices as rows of a
 //!   raised card, the picked one checked.
 
-use opencode_ui::palette::{Elevate as _, Pal};
-use opencode_ui::popover as pop;
-use opencode_ui::style::INSTANT;
+use ninecode_ui::palette::{Elevate as _, Pal};
+use ninecode_ui::popover as pop;
+use ninecode_ui::style::INSTANT;
 use rune::{El, TextStyle, Tx, col, el, icon, row, text};
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 
 use super::{FAVORITES, FREE, Item, Kind, ModelAction, PickerHost, RECENT};
 
@@ -31,7 +31,7 @@ pub const SHEET: &str = "picker-drawer";
 pub fn layer<S: PickerHost>(s: &S, p: &Pal, win_h: f32) -> Vec<El> {
     let Some(kind) = s.pickers().open() else { return Vec::new() };
     let content = if kind == Kind::Model { models(s, p) } else { menu(s, p, kind) };
-    opencode_ui::sheet::sheet(p, SHEET, false, win_h, win_h, content, |s: &mut S, tx: &mut Tx| {
+    ninecode_ui::sheet::sheet(p, SHEET, false, win_h, win_h, content, |s: &mut S, tx: &mut Tx| {
         tx.instant();
         s.close_picker(true);
     })
@@ -39,7 +39,7 @@ pub fn layer<S: PickerHost>(s: &S, p: &Pal, win_h: f32) -> Vec<El> {
 
 fn models<S: PickerHost>(s: &S, p: &Pal) -> El {
     let pk = s.pickers();
-    let field = pop::search_field(p, "picker-search", &pk.search, opencode_i18n::t!("dialog.model.search.placeholder"))
+    let field = pop::search_field(p, "picker-search", &pk.search, ninecode_i18n::t!("dialog.model.search.placeholder"))
         .on_edit(|s: &mut S| &mut s.pickers_mut().search)
         .on_input_change(|s: &mut S, _: &mut Tx| s.pickers_mut().query_changed())
         .on_input_key(|s: &mut S, ev, tx| s.picker_key(ev, tx) || s.picker_search_key(ev, tx));
@@ -66,7 +66,7 @@ fn models<S: PickerHost>(s: &S, p: &Pal) -> El {
         at = end;
     }
     if items.is_empty() {
-        groups = groups.child(el().key("picker-empty").w_full().h(120.0).center().child(text(opencode_i18n::t!("dialog.model.empty")).font(opencode_ui::style::UI).color(p.muted)));
+        groups = groups.child(el().key("picker-empty").w_full().h(120.0).center().child(text(ninecode_i18n::t!("dialog.model.empty")).font(ninecode_ui::style::UI).color(p.muted)));
     }
     let actions = s.picker_model_actions().into_iter().rev().fold(col().key("picker-drawer-actions").w_full().gap(8.0), |c, a| c.child(action::<S>(p, a)));
     col()
@@ -82,7 +82,7 @@ fn models<S: PickerHost>(s: &S, p: &Pal) -> El {
                 .min_h(0.0)
                 .child(col().w_full().pt(1.0).pb(12.0).child(search))
                 // `settings-panel`: no bar, as Desktop hides it (`select-dialog.tsx:174-178`, `settings.css:593-607`).
-                .child(opencode_ui::scroller::scroller("picker-drawer-scroll").hidden(col().w_full().shrink().min_h(0.0), groups)),
+                .child(ninecode_ui::scroller::scroller("picker-drawer-scroll").hidden(col().w_full().shrink().min_h(0.0), groups)),
         )
         .child(actions)
 }
@@ -90,9 +90,9 @@ fn models<S: PickerHost>(s: &S, p: &Pal) -> El {
 /// A provider's section (`settings-models-provider`): its header over a `catalog` card.
 fn provider<S: PickerHost>(s: &S, p: &Pal, items: &[Item], selected: &str) -> El {
     let first = &items[0];
-    let mark_id = if first.group == FREE { "opencode" } else { first.group.as_str() };
+    let mark_id = if first.group == FREE { "ninecode" } else { first.group.as_str() };
     let name = if first.group == FREE {
-        opencode_i18n::t!("provider.connect.opencode.freeName").to_owned()
+        ninecode_i18n::t!("provider.connect.ninecode.freeName").to_owned()
     } else if first.heading.is_empty() {
         first.group.clone()
     } else {
@@ -134,7 +134,7 @@ fn provider<S: PickerHost>(s: &S, p: &Pal, items: &[Item], selected: &str) -> El
                     .children(starred.then(|| super::dialog::favorite_star(p))))
                 .children((item.key == selected).then(|| icon(&ic::CHECK, 14.0).color(p.icon)));
             if starred {
-                opt = opt.description_static(opencode_i18n::t!("rune.model.favorited"));
+                opt = opt.description_static(ninecode_i18n::t!("rune.model.favorited"));
             }
             card.child(opt).children((i + 1 < n).then(|| el().h(0.5).mx(12.0).fill(p.border)))
         },

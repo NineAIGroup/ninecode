@@ -4,8 +4,8 @@ use std::any::TypeId;
 use std::hash::{Hash, Hasher};
 use std::ops::Range;
 
-use opencode_kit::model::effort_label;
-use opencode_ui::palette::Pal;
+use ninecode_kit::model::effort_label;
+use ninecode_ui::palette::Pal;
 use rune::{Color, El, Span, TextStyle, Tx, col, el, icon, rich, row, text};
 use rustc_hash::FxHasher;
 
@@ -47,8 +47,8 @@ fn preset_row_hash(
     let mut h = FxHasher::default();
     (type_id, p.theme, p.generation, p.dark, p.forced, p.readable).hash(&mut h);
     (
-        opencode_i18n::locale().id(),
-        opencode_i18n::direction() as u8,
+        ninecode_i18n::locale().id(),
+        ninecode_i18n::direction() as u8,
     )
         .hash(&mut h);
     (
@@ -63,7 +63,7 @@ fn preset_row_hash(
         &d.r.preset,
         d.number,
         d.host,
-        opencode_ui::style::hover_none(),
+        ninecode_ui::style::hover_none(),
         d.is_active,
         d.is_cur,
     )
@@ -151,9 +151,9 @@ fn preset_row_inner(
     }
 
     let fav_label = if is_preset {
-        opencode_i18n::t!("model.presets.unfavorite")
+        ninecode_i18n::t!("model.presets.unfavorite")
     } else {
-        opencode_i18n::t!("model.presets.favorite")
+        ninecode_i18n::t!("model.presets.favorite")
     };
     let star_glyph = if is_preset { &STAR_FILLED } else { &STAR };
     let star_color = if is_preset {
@@ -193,7 +193,7 @@ fn preset_row_inner(
             );
         }
         actions = actions.child(star_btn);
-        if !opencode_ui::style::hover_none() && !matches!(d.drag, Some((_, Placement::Lifted(_)))) {
+        if !ninecode_ui::style::hover_none() && !matches!(d.drag, Some((_, Placement::Lifted(_)))) {
             actions = actions.group_opacity(0.0, 1.0);
         }
     }

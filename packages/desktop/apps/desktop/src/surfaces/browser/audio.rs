@@ -2,7 +2,7 @@
 //! the host, which session's pages you hear now (the sidebar's speaker), and muting them.
 
 use browser_pane::audio::{AudioPrefs, TabSound};
-use opencode_kit::servers::ServerKey;
+use ninecode_kit::servers::ServerKey;
 
 use crate::App;
 

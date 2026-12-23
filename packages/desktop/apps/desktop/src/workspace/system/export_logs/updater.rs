@@ -37,7 +37,7 @@ pub(super) struct UpdaterFiles {
     pub(super) excluded_binary_count: usize,
 }
 
-/// Builds the anonymized `opencode.export.updater.v1` JSON payload on the export worker thread.
+/// Builds the anonymized `ninecode.export.updater.v1` JSON payload on the export worker thread.
 ///
 /// The returned `Value` still runs through [`Redactor::redact_json`] in `diagnostics::finalize`.
 pub(super) fn build_updater_json(ui: &DiagnosticSnapshot, iso: &str) -> Value {
@@ -66,7 +66,7 @@ pub(super) fn build_updater_json(ui: &DiagnosticSnapshot, iso: &str) -> Value {
     });
     // Explicitly omit feed URLs, `rolloutBucket`, raw `(dev, ino)` receipts, and raw error text.
     json!({
-        "schema": "opencode.export.updater.v1",
+        "schema": "ninecode.export.updater.v1",
         "capturedAt": iso,
         "channel": crate::updater::build_channel(),
         "version": crate::updater::build_version(),

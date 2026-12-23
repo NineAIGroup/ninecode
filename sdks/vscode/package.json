@@ -1,12 +1,12 @@
 {
-  "name": "opencode",
-  "displayName": "opencode",
-  "description": "opencode for VS Code",
+  "name": "ninecode",
+  "displayName": "ninecode",
+  "description": "ninecode for VS Code",
   "version": "2.6.3",
   "publisher": "sst-dev",
   "repository": {
     "type": "git",
-    "url": "https://github.com/sst/opencode"
+    "url": "https://github.com/sst/ninecode"
   },
   "license": "MIT",
   "icon": "images/icon.png",
@@ -25,57 +25,57 @@
   "contributes": {
     "commands": [
       {
-        "command": "opencode.openTerminal",
+        "command": "ninecode.openTerminal",
         "title": "Open Terminal",
-        "category": "OpenCode",
+        "category": "NineCode",
         "icon": {
           "light": "images/button-dark.svg",
           "dark": "images/button-light.svg"
         }
       },
       {
-        "command": "opencode.openNewTerminal",
-        "title": "New OpenCode Terminal",
-        "category": "OpenCode",
+        "command": "ninecode.openNewTerminal",
+        "title": "New NineCode Terminal",
+        "category": "NineCode",
         "icon": {
           "light": "images/button-dark.svg",
           "dark": "images/button-light.svg"
         }
       },
       {
-        "command": "opencode.addFilepathToTerminal",
+        "command": "ninecode.addFilepathToTerminal",
         "title": "Add Filepath to Terminal",
-        "category": "OpenCode"
+        "category": "NineCode"
       }
     ],
     "menus": {
       "editor/title": [
         {
-          "command": "opencode.openNewTerminal",
+          "command": "ninecode.openNewTerminal",
           "group": "navigation"
         }
       ]
     },
     "keybindings": [
       {
-        "command": "opencode.openTerminal",
-        "title": "Run opencode",
+        "command": "ninecode.openTerminal",
+        "title": "Run ninecode",
         "key": "cmd+escape",
         "mac": "cmd+escape",
         "win": "ctrl+escape",
         "linux": "ctrl+escape"
       },
       {
-        "command": "opencode.openNewTerminal",
-        "title": "Run opencode",
+        "command": "ninecode.openNewTerminal",
+        "title": "Run ninecode",
         "key": "cmd+shift+escape",
         "mac": "cmd+shift+escape",
         "win": "ctrl+shift+escape",
         "linux": "ctrl+shift+escape"
       },
       {
-        "command": "opencode.addFilepathToTerminal",
-        "title": "opencode: Insert At-Mentioned",
+        "command": "ninecode.addFilepathToTerminal",
+        "title": "ninecode: Insert At-Mentioned",
         "key": "cmd+alt+k",
         "mac": "cmd+alt+k",
         "win": "ctrl+alt+K",

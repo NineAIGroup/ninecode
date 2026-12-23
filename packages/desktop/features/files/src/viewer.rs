@@ -6,14 +6,14 @@ mod toolbar;
 
 use std::rc::Rc;
 
-use opencode_code_view::find_bar::{FindBar, find_bar};
-use opencode_code_view::notes::LineNotes;
-use opencode_code_view::{CodeDocState, CodeViewer};
-use opencode_ui::keymap::Bind;
-use opencode_ui::palette::Pal;
-use opencode_ui::popup::PopupHost;
+use ninecode_code_view::find_bar::{FindBar, find_bar};
+use ninecode_code_view::notes::LineNotes;
+use ninecode_code_view::{CodeDocState, CodeViewer};
+use ninecode_ui::keymap::Bind;
+use ninecode_ui::palette::Pal;
+use ninecode_ui::popup::PopupHost;
 use rune::{El, Icon, TextEdit, Tx};
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 
 use crate::markdown::{self, READ_ICON};
 use crate::{FilesHost, FilesPane, SessionFiles, html, image, pdf, table_view, trace, video};
@@ -115,7 +115,7 @@ pub fn files_main<H: FilesHost + PopupHost + 'static>(
     let mut actions = Vec::with_capacity(6);
     if s.opens_as_page(path) {
         let (sid, at_path) = (session_id.to_owned(), path.to_owned());
-        let label = opencode_i18n::t!("plugin.file.view.openInBrowser");
+        let label = ninecode_i18n::t!("plugin.file.view.openInBrowser");
         actions.push(tool::<H>(
             p,
             "files-open-browser-btn",
@@ -133,12 +133,12 @@ pub fn files_main<H: FilesHost + PopupHost + 'static>(
         let (glyph, label) = if rendered {
             (
                 &ic::CODE_LINES,
-                opencode_i18n::t!("plugin.file.view.viewSource"),
+                ninecode_i18n::t!("plugin.file.view.viewSource"),
             )
         } else {
             (
                 &READ_ICON,
-                opencode_i18n::t!("plugin.file.view.viewPreview"),
+                ninecode_i18n::t!("plugin.file.view.viewPreview"),
             )
         };
         actions.push(tool::<H>(
@@ -152,7 +152,7 @@ pub fn files_main<H: FilesHost + PopupHost + 'static>(
         ));
     }
     if lines {
-        let lbl = opencode_i18n::t!("rune.files.find");
+        let lbl = ninecode_i18n::t!("rune.files.find");
         actions.push(
             tool::<H>(
                 p,
@@ -167,7 +167,7 @@ pub fn files_main<H: FilesHost + PopupHost + 'static>(
         );
     }
     if !rendered && lines {
-        let lbl = opencode_i18n::t!("plugin.review.settings.wrapLines.title");
+        let lbl = ninecode_i18n::t!("plugin.review.settings.wrapLines.title");
         actions.push(tool::<H>(
             p,
             "files-wrap-btn",
@@ -178,7 +178,7 @@ pub fn files_main<H: FilesHost + PopupHost + 'static>(
             at(toggle_file_wrap),
         ));
     }
-    let copy_lbl = opencode_i18n::t!("plugin.file.open.copyPath");
+    let copy_lbl = ninecode_i18n::t!("plugin.file.open.copyPath");
     actions.push(tool::<H>(
         p,
         "files-copy-path",

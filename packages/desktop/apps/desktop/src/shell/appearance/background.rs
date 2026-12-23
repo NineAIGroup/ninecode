@@ -1,4 +1,4 @@
-//! Moving a run's blocking work to the background, as OpenCode Desktop does
+//! Moving a run's blocking work to the background, as NineCode Desktop does
 //! (`session/requests/steer-background.ts`, `requests/model.ts`, `timeline/message-timeline.tsx`).
 //!
 //! A steer moves the run's blocking shells and subagents to the background, so the agent reads
@@ -12,8 +12,8 @@ use std::collections::HashSet;
 
 use rune::{El, KeyEvent, Tx, row, text};
 
-use opencode_kit::client::Write;
-use opencode_kit::model::{Assistant, Part, ToolStatus};
+use ninecode_kit::client::Write;
+use ninecode_kit::model::{Assistant, Part, ToolStatus};
 
 use crate::palette::Pal;
 use crate::view::UI_MED;
@@ -21,7 +21,7 @@ use crate::{App, Route, Source};
 
 /// The hint's accessible label: "Press ⌃B to move running work to the background".
 pub fn hint_label() -> String {
-    opencode_i18n::t!("session.background.moveInline", keybind = crate::keymap::Bind::Background.label())
+    ninecode_i18n::t!("session.background.moveInline", keybind = crate::keymap::Bind::Background.label())
 }
 const HINT_H: f32 = 24.0;
 /// How long the latest blocking call runs before the hint shows, counted from when the call
@@ -170,7 +170,7 @@ pub fn poll(s: &mut App, tx: &mut Tx) -> bool {
 
 /// The session's blocking work: the running shell calls and backgroundable Code Mode scripts
 /// (`metadata.background == true`) of its latest unfinished reply, by part id
-/// (`requests/background.ts`'s `blocking`, anomalyco/opencode#63391, #64790). Subagents always
+/// (`requests/background.ts`'s `blocking`, anomalyco/ninecode#63391, #64790). Subagents always
 /// run in the background, and a subagent's own session has no blocking moves.
 pub fn blocking(s: &App, session: &str) -> Vec<String> {
     let Some((_, reply)) = blocking_step(s, session) else { return Vec::new() };
@@ -295,7 +295,7 @@ pub fn hint(s: &App, p: &Pal, session: &str, turn: &str) -> Option<El> {
         .on_press(|s: &mut App, tx: &mut Tx| {
             s.move_to_background(tx);
         })
-        .child(text(opencode_i18n::t!("session.background.moveRunning")).font(UI_MED).color(p.faint))
-        .child(opencode_ui::keycap::chord(p, crate::keymap::Bind::Background.keycaps(), opencode_ui::keycap::Size::Sm, opencode_ui::keycap::Tone::Row));
+        .child(text(ninecode_i18n::t!("session.background.moveRunning")).font(UI_MED).color(p.faint))
+        .child(ninecode_ui::keycap::chord(p, crate::keymap::Bind::Background.keycaps(), ninecode_ui::keycap::Size::Sm, ninecode_ui::keycap::Tone::Row));
     Some(if matches!(bg.hint, Hint::Shown(_)) { hint } else { hint.inert().a11y_hidden() })
 }

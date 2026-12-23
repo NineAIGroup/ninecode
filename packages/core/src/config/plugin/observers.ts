@@ -1,9 +1,9 @@
 export * as ConfigObservers from "./observers.js"
 
-import { define } from "@opencode/plugin/effect/plugin"
-import type { Context, Plugin } from "@opencode/plugin/effect/plugin"
-import type { Entry } from "@opencode/schema/config"
-import { Global } from "@opencode/util/global"
+import { define } from "@ninecode/plugin/effect/plugin"
+import type { Context, Plugin } from "@ninecode/plugin/effect/plugin"
+import type { Entry } from "@ninecode/schema/config"
+import { Global } from "@ninecode/util/global"
 import { Effect, type Scope } from "effect"
 import path from "path"
 import { Config } from "../../config.js"
@@ -48,7 +48,7 @@ function layers(entries: readonly Entry[], key: "media" | "compaction") {
 }
 
 export const image = observer({
-  id: "opencode.config.image",
+  id: "ninecode.config.image",
   service: () => Image.Service,
   apply: (image, loaded) =>
     image.transform((editor) => {
@@ -67,7 +67,7 @@ export const image = observer({
 })
 
 export const compaction = observer({
-  id: "opencode.config.compaction",
+  id: "ninecode.config.compaction",
   service: () => SessionCompaction.Service,
   apply: (compaction, loaded) =>
     compaction.transform((editor) => {
@@ -84,7 +84,7 @@ export const compaction = observer({
 })
 
 export const toolOutput = observer({
-  id: "opencode.config.tool-output",
+  id: "ninecode.config.tool-output",
   service: () => ToolOutput.Service,
   apply: (output, loaded) =>
     output.transform((editor) => {
@@ -98,7 +98,7 @@ export const toolOutput = observer({
 })
 
 export const snapshot = observer({
-  id: "opencode.config.snapshot",
+  id: "ninecode.config.snapshot",
   service: () => Snapshot.Service,
   apply: (snapshot, loaded) =>
     snapshot.transform((editor) => {
@@ -109,7 +109,7 @@ export const snapshot = observer({
 })
 
 export const shell = observer({
-  id: "opencode.config.shell",
+  id: "ninecode.config.shell",
   service: () => ShellSelect.Service,
   apply: (shell, loaded) =>
     shell.transform((editor) => {
@@ -119,7 +119,7 @@ export const shell = observer({
 })
 
 export const websearch = observer({
-  id: "opencode.config.websearch",
+  id: "ninecode.config.websearch",
   service: (ctx) => Effect.succeed(ctx.websearch),
   apply: (websearch, loaded) =>
     websearch.transform((editor) => {
@@ -130,7 +130,7 @@ export const websearch = observer({
 })
 
 export const locationWatcher = observer({
-  id: "opencode.config.location-watcher",
+  id: "ninecode.config.location-watcher",
   service: () => LocationWatcherPolicy.Service,
   apply: (policy, loaded) =>
     policy.transform((editor) => {
@@ -142,7 +142,7 @@ export const locationWatcher = observer({
 })
 
 export const worktree = observer({
-  id: "opencode.config.worktree",
+  id: "ninecode.config.worktree",
   service: () => WorktreeStrategies.Service,
   apply: (worktrees, loaded) =>
     Effect.gen(function* () {

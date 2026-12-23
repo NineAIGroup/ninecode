@@ -7,7 +7,7 @@ use std::rc::Rc;
 
 use rune::{El, Tx, col, el, icon, row};
 use rune_kit::MarkdownStyle;
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 
 use super::{CODE, HOVER_FADE, INSTANT, content_w, hover_none, sides};
 use crate::TimelineHost;
@@ -187,7 +187,7 @@ pub(super) fn shared_markdown_style(style: &MarkdownStyle) -> Rc<MarkdownStyle> 
 /// A code block with Desktop's hover toolbar (`markdown.css`'s `markdown-code-toolbar`): optional
 /// plugin actions, per-block Wrap button (when the block overflows), and Copy button, sitting 4 pt
 /// in from the top right over an opaque background fade that stops 1 pt inside the block's 0.5 pt
-/// border (`anomalyco/opencode#64545`, `#64576`).
+/// border (`anomalyco/ninecode#64545`, `#64576`).
 fn code_line_width_cached(source: &str) -> f32 {
     const KEPT: usize = 512;
     thread_local! {
@@ -303,7 +303,7 @@ pub(super) fn code_card<S: TimelineHost>(
         p,
         c.source,
         key,
-        opencode_i18n::t!("ui.message.copy"),
+        ninecode_i18n::t!("ui.message.copy"),
         copied,
     );
     let actions = if c.open {
@@ -345,9 +345,9 @@ pub(super) fn code_card<S: TimelineHost>(
 /// The 24 pt ghost button that toggles soft-wrapping for one code block (`markdown.tsx:240-264`).
 fn wrap_button<S: TimelineHost>(p: &Pal, key: String, wrapped: bool, wrap_default: bool) -> El {
     let label = if wrapped {
-        opencode_i18n::t!("ui.message.unwrapLines")
+        ninecode_i18n::t!("ui.message.unwrapLines")
     } else {
-        opencode_i18n::t!("ui.message.wrapLines")
+        ninecode_i18n::t!("ui.message.wrapLines")
     };
     row()
         .key("wrap")

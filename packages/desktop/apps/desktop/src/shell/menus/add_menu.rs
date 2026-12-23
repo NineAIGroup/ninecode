@@ -7,21 +7,21 @@
 
 use std::collections::VecDeque;
 
-use opencode_ui::focus::FocusExt;
+use ninecode_ui::focus::FocusExt;
 use rustc_hash::FxHashMap;
 
 use rune::{Color, El, Key, KeyEvent, Tx, col, el, icon, row, spacer, text};
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 use session_view::composer::mode::{self, Effect, Event, Mode};
 
-use opencode_kit::client::{Prompt, Write};
-use opencode_kit::model::Delivery;
+use ninecode_kit::client::{Prompt, Write};
+use ninecode_kit::model::Delivery;
 
 use crate::palette::{Elevate as _, Pal};
 use crate::view::UI;
 use crate::slash::Slash;
 use crate::{App, Route, Source};
-use opencode_i18n::t;
+use ninecode_i18n::t;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Item {
@@ -134,10 +134,10 @@ pub fn step_menu(menu: &mut Menu, items: &[Item], event: MenuEvent) -> Option<Me
 /// or refuses (`SendFailed`), so submitted inline attachments never leak into subsequent prompts
 /// and auth/network failures restore draft text, shell mode, and attachments cleanly.
 struct PendingExec {
-    server: opencode_kit::servers::ServerKey,
+    server: ninecode_kit::servers::ServerKey,
     target: String,
     draft: crate::prompt_history::Entry,
-    files: Vec<opencode_kit::model::Attachment>,
+    files: Vec<ninecode_kit::model::Attachment>,
     shell: bool,
 }
 
@@ -157,7 +157,7 @@ pub struct AddMenu {
     pub slash: Slash,
 }
 
-pub(crate) static ADD_MENU: opencode_kernel::Slot<AddMenu> = opencode_kernel::Slot::new();
+pub(crate) static ADD_MENU: ninecode_kernel::Slot<AddMenu> = ninecode_kernel::Slot::new();
 
 impl AddMenu {
     pub fn open(&self) -> bool {
@@ -392,7 +392,7 @@ impl App {
     /// immediately on send so they never leak into subsequent prompts and restore cleanly if the
     /// server rejects or fails the command.
     pub fn send_command(&mut self, mut prompt: Prompt, alternate: bool, tx: &mut Tx) {
-        let req_id = prompt.id.get_or_insert_with(opencode_kit::client::message_id).clone();
+        let req_id = prompt.id.get_or_insert_with(ninecode_kit::client::message_id).clone();
         let target = crate::restore::draft_key(&self.route).unwrap_or_default();
         let draft = crate::prompt_history::Entry::of(&self.composer);
         match (*self.route).clone() {
@@ -406,7 +406,7 @@ impl App {
                     prompt.delivery = Some(if queue { Delivery::Queue } else { Delivery::Steer });
                 }
                 let switched = (prompt.delivery != Some(Delivery::Queue)).then(|| prompt.model.clone()).flatten();
-                let staged = self.session(&id).is_some_and(opencode_kit::model::SessionInfo::has_revert);
+                let staged = self.session(&id).is_some_and(ninecode_kit::model::SessionInfo::has_revert);
                 let w = if staged {
                     Write::SendFromRevert { session: id.clone(), prompt }
                 } else {
@@ -435,7 +435,7 @@ impl App {
         }
         if session_view::TimelineHost::smooth_timeline(self) {
             tx.animated();
-            tx.motion(opencode_ui::roll::SLIDE);
+            tx.motion(ninecode_ui::roll::SLIDE);
             tx.follow_edge();
         } else {
             tx.instant();
@@ -475,14 +475,14 @@ impl App {
             crate::status_toast::say(self, t!("rune.composer.shell.needsServer"), t!("rune.composer.needServer.description"));
             return;
         }
-        let req_id = opencode_kit::client::message_id();
+        let req_id = ninecode_kit::client::message_id();
         let draft = crate::prompt_history::Entry::of(&self.composer);
         let target = id.clone();
         let w = Write::Shell { session: id, id: Some(req_id.clone()), command };
         if self.write(w) {
             if session_view::TimelineHost::smooth_timeline(self) {
                 tx.animated();
-                tx.motion(opencode_ui::roll::SLIDE);
+                tx.motion(ninecode_ui::roll::SLIDE);
                 tx.follow_edge();
             } else {
                 tx.instant();
@@ -506,7 +506,7 @@ impl App {
     /// shell mode, and inline attachments ONLY to the owning draft when it is still empty; if the
     /// user has already started a new draft, leave it untouched and keep the failed entry in
     /// prompt recall history so it remains accessible.
-    pub(crate) fn fail_pending_exec(&mut self, id: &str, error: &opencode_kit::wire_error::WireError) -> bool {
+    pub(crate) fn fail_pending_exec(&mut self, id: &str, error: &ninecode_kit::wire_error::WireError) -> bool {
         let Some(exec) = self.take_pending_exec(id) else {
             return false;
         };
@@ -515,7 +515,7 @@ impl App {
             return true;
         }
         let is_draft = exec.target.starts_with("draft_");
-        let same_srv = |other: &opencode_kit::servers::ServerKey| {
+        let same_srv = |other: &ninecode_kit::servers::ServerKey| {
             crate::servers::runtime::same_peer_key(other, &exec.server)
         };
         let draft_tab_ok = !self.tabs.iter().any(|t| t.is_draft() && t.id == exec.target && !same_srv(&t.server));
@@ -697,7 +697,7 @@ pub fn exit_shell_button(p: &Pal, wide: bool) -> El {
             }
         })
         .child(word)
-        .children(wide.then(|| opencode_ui::keycap::chord(p, [t!("common.key.esc")], opencode_ui::keycap::Size::Sm, opencode_ui::keycap::Tone::Row)))
+        .children(wide.then(|| ninecode_ui::keycap::chord(p, [t!("common.key.esc")], ninecode_ui::keycap::Size::Sm, ninecode_ui::keycap::Tone::Row)))
 }
 
 /// The menu over the + button, and the scrim that closes it as siblings so the anchored menu
@@ -738,8 +738,8 @@ pub fn menu(s: &App, p: &Pal) -> Option<[El; 2]> {
                 .children({
                     let caps = item.keycaps();
                     (!caps.is_empty()).then(|| {
-                        let tone = if active { opencode_ui::keycap::Tone::Selected } else { opencode_ui::keycap::Tone::Row };
-                        opencode_ui::keycap::chord(p, caps, opencode_ui::keycap::Size::Md, tone).key("shortcut")
+                        let tone = if active { ninecode_ui::keycap::Tone::Selected } else { ninecode_ui::keycap::Tone::Row };
+                        ninecode_ui::keycap::chord(p, caps, ninecode_ui::keycap::Size::Md, tone).key("shortcut")
                     })
                 }),
         );

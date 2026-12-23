@@ -14,7 +14,7 @@ use std::rc::Rc;
 
 use rune::machine::Effects;
 use rune::{El, Spring, SpringPair, Transition, Tx, icon, row};
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 
 use crate::TimelineHost;
 use crate::focus::FocusExt as _;
@@ -369,7 +369,7 @@ pub(crate) fn icon_button_with<S: TimelineHost>(
     glyph: El,
     copy: impl Fn(&mut S) -> Option<String> + 'static,
 ) -> El {
-    let label = if done { opencode_i18n::t!("ui.message.copied") } else { idle_label };
+    let label = if done { ninecode_i18n::t!("ui.message.copied") } else { idle_label };
     let b = row()
         .key(slot_key)
         .role("button")

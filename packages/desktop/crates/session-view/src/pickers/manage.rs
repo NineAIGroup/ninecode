@@ -7,13 +7,13 @@ use std::any::TypeId;
 use std::collections::HashSet;
 use std::rc::Rc;
 
-use opencode_ui::focus::FocusExt;
-use opencode_ui::model_paint::{Event as PaintEvent, PaintTracker};
-use opencode_ui::palette::Pal;
-use opencode_ui::popover::{self as pop, MENU, Opt};
-use opencode_ui::style::UI_MED;
+use ninecode_ui::focus::FocusExt;
+use ninecode_ui::model_paint::{Event as PaintEvent, PaintTracker};
+use ninecode_ui::palette::Pal;
+use ninecode_ui::popover::{self as pop, MENU, Opt};
+use ninecode_ui::style::UI_MED;
 use rune::{Cursor, DragHandler, El, EscapeBand, Key, TextEdit, Tx, col, row, text};
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 use rustc_hash::FxHashSet;
 
 #[path = "manage_ui.rs"]
@@ -32,7 +32,7 @@ pub struct ProviderMenu {
 }
 
 /// The open dialog: its query, the providers folded shut, the open provider options menu, and
-/// active drag-to-toggle paint state (`opencode#67754`).
+/// active drag-to-toggle paint state (`ninecode#67754`).
 pub struct Manage {
     pub search: TextEdit,
     pub collapsed: HashSet<String>,
@@ -43,7 +43,7 @@ pub struct Manage {
 pub(super) struct ManageSection<'a> {
     /// Collapse/menu/element key (`provider` or `FREE_GROUP_KEY`, `picker-sections.ts`).
     pub(super) category: String,
-    /// Underlying provider id (`"opencode"` for the free section).
+    /// Underlying provider id (`"ninecode"` for the free section).
     pub(super) provider_id: String,
     pub(super) free: bool,
     pub(super) models: Vec<&'a Model>,
@@ -96,7 +96,7 @@ impl Pickers {
                 _ => groups.push((m.provider().to_owned(), vec![m])),
             }
         }
-        let split = opencode_kit::model::split_free_models(groups);
+        let split = ninecode_kit::model::split_free_models(groups);
         let managed = self.console_provider_ids();
         let first_managed = split
             .groups
@@ -288,8 +288,8 @@ fn header<S: PickerHost>(
                 ui::close_menu(s.pickers_mut(), true, tx);
             });
         more = more
-            .portal(opencode_ui::portal::POPOVERS, scrim)
-            .portal(opencode_ui::portal::POPOVERS, menu);
+            .portal(ninecode_ui::portal::POPOVERS, scrim)
+            .portal(ninecode_ui::portal::POPOVERS, menu);
     }
     ui::header_row(trigger, more)
 }
@@ -332,7 +332,7 @@ fn provider_menu<S: PickerHost>(
         p,
         MENU,
         ui::menu_surface_key(provider),
-        opencode_i18n::t!("common.moreOptions"),
+        ninecode_i18n::t!("common.moreOptions"),
     )
     .on_key(move |s: &mut S, ev, tx| {
         ui::menu_key(s.pickers_mut(), &key_provider, &key_models, ev, tx)
@@ -340,13 +340,13 @@ fn provider_menu<S: PickerHost>(
     let opt0 = option(
         0,
         ui::MENU_KEYS[0],
-        opencode_i18n::t!("settings.models.enableAll"),
+        ninecode_i18n::t!("settings.models.enableAll"),
         true,
     );
     let opt1 = option(
         1,
         ui::MENU_KEYS[1],
-        opencode_i18n::t!("settings.models.disableAll"),
+        ninecode_i18n::t!("settings.models.disableAll"),
         false,
     );
     ui::finish_provider_menu(s.knobs(), provider, surface, opt0, opt1)
@@ -458,7 +458,7 @@ fn build_manage_row<S: PickerHost>(p: &Pal, m: &Model, shown: bool) -> El {
                 .label(m.name.to_string())
                 .hide_label()
                 .on_toggle_tx(toggle)
-                .build(&opencode_ui::palette::kit(p))
+                .build(&ninecode_ui::palette::kit(p))
                 .key("switch")
                 .on_drag_handler(drag),
         )
@@ -476,7 +476,7 @@ fn connect<S: PickerHost>(p: &Pal) -> El {
             s.pickers_mut().close_manage();
             s.picker_model_action(ModelAction::Connect, tx);
         })
-        .build(&opencode_ui::palette::kit(p))
+        .build(&ninecode_ui::palette::kit(p))
         .key("manage-models-connect")
         .mr(-2.0)
 }

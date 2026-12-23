@@ -12,7 +12,7 @@ use rune::time::Instant;
 
 use crate::{App, Route};
 
-const SETTINGS_NS: &str = "opencode.settings";
+const SETTINGS_NS: &str = "ninecode.settings";
 const COMPLETE_KEY: &str = "firstLaunchOnboardingComplete";
 /// Bounded cap for waiting on deferred/pending plugin server discovery so onboarding never stalls.
 const PLUGIN_SOURCES_WAIT_CAP: Duration = Duration::from_millis(1_500);
@@ -112,7 +112,7 @@ fn stored_complete() -> Option<bool> {
     crate::storage::json(SETTINGS_NS, COMPLETE_KEY).and_then(|v| v.as_bool())
 }
 
-fn read_stored_from(st: &opencode_storage::Storage) -> Option<bool> {
+fn read_stored_from(st: &ninecode_storage::Storage) -> Option<bool> {
     st.state().json::<bool>(SETTINGS_NS, COMPLETE_KEY)
 }
 
@@ -120,7 +120,7 @@ fn persist_complete() {
     crate::storage::set_json(SETTINGS_NS, COMPLETE_KEY, &serde_json::Value::Bool(true));
 }
 
-/// Initializes the process-wide onboarding machine at launch from `opencode.settings` before
+/// Initializes the process-wide onboarding machine at launch from `ninecode.settings` before
 /// `windowIds` is written (`packages/desktop/src/main/lifecycle/onboarding.ts:24-48`).
 ///
 /// Persists `firstLaunchOnboardingComplete = false` on a truly fresh profile once Stage B confirms
@@ -284,7 +284,7 @@ pub(crate) fn first_launch(s: &mut App, tx: &mut Tx) {
     }
     let should_trigger = on_empty_home && only_sidecar;
     let directory = if should_trigger {
-        let Some(dir) = documents_dir().map(|d| d.join(opencode_i18n::t!("desktop.onboarding.defaultProject"))) else {
+        let Some(dir) = documents_dir().map(|d| d.join(ninecode_i18n::t!("desktop.onboarding.defaultProject"))) else {
             crate::view::splash::reveal_now(s, tx);
             return;
         };
@@ -324,7 +324,7 @@ pub(crate) fn first_launch(s: &mut App, tx: &mut Tx) {
                     for _ in dispatch(Event::FinishFailed { attempt }) {}
                     crate::status_toast::fail(
                         s,
-                        opencode_i18n::t!("common.requestFailed"),
+                        ninecode_i18n::t!("common.requestFailed"),
                         err.to_string(),
                     );
                     crate::view::splash::reveal_now(s, tx);

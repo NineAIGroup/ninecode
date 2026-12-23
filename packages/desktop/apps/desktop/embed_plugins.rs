@@ -183,11 +183,11 @@ fn embed_js_plugins(
         println!("cargo:rerun-if-changed={}", toml.display());
         let manifest_src = std::fs::read_to_string(&toml)
             .unwrap_or_else(|e| panic!("read built-in plugin manifest {id}/plugin.toml: {e}"));
-        let manifest: opencode_plugin_spec::Manifest = toml_edit::de::from_str(&manifest_src)
+        let manifest: ninecode_plugin_spec::Manifest = toml_edit::de::from_str(&manifest_src)
             .unwrap_or_else(|e| panic!("parse built-in plugin manifest {id}/plugin.toml: {e}"));
         if wasm
             && !manifest.os.is_empty()
-            && !manifest.os.contains(&opencode_plugin_spec::Platform::Web)
+            && !manifest.os.contains(&ninecode_plugin_spec::Platform::Web)
         {
             continue;
         }
@@ -201,7 +201,7 @@ fn embed_js_plugins(
         files.sort_unstable();
         if wasm {
             // Browser (`wasm32`) builds pack English (`"en"`) plugin catalogs alone, matching
-            // `crates/opencode-i18n` stripping non-English app locales from the Wasm module.
+            // `crates/ninecode-i18n` stripping non-English app locales from the Wasm module.
             files.retain(|(rel, _)| {
                 let Some(name) = rel.strip_prefix("locales/").and_then(|s| s.strip_suffix(".json")) else {
                     return true;

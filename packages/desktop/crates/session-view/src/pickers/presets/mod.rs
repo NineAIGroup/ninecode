@@ -1,5 +1,5 @@
 //! Model preset menu with speeds and offers (`packages/app/src/providers/models/presets.ts`,
-//! `speed.ts`, `preset-store.ts`, `preset-menu.tsx`, `opencode#69456`).
+//! `speed.ts`, `preset-store.ts`, `preset-menu.tsx`, `ninecode#69456`).
 
 pub mod actions;
 pub mod keys;
@@ -13,7 +13,7 @@ pub mod view;
 use std::borrow::Cow;
 use std::collections::HashSet;
 
-use opencode_kit::model::{Model, ModelPromotion};
+use ninecode_kit::model::{Model, ModelPromotion};
 use rune::Icon;
 
 /// Presets a number key (`Mod+1..9` in the menu, `Alt+1..9` globally) can reach.
@@ -29,21 +29,21 @@ pub static BOLT: Icon = Icon {
     body: r#"<path d="M6.4 .4 1 6.6Q.7 7 1.3 7H4L3.2 10.6Q3.1 11 3.6 10.7L9.8 4.3Q10.1 3.9 9.5 3.9H6.2L6.9 .6Q7 .1 6.4 .4Z" fill="currentColor" stroke="none"/>"#,
 };
 
-/// Outline star icon from `packages/ui/src/icons/catalog.ts` (`opencode#69456`).
+/// Outline star icon from `packages/ui/src/icons/catalog.ts` (`ninecode#69456`).
 pub static STAR: Icon = Icon {
     name: "star",
     view: 16.0,
     body: r#"<path d="M8 1.75L9.9 5.64L14.18 6.26L11.09 9.27L11.82 13.52L8 11.51L4.18 13.52L4.91 9.27L1.82 6.26L6.1 5.64L8 1.75Z" stroke="currentColor" stroke-linejoin="round"/>"#,
 };
 
-/// Filled star icon from `packages/ui/src/icons/catalog.ts` (`opencode#69456`).
+/// Filled star icon from `packages/ui/src/icons/catalog.ts` (`ninecode#69456`).
 pub static STAR_FILLED: Icon = Icon {
     name: "star-filled",
     view: 16.0,
     body: r#"<path d="M8 1.75L9.9 5.64L14.18 6.26L11.09 9.27L11.82 13.52L8 11.51L4.18 13.52L4.91 9.27L1.82 6.26L6.1 5.64L8 1.75Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/>"#,
 };
 
-/// Clock icon from `packages/ui/src/icons/catalog.ts` (`opencode#66393`).
+/// Clock icon from `packages/ui/src/icons/catalog.ts` (`ninecode#66393`).
 pub static CLOCK: Icon = Icon {
     name: "clock",
     view: 16.0,
@@ -160,7 +160,7 @@ pub fn ordered_speeds(speeds: &[Speed]) -> Vec<Option<String>> {
 }
 
 
-/// A model's offer: free for good (OpenCode's free models), or a promotion listed for it.
+/// A model's offer: free for good (NineCode's free models), or a promotion listed for it.
 pub fn offer_of(free: bool, promotion: Option<&ModelPromotion>) -> Option<Offer> {
     if let Some(promo) = promotion
         && promo.factor < 1.0
@@ -351,13 +351,13 @@ pub fn same_models<'a>(model: &'a Model, catalog: &[&'a Model]) -> Vec<&'a Model
 
 /// Who pays for a model (`payerOf` in `presets.ts`).
 pub fn payer_of(provider_id: &str, integration_id: Option<&str>, free: bool) -> Payer {
-    if provider_id == "opencode-go" {
+    if provider_id == "ninecode-go" {
         return Payer::Go;
     }
     if free {
         return Payer::Free;
     }
-    if integration_id == Some("opencode") {
+    if integration_id == Some("ninecode") {
         return Payer::Console;
     }
     if provider_id == "claude-agent"
@@ -381,7 +381,7 @@ pub fn account_of(provider_id: &str, integration_id: Option<&str>, free: bool) -
 
 /// Console workspace providers are named `"Workspace / Provider"`; return the trailing provider name.
 pub fn provider_display_name(group: &str, integration_id: Option<&str>) -> String {
-    if integration_id == Some("opencode") {
+    if integration_id == Some("ninecode") {
         group.rsplit(" / ").next().unwrap_or(group).to_owned()
     } else {
         group.to_owned()
@@ -391,8 +391,8 @@ pub fn provider_display_name(group: &str, integration_id: Option<&str>) -> Strin
 /// Display label for the account group heading (`accountName` in `preset-menu.tsx`).
 pub fn account_name(provider_id: &str, group: &str, integration_id: Option<&str>, free: bool) -> String {
     match account_of(provider_id, integration_id, free).as_str() {
-        "console" => opencode_i18n::t!("model.presets.account.console").to_owned(),
-        "free" => opencode_i18n::t!("model.presets.account.free").to_owned(),
+        "console" => ninecode_i18n::t!("model.presets.account.console").to_owned(),
+        "free" => ninecode_i18n::t!("model.presets.account.free").to_owned(),
         _ => provider_display_name(group, integration_id),
     }
 }
@@ -467,25 +467,25 @@ fn matches_o_series(name: &str) -> bool {
 /// Localized display name for a speed (`useSpeedName` in `preset-menu.tsx`).
 pub fn speed_name(speed: Option<&str>) -> String {
     match speed {
-        None => opencode_i18n::t!("model.speed.standard").to_owned(),
-        Some("fast") => opencode_i18n::t!("model.speed.fast").to_owned(),
-        Some("priority") => opencode_i18n::t!("model.speed.priority").to_owned(),
-        Some("ultrafast") => opencode_i18n::t!("model.speed.ultrafast").to_owned(),
-        Some("flex") => opencode_i18n::t!("model.speed.flex").to_owned(),
-        Some("standby") => opencode_i18n::t!("model.speed.standby").to_owned(),
-        Some(other) => opencode_kit::model::capitalize(other),
+        None => ninecode_i18n::t!("model.speed.standard").to_owned(),
+        Some("fast") => ninecode_i18n::t!("model.speed.fast").to_owned(),
+        Some("priority") => ninecode_i18n::t!("model.speed.priority").to_owned(),
+        Some("ultrafast") => ninecode_i18n::t!("model.speed.ultrafast").to_owned(),
+        Some("flex") => ninecode_i18n::t!("model.speed.flex").to_owned(),
+        Some("standby") => ninecode_i18n::t!("model.speed.standby").to_owned(),
+        Some(other) => ninecode_kit::model::capitalize(other),
     }
 }
 
 /// Short description shown in the speed submenu (`speedDescription` in `preset-menu.tsx`).
 pub fn speed_description(speed: Option<&str>, offered: &[Speed]) -> &'static str {
     let Some(speed) = speed else {
-        return opencode_i18n::t!("model.speed.normal");
+        return ninecode_i18n::t!("model.speed.normal");
     };
     match bolts_of(speed, offered) {
-        0 => opencode_i18n::t!("model.speed.slower"),
-        1 => opencode_i18n::t!("model.speed.faster"),
-        _ => opencode_i18n::t!("model.speed.fastest"),
+        0 => ninecode_i18n::t!("model.speed.slower"),
+        1 => ninecode_i18n::t!("model.speed.faster"),
+        _ => ninecode_i18n::t!("model.speed.fastest"),
     }
 }
 
@@ -505,10 +505,10 @@ pub fn format_factor(factor: f64) -> String {
 /// The short offer stays beside the provider in the model list.
 pub(super) fn short_offer_label(offer: &Offer) -> String {
     if offer.free {
-        opencode_i18n::t!("model.presets.offer.free").to_owned()
+        ninecode_i18n::t!("model.presets.offer.free").to_owned()
     } else {
         let percent = (offer.off * 100.0).round() as i64;
-        opencode_i18n::t!("model.presets.offer.off", percent = percent)
+        ninecode_i18n::t!("model.presets.offer.off", percent = percent)
     }
 }
 
@@ -516,10 +516,10 @@ pub(super) fn short_offer_label(offer: &Offer) -> String {
 pub(super) fn dated_offer_label(offer: &Offer) -> Option<String> {
     let date = format_until_date(offer.until.as_deref()?)?;
     Some(if offer.free {
-        opencode_i18n::t!("model.presets.offer.freeUntil", date = date)
+        ninecode_i18n::t!("model.presets.offer.freeUntil", date = date)
     } else {
         let percent = (offer.off * 100.0).round() as i64;
-        opencode_i18n::t!("model.presets.offer.offUntil", percent = percent, date = date)
+        ninecode_i18n::t!("model.presets.offer.offUntil", percent = percent, date = date)
     })
 }
 
@@ -536,8 +536,8 @@ fn format_until_date(until: &str) -> Option<String> {
     if !(1..=12).contains(&month) || !(1..=31).contains(&day) {
         return None;
     }
-    let moment = opencode_i18n::date::Moment { year, month, day, hour: 0, minute: 0, offset: 0 };
-    Some(opencode_i18n::date::format(opencode_i18n::date::Style::MonthDay, moment))
+    let moment = ninecode_i18n::date::Moment { year, month, day, hour: 0, minute: 0, offset: 0 };
+    Some(ninecode_i18n::date::format(ninecode_i18n::date::Style::MonthDay, moment))
 }
 
 /// Effort label in the segmented bar, shortening crowded names (`SHORT_EFFORTS`).
@@ -546,7 +546,7 @@ pub fn short_effort_label(level: &str, crowded: bool) -> String {
         "minimal" if crowded => "Min".to_owned(),
         "medium" if crowded => "Med".to_owned(),
         "xhigh" if crowded => "Xhigh".to_owned(),
-        other => opencode_kit::model::effort_label(other),
+        other => ninecode_kit::model::effort_label(other),
     }
 }
 

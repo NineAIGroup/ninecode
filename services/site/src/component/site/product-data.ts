@@ -4,23 +4,23 @@
 import { docsUrl } from "~/lib/docs"
 import { isMobile, requestPlatform } from "~/lib/platform"
 
-/** Where the SDK's "Read docs" action leads: the @opencode/sdk docs (the in-process host). */
+/** Where the SDK's "Read docs" action leads: the @ninecode/sdk docs (the in-process host). */
 export const sdkDocs = docsUrl("/build/sdk/")
 
-/** Where @opencode/ai's "Read docs" action leads. */
+/** Where @ninecode/ai's "Read docs" action leads. */
 export const aiDocs = docsUrl("/build/ai/")
 
 export { installs } from "~/lib/install-commands"
 
-// The real v2 @opencode/sdk API (packages/sdk README, opencode.ai/docs/build/sdk), trimmed from
+// The real v2 @ninecode/sdk API (packages/sdk README, ninecode.ai/docs/build/sdk), trimmed from
 // the script in the SDK video. `sessions.create()` without a location uses the working directory.
 // Lines stay within 32 characters so the card sizes code to its width.
 export const sdkSnippet = [
-  `<span data-k>import</span> <span data-p>{</span> <span data-v>OpenCode</span> <span data-p>}</span>`,
-  `  <span data-k>from</span> <span data-s>"@opencode/sdk"</span>`,
+  `<span data-k>import</span> <span data-p>{</span> <span data-v>NineCode</span> <span data-p>}</span>`,
+  `  <span data-k>from</span> <span data-s>"@ninecode/sdk"</span>`,
   ``,
   `<span data-k>await using</span> <span data-v>oc</span> <span data-o>=</span>`,
-  `  <span data-k>await</span> OpenCode<span data-p>.</span><span data-f>create</span><span data-p>()</span>`,
+  `  <span data-k>await</span> NineCode<span data-p>.</span><span data-f>create</span><span data-p>()</span>`,
   `<span data-k>const</span> <span data-v>s</span> <span data-o>=</span>`,
   `  <span data-k>await</span> <span data-v>oc</span><span data-p>.</span>sessions<span data-p>.</span><span data-f>create</span><span data-p>()</span>`,
   `<span data-k>await</span> <span data-v>oc</span><span data-p>.</span>sessions<span data-p>.</span><span data-f>prompt</span><span data-p>({</span>`,
@@ -62,7 +62,7 @@ export const products = [
   {
     slug: "sdk",
     name: "SDK",
-    body: "Drive OpenCode from your own scripts, CI jobs and tools.",
+    body: "Drive NineCode from your own scripts, CI jobs and tools.",
     action: "Read docs",
   },
 ] as const satisfies readonly {
@@ -75,7 +75,7 @@ export const products = [
 
 /**
  * The products /product lists after the carousel's four, in this order. Copy follows each one's
- * README and docs: Mini is `opencode mini` (packages/tui/src/mini).
+ * README and docs: Mini is `ninecode mini` (packages/tui/src/mini).
  */
 export const moreProducts = [
   {
@@ -86,7 +86,7 @@ export const moreProducts = [
   },
   {
     slug: "ai",
-    name: "@opencode/ai",
+    name: "@ninecode/ai",
     body: "One API for any AI model, in TypeScript or Rust.",
     action: "Read docs",
   },
@@ -109,14 +109,14 @@ export const allProductPages = [...products, ...moreProducts]
 export const productPages = allProductPages.filter((product) => product.slug !== "mini")
 
 /**
- * Settings › Extensions card: OpenCode inside editors. The VS Code extension is sdks/vscode
- * (publisher sst-dev); Zed and other ACP clients run `opencode acp` (docs: /cli/acp).
+ * Settings › Extensions card: NineCode inside editors. The VS Code extension is sdks/vscode
+ * (publisher sst-dev); Zed and other ACP clients run `ninecode acp` (docs: /cli/acp).
  */
 export const extensions = {
   name: "Extensions",
-  body: "Use OpenCode inside VS Code, or in Zed and other editors through ACP.",
+  body: "Use NineCode inside VS Code, or in Zed and other editors through ACP.",
   action: "Install",
-  href: "https://marketplace.visualstudio.com/items?itemName=sst-dev.opencode",
+  href: "https://marketplace.visualstudio.com/items?itemName=sst-dev.ninecode",
 }
 
 /**
@@ -137,7 +137,7 @@ export const mobileStores = [
     platform: "iOS",
     label: "App Store",
     device: "iPhone",
-    href: "https://apps.apple.com/us/app/opencode/id6788226734",
+    href: "https://apps.apple.com/us/app/ninecode/id6788226734",
     soon: false,
     /** True for a TestFlight beta, whose links open in a new tab and carry the TestFlight badge. */
     beta: false,
@@ -146,7 +146,7 @@ export const mobileStores = [
     platform: "Android",
     label: "Google Play",
     device: "Android",
-    href: "https://play.google.com/store/apps/details?id=ai.opencode.mobilecode",
+    href: "https://play.google.com/store/apps/details?id=ai.ninecode.mobilecode",
     soon: androidSoon,
     beta: false,
   },

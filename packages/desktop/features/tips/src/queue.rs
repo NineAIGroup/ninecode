@@ -37,34 +37,34 @@ impl Tip {
 
     pub fn title(self) -> &'static str {
         match self {
-            Tip::Browse => opencode_i18n::t!("tips.browse.title"),
-            Tip::Hex => opencode_i18n::t!("tips.hex.title"),
-            Tip::Mobile => opencode_i18n::t!("rune.tips.mobile.title"),
+            Tip::Browse => ninecode_i18n::t!("tips.browse.title"),
+            Tip::Hex => ninecode_i18n::t!("tips.hex.title"),
+            Tip::Mobile => ninecode_i18n::t!("rune.tips.mobile.title"),
         }
     }
 
     pub fn description(self) -> &'static str {
         match self {
-            Tip::Browse => opencode_i18n::t!("tips.browse.description"),
-            Tip::Hex => opencode_i18n::t!("tips.hex.description"),
-            Tip::Mobile => opencode_i18n::t!("rune.tips.mobile.description"),
+            Tip::Browse => ninecode_i18n::t!("tips.browse.description"),
+            Tip::Hex => ninecode_i18n::t!("tips.hex.description"),
+            Tip::Mobile => ninecode_i18n::t!("rune.tips.mobile.description"),
         }
     }
 
     pub fn install(self) -> &'static str {
         match self {
-            Tip::Browse | Tip::Mobile => opencode_i18n::t!("tips.browse.install"),
-            Tip::Hex => opencode_i18n::t!("tips.hex.install"),
+            Tip::Browse | Tip::Mobile => ninecode_i18n::t!("tips.browse.install"),
+            Tip::Hex => ninecode_i18n::t!("tips.hex.install"),
         }
     }
 
     /// What its button opens.
     pub fn url(self) -> &'static str {
         match self {
-            Tip::Browse => "https://chromewebstore.google.com/detail/mfnicocicmmlkpjnaffgihfjhdgjkdjg?utm_source=opencode-desktop&utm_campaign=tip-browse",
+            Tip::Browse => "https://chromewebstore.google.com/detail/mfnicocicmmlkpjnaffgihfjhdgjkdjg?utm_source=ninecode-desktop&utm_campaign=tip-browse",
             // anoma.ly/hex 404s with a query string; the trailing slash is required.
-            Tip::Hex => "https://anoma.ly/hex/?utm_source=opencode-desktop&utm_campaign=tip-hex",
-            Tip::Mobile => "https://opencode.ai/mobile?utm_source=opencode-desktop&utm_campaign=tip-mobile",
+            Tip::Hex => "https://anoma.ly/hex/?utm_source=ninecode-desktop&utm_campaign=tip-hex",
+            Tip::Mobile => "https://ninecode.ai/mobile?utm_source=ninecode-desktop&utm_campaign=tip-mobile",
         }
     }
 
@@ -79,7 +79,7 @@ impl Tip {
     }
 }
 
-/// `model.ts` `History`, kept in `opencode.global.dat`'s `tips.queue` as Desktop keeps it.
+/// `model.ts` `History`, kept in `ninecode.global.dat`'s `tips.queue` as Desktop keeps it.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct History {
@@ -124,7 +124,7 @@ pub fn select(history: &History, now: i64, installed: &Installed) -> Option<Tip>
 }
 
 thread_local! {
-    /// The coordinator's `opencode:tip` lock: the window showing a tip, so no other one does.
+    /// The coordinator's `ninecode:tip` lock: the window showing a tip, so no other one does.
     static HELD: Cell<bool> = const { Cell::new(false) };
 }
 
@@ -134,7 +134,7 @@ thread_local! {
 pub struct Claim(());
 
 impl Claim {
-    /// `locks.request("opencode:tip", { ifAvailable: true })`.
+    /// `locks.request("ninecode:tip", { ifAvailable: true })`.
     pub fn take() -> Option<Claim> {
         (!HELD.replace(true)).then_some(Claim(()))
     }

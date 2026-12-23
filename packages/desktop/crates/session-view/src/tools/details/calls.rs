@@ -107,7 +107,7 @@ fn call_face(p: &Pal, n: usize, c: &NamedCall, open: bool) -> El {
     let mut line = row().key(format!("call-{n}")).w_full().min_h(ROW_H).px(PAD_X).gap(6.0).center_y();
     line = line.child(text(c.tool.to_string()).key("name").font(UI.lh(20.0)).color(if c.failed { p.danger } else { p.text }));
     if c.failed {
-        line = line.child(el().key("warn").w(14.0).center().child(icon(&rune_theme_opencode::icons::OUTLINE_HEXAGONAL_WARNING, 14.0).color(p.danger).offset(0.0, 1.0)));
+        line = line.child(el().key("warn").w(14.0).center().child(icon(&rune_theme_ninecode::icons::OUTLINE_HEXAGONAL_WARNING, 14.0).color(p.danger).offset(0.0, 1.0)));
     }
     if !open && let Some(sum) = c.summary.as_deref() {
         let args = text(sum.to_owned()).key("args").font(TOOL_CODE).color(p.muted).truncate_fade().shrink().min_w(0.0);
@@ -137,5 +137,5 @@ fn viewport_face(max_h: f32) -> El {
     col()
         .w_full().max_h(max_h).shrink().min_h(0.0)
         .focusable(true).tab_index(-1).no_focus_ring().role("region")
-        .label_static(opencode_i18n::t!("rune.execute.calls"))
+        .label_static(ninecode_i18n::t!("rune.execute.calls"))
 }

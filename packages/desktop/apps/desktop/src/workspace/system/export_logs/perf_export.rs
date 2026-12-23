@@ -59,7 +59,7 @@ pub(super) fn build_perf_json_with(app: &App, iso: &str, snap: &perf::snapshot::
     let has_process_metrics = snap.process.revision > 0 || !snap.process.samples.is_empty();
 
     json!({
-        "schema": "opencode.export.perf.v1",
+        "schema": "ninecode.export.perf.v1",
         "capturedAt": iso,
         "process": {
             "uptimeSecs": uptime_secs,

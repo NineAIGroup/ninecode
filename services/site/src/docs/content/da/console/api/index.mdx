@@ -1,29 +1,29 @@
 ---
 title: "API-oversigt"
-description: "Autentificér med OpenCode Console-API'et ved hjælp af personlige API-nøgler eller nøgler til tjenestekonti, og afgræns, hvad hver nøgle kan gøre."
+description: "Autentificér med NineCode Console-API'et ved hjælp af personlige API-nøgler eller nøgler til tjenestekonti, og afgræns, hvad hver nøgle kan gøre."
 ---
 
 Console-API'et lader dine scripts og integrationer kalde modeller, eksportere forbrug og administrere medlemmer, tags,
 roller og invitationer i arbejdsområdet. Hver anmodning autentificeres med en API-nøgle.
 
 ```bash
-curl --fail-with-body "https://opencode.ai/inference/v1/models" \
+curl --fail-with-body "https://ninecode.ai/inference/v1/models" \
   --header "Authorization: Bearer oc_sk_..."
 ```
 
 | API                                                     | Endpoints                                                                                                                      |
 | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| [Modeller](/console/api/models)                         | `https://opencode.ai/console/api/v1/models`                                                                                    |
-| [Inferens](/console/api/inference)                      | `https://opencode.ai/inference/...`                                                                                            |
-| [Responses WebSocket](/console/api/responses-websocket) | OpenCode Models `wss://opencode.ai/inference/openai/v1/responses`<br />Go `wss://opencode.ai/inference/go/openai/v1/responses` |
+| [Modeller](/console/api/models)                         | `https://ninecode.ai/console/api/v1/models`                                                                                    |
+| [Inferens](/console/api/inference)                      | `https://ninecode.ai/inference/...`                                                                                            |
+| [Responses WebSocket](/console/api/responses-websocket) | NineCode Models `wss://ninecode.ai/inference/openai/v1/responses`<br />Go `wss://ninecode.ai/inference/go/openai/v1/responses` |
 | [Billeder](/console/api/images)                         | Udbyderspecifikke native API'er                                                                                                |
 | [Videoer](/console/api/videos)                          | Udbyderspecifikke native API'er                                                                                                |
-| [Batch-API](/console/api/batches)                       | `https://opencode.ai/inference/v1/batches`                                                                                     |
-| [AI SDK](/console/api/ai-sdk)                           | `@opencode/ai-sdk-provider`                                                                                                    |
-| [Udbydere](/console/api/providers)                      | `https://opencode.ai/inference/custom/...`                                                                                     |
-| [Forbrugseksport](/console/api/usage-export)            | `https://opencode.ai/console/api/v2/usage/export`                                                                              |
-| [Budgetpolitikker](/console/api/budget-policies) | `https://opencode.ai/console/api/v2/budget-policies` |
-| [Administration](/console/api/management)               | `https://opencode.ai/console/api/v2/...`                                                                                       |
+| [Batch-API](/console/api/batches)                       | `https://ninecode.ai/inference/v1/batches`                                                                                     |
+| [AI SDK](/console/api/ai-sdk)                           | `@ninecode/ai-sdk-provider`                                                                                                    |
+| [Udbydere](/console/api/providers)                      | `https://ninecode.ai/inference/custom/...`                                                                                     |
+| [Forbrugseksport](/console/api/usage-export)            | `https://ninecode.ai/console/api/v2/usage/export`                                                                              |
+| [Budgetpolitikker](/console/api/budget-policies) | `https://ninecode.ai/console/api/v2/budget-policies` |
+| [Administration](/console/api/management)               | `https://ninecode.ai/console/api/v2/...`                                                                                       |
 
 ## Opdagelse
 
@@ -31,9 +31,9 @@ Tre offentlige URL'er beskriver API'et, og ingen af dem kræver en nøgle:
 
 | URL                                               | Hvad den returnerer                                                                                                       |
 | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `https://opencode.ai/console/api/v2`              | Et JSON-indeks over hvert endpoint, en nøgle kan nå, med dets `access` og `conditional_access` samt udrulningens `links`. |
-| `https://opencode.ai/console/api/v2/llms.txt`     | Agentreferencen i Markdown, som også findes på `https://opencode.ai/console/llms.txt`.                                    |
-| `https://opencode.ai/console/api/v2/openapi.json` | OpenAPI 3.1-dokumentet.                                                                                                   |
+| `https://ninecode.ai/console/api/v2`              | Et JSON-indeks over hvert endpoint, en nøgle kan nå, med dets `access` og `conditional_access` samt udrulningens `links`. |
+| `https://ninecode.ai/console/api/v2/llms.txt`     | Agentreferencen i Markdown, som også findes på `https://ninecode.ai/console/llms.txt`.                                    |
+| `https://ninecode.ai/console/api/v2/openapi.json` | OpenAPI 3.1-dokumentet.                                                                                                   |
 
 Indekset og OpenAPI-dokumentet angiver, hvad en nøgle skal have for hver operation, som `access` i indekset og
 `x-required-access` i dokumentet. Et tilgangsomfang, som en operation kun kræver i visse anmodninger, har

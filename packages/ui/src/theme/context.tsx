@@ -29,12 +29,12 @@ import { getBundledThemeSwatch, resolveThemeSwatch, type ThemeSwatchColors } fro
 export type { ColorScheme } from "./machine"
 
 const STORAGE_KEYS = {
-  THEME_ID: "opencode-theme-id",
-  COLOR_SCHEME: "opencode-color-scheme",
-  THEME_CSS_LIGHT: "opencode-theme-css-light",
-  THEME_CSS_DARK: "opencode-theme-css-dark",
-  THEME_BG_LIGHT: "opencode-theme-bg-light",
-  THEME_BG_DARK: "opencode-theme-bg-dark",
+  THEME_ID: "ninecode-theme-id",
+  COLOR_SCHEME: "ninecode-color-scheme",
+  THEME_CSS_LIGHT: "ninecode-theme-css-light",
+  THEME_CSS_DARK: "ninecode-theme-css-dark",
+  THEME_BG_LIGHT: "ninecode-theme-bg-light",
+  THEME_BG_DARK: "ninecode-theme-bg-dark",
 } as const
 
 const THEME_STYLE_ID = "oc-theme"
@@ -76,7 +76,7 @@ function knownThemes() {
 
 const names = new Map(
   Object.entries({
-    "oc-2": "OpenCode",
+    "oc-2": "NineCode",
     alabaster: "Alabaster",
     amoled: "AMOLED",
     aura: "Aura",

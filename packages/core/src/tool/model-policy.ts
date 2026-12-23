@@ -1,4 +1,4 @@
-import type { Model } from "@opencode/schema/model"
+import type { Model } from "@ninecode/schema/model"
 
 const fullCodeModeHidden = ["glob", "grep", "webfetch"] as const
 

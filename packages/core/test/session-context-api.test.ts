@@ -1,27 +1,27 @@
 import { describe, expect } from "bun:test"
-import { Agent } from "@opencode/core/agent"
-import { CodeModeApi } from "@opencode/core/codemode/api"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Environment } from "@opencode/core/environment/index"
-import { FileMutation } from "@opencode/core/file-mutation"
-import { FileWrite } from "@opencode/core/file-write"
-import { Flag } from "@opencode/core/flag"
-import { Formatter } from "@opencode/core/formatter"
-import { InstructionBuiltIns } from "@opencode/core/instructions/builtins"
-import { InstructionDiscovery } from "@opencode/core/instruction-discovery"
-import { Instructions } from "@opencode/core/instructions/index"
-import { Location } from "@opencode/core/location"
-import { Mcp } from "@opencode/core/mcp/index"
-import { Model } from "@opencode/core/model"
-import { Project } from "@opencode/core/project"
-import { Provider } from "@opencode/core/provider"
-import { ReferenceInstructions } from "@opencode/core/reference/instructions"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Session } from "@opencode/core/session"
-import { SessionContext } from "@opencode/core/session/context"
-import { SkillInstructions } from "@opencode/core/skill/instructions"
-import { Workspace } from "@opencode/core/workspace"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { Agent } from "@ninecode/core/agent"
+import { CodeModeApi } from "@ninecode/core/codemode/api"
+import { AppNodeBuilder } from "@ninecode/core/effect/app-node-builder"
+import { Environment } from "@ninecode/core/environment/index"
+import { FileMutation } from "@ninecode/core/file-mutation"
+import { FileWrite } from "@ninecode/core/file-write"
+import { Flag } from "@ninecode/core/flag"
+import { Formatter } from "@ninecode/core/formatter"
+import { InstructionBuiltIns } from "@ninecode/core/instructions/builtins"
+import { InstructionDiscovery } from "@ninecode/core/instruction-discovery"
+import { Instructions } from "@ninecode/core/instructions/index"
+import { Location } from "@ninecode/core/location"
+import { Mcp } from "@ninecode/core/mcp/index"
+import { Model } from "@ninecode/core/model"
+import { Project } from "@ninecode/core/project"
+import { Provider } from "@ninecode/core/provider"
+import { ReferenceInstructions } from "@ninecode/core/reference/instructions"
+import { AbsolutePath } from "@ninecode/core/schema"
+import { Session } from "@ninecode/core/session"
+import { SessionContext } from "@ninecode/core/session/context"
+import { SkillInstructions } from "@ninecode/core/skill/instructions"
+import { Workspace } from "@ninecode/core/workspace"
+import { LayerNode } from "@ninecode/util/effect/layer-node"
 import { Effect, Layer } from "effect"
 import { testEffect } from "./lib/effect"
 import { toolIdentity } from "./lib/tool"
@@ -104,17 +104,17 @@ const localRef = Location.Ref.make({ directory: AbsolutePath.make("/project") })
 const sandboxRef = Location.Ref.make({ directory, workspaceID })
 
 describe("SessionContext Code Mode API", () => {
-  local.effect("reaches the server's API through opencode:// fetch on the local environment", () =>
+  local.effect("reaches the server's API through ninecode:// fetch on the local environment", () =>
     Effect.gen(function* () {
-      expect(yield* run(localRef, 'return await (await fetch("opencode:///api/info")).text()')).toBe("api-ok")
+      expect(yield* run(localRef, 'return await (await fetch("ninecode:///api/info")).text()')).toBe("api-ok")
     }),
   )
 
   sandbox.effect("makes CodeModeApi unavailable in a wrk_ workspace environment", () =>
     Effect.gen(function* () {
       expect(
-        yield* run(sandboxRef, 'try { await fetch("opencode:///api/info") } catch (error) { return error.message }'),
-      ).toContain("opencode:// URLs are unavailable in this environment.")
+        yield* run(sandboxRef, 'try { await fetch("ninecode:///api/info") } catch (error) { return error.message }'),
+      ).toContain("ninecode:// URLs are unavailable in this environment.")
     }),
   )
 })

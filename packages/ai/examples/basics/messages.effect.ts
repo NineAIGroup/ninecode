@@ -14,8 +14,8 @@ import {
   ToolCallPart,
   ToolDefinition,
   ToolResultPart,
-} from "@opencode/ai/effect"
-import { openai } from "@opencode/ai/providers"
+} from "@ninecode/ai/effect"
+import { openai } from "@ninecode/ai/providers"
 
 // The canonical message model, built by hand. Nothing here sends a request.
 export const program = Effect.sync(() => {

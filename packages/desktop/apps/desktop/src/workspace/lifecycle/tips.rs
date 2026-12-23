@@ -1,8 +1,8 @@
-//! Desktop host adapter for `opencode-feature-tips` (`features/tips`).
+//! Desktop host adapter for `ninecode-feature-tips` (`features/tips`).
 
-pub use opencode_feature_tips::*;
+pub use ninecode_feature_tips::*;
 
-use opencode_kernel::{Feature, KernelBuilder, Slot};
+use ninecode_kernel::{Feature, KernelBuilder, Slot};
 
 use crate::App;
 
@@ -84,7 +84,7 @@ impl Feature<App> for TipsFeature {
 fn force_scene(s: &mut App, tip: Tip) {
     crate::scenes::open_scene(s);
     s.finish_stream();
-    let _ = opencode_feature_tips::force(s, tip);
+    let _ = ninecode_feature_tips::force(s, tip);
 }
 
 #[cfg(not(target_arch = "wasm32"))]

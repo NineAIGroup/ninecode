@@ -1,11 +1,11 @@
 export * as SpaceStore from "./space-store"
 
-import { SpaceRows } from "@opencode/core/space"
-import { Database } from "@opencode/core/database/database"
-import { KeyedMutex } from "@opencode/core/effect/keyed-mutex"
-import { Space } from "@opencode/schema/space"
-import { Event } from "@opencode/schema/event"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
+import { SpaceRows } from "@ninecode/core/space"
+import { Database } from "@ninecode/core/database/database"
+import { KeyedMutex } from "@ninecode/core/effect/keyed-mutex"
+import { Space } from "@ninecode/schema/space"
+import { Event } from "@ninecode/schema/event"
+import { makeGlobalNode } from "@ninecode/util/effect/app-node"
 import { Clock, Context, Effect, Layer, Scope } from "effect"
 import { EventFeed } from "./event-feed"
 
@@ -63,7 +63,7 @@ export interface Interface {
   readonly listen: (listener: Listener) => Effect.Effect<Effect.Effect<void>>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/server/SpaceStore") {}
+export class Service extends Context.Service<Service, Interface>()("@ninecode/server/SpaceStore") {}
 
 const layer = Layer.effect(
   Service,

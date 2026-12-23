@@ -4,7 +4,7 @@
 //! or adds its sessions to the section already called that. The old value stays, marked
 //! `converted`, so an older build still finds its groups.
 
-use opencode_kit::servers::ServerKey;
+use ninecode_kit::servers::ServerKey;
 use serde_json::{Value, json};
 
 use super::{Doc, GLOBAL, Section};

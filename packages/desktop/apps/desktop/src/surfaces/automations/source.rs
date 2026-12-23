@@ -1,13 +1,13 @@
 //! Multi-server Automations polling, /automation capability check, and pause/resume/delete
-//! mutations (packages/app/src/automations/source.ts, model.ts, opencode#66393).
+//! mutations (packages/app/src/automations/source.ts, model.ts, ninecode#66393).
 
 use std::collections::HashMap;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
-use opencode_kit::client::{AutomationEndpoint, Server};
-use opencode_kit::model::{AutomationInfo, AutomationStatus};
-use opencode_kit::servers::ServerKey;
+use ninecode_kit::client::{AutomationEndpoint, Server};
+use ninecode_kit::model::{AutomationInfo, AutomationStatus};
+use ninecode_kit::servers::ServerKey;
 use rune::Tx;
 
 use crate::slash::{CommandRead, SlashHost};
@@ -107,9 +107,9 @@ fn spawn_bg(
     results: Arc<Mutex<Vec<BgResult>>>,
     has_results: Arc<AtomicBool>,
     waker: Option<rune::Waker>,
-    run: opencode_kit::async_task::BoxFuture<'static, BgResult>,
+    run: ninecode_kit::async_task::BoxFuture<'static, BgResult>,
 ) -> bool {
-    opencode_kit::async_task::spawn_async(name, async move {
+    ninecode_kit::async_task::spawn_async(name, async move {
         let msg = run.await;
         if let Ok(mut q) = results.lock() { q.push(msg); }
         has_results.store(true, Ordering::Release);
@@ -219,7 +219,7 @@ pub fn forget_server(s: &mut App, server: &ServerKey, permanent: bool) {
     }
     if has_modal {
         st.delete_modal = super::DeleteModal::Closed;
-        opencode_kernel::AppOverlays::on_overlay_closed(s, super::DELETE_OVERLAY_ID);
+        ninecode_kernel::AppOverlays::on_overlay_closed(s, super::DELETE_OVERLAY_ID);
     }
 }
 
@@ -398,7 +398,7 @@ pub fn poll(s: &mut App, now: f64, tx: &mut Tx) -> bool {
                     }
                     Err(err) => crate::status_toast::fail(
                         s,
-                        opencode_i18n::t!("common.requestFailed"),
+                        ninecode_i18n::t!("common.requestFailed"),
                         &err,
                     ),
                 }
@@ -427,7 +427,7 @@ pub fn poll(s: &mut App, now: f64, tx: &mut Tx) -> bool {
         checkout: s.checkout.version(),
         default_dir: rune::Tracked::version(&s.default_dir),
         commands: s.kernel.slots.version(&crate::add_menu::ADD_MENU),
-        locale: opencode_i18n::I18N.locale(),
+        locale: ninecode_i18n::I18N.locale(),
         slot: s.kernel.slots.version(&AUTOMATIONS),
     };
     let stamp = stamp_now(s);
@@ -474,7 +474,7 @@ pub fn poll(s: &mut App, now: f64, tx: &mut Tx) -> bool {
         changed = true;
     }
     let listed = listed.unwrap_or_else(crate::servers::runtime::listed);
-    // Poll faster while a run is in progress so its output appears soon after it finishes (`opencode#68521`).
+    // Poll faster while a run is in progress so its output appears soon after it finishes (`ninecode#68521`).
     // In the background, leave zero-row servers quiet until `/automation` is confirmed offered.
     let refresh_window = |srv: &ServerState| -> Option<(f64, f64)> {
         let offered = srv.commands.values().any(|c| *c == CmdOffer::Offered);
@@ -683,7 +683,7 @@ pub fn poll(s: &mut App, now: f64, tx: &mut Tx) -> bool {
         }
     }
     if close_delete_overlay {
-        opencode_kernel::AppOverlays::on_overlay_closed(s, super::DELETE_OVERLAY_ID);
+        ninecode_kernel::AppOverlays::on_overlay_closed(s, super::DELETE_OVERLAY_ID);
     }
 
     let mut spawn_failed = false;

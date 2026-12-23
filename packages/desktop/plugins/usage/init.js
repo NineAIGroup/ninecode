@@ -1,9 +1,9 @@
 // View usage (`composer/commands.tsx:90-130`, `usage/dialog.tsx`, `usage/machine.ts`): the
-// location's OpenCode Go allowance and Console budgets, read from the server each time the
+// location's NineCode Go allowance and Console budgets, read from the server each time the
 // dialog opens. Limits read before show while the new read runs; a read that fails, or takes
 // longer than 15 s, offers Try again; a server not signed in to Console says so.
 
-const plugin = require("@opencode/plugin");
+const plugin = require("@ninecode/plugin");
 const limits = require("./limits");
 const machine = require("./machine");
 let _view = null;
@@ -54,9 +54,9 @@ module.exports = plugin.defineWindow((ctx) => {
         const map = {};
         for (const m of models) {
             if (
-                m.providerId === "opencode" ||
-                m.providerId === "opencode-go" ||
-                m.integration === "opencode"
+                m.providerId === "ninecode" ||
+                m.providerId === "ninecode-go" ||
+                m.integration === "ninecode"
             ) {
                 let cur = map[m.providerId];
                 if (cur == null) {
@@ -105,8 +105,8 @@ module.exports = plugin.defineWindow((ctx) => {
 
     function isServedEntry(m) {
         return (
-            m.providerId !== "opencode-go" &&
-            (m.providerId === "opencode" || m.integration === "opencode")
+            m.providerId !== "ninecode-go" &&
+            (m.providerId === "ninecode" || m.integration === "ninecode")
         );
     }
 
@@ -122,10 +122,10 @@ module.exports = plugin.defineWindow((ctx) => {
     }
 
     function isServedProvider(providerId) {
-        if (providerId === "opencode-go") {
+        if (providerId === "ninecode-go") {
             return false;
         }
-        if (providerId === "opencode") {
+        if (providerId === "ninecode") {
             return true;
         }
         const server = Servers.Current() || "";
@@ -238,8 +238,8 @@ module.exports = plugin.defineWindow((ctx) => {
         });
     }
 
-    // Match `createUsageLimits` (`packages/app/src/usage/model.tsx`, `opencode#66845`): only
-    // OpenCode Console limits models, so load limits automatically once a Console model is active.
+    // Match `createUsageLimits` (`packages/app/src/usage/model.tsx`, `ninecode#66845`): only
+    // NineCode Console limits models, so load limits automatically once a Console model is active.
     function ensureLimitsForActiveModel() {
         if (!Server.IsLive()) {
             return;

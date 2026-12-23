@@ -1,5 +1,5 @@
 //! Persistent store for saved model presets (`packages/app/src/providers/models/preset-store.ts`,
-//! `opencode#69456`), kept in Desktop's global `model.presets` key (`opencode.global.dat`).
+//! `ninecode#69456`), kept in Desktop's global `model.presets` key (`ninecode.global.dat`).
 
 use serde_json::{Value, json};
 

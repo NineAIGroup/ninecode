@@ -1,4 +1,4 @@
-//! Pure-Rust desktop driver for the OpenCode server's `experimental.browser` v4 RPC protocol
+//! Pure-Rust desktop driver for the NineCode server's `experimental.browser` v4 RPC protocol
 //! (`packages/gui-plugins/src/browser/{pane,pane-machine,machine,model}.ts`, `PRE-08` `#63500`).
 //!
 //! Lives in `StateSlots` (`BROWSER_RPC`, zero fields on `struct App`), wakes zero plugin VMs, and
@@ -26,14 +26,14 @@ mod workers;
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::mpsc::{self, Receiver, Sender};
 
-use opencode_kernel::{Feature, KernelBuilder, Slot};
-use opencode_kit::browser_rpc::{
+use ninecode_kernel::{Feature, KernelBuilder, Slot};
+use ninecode_kit::browser_rpc::{
     AttachEffect, AttachEvent, AttachOutcome, Command, Outcome, RpcCallError, RpcCallErrorKind,
     decode_control,
     failure_code,
 };
-use opencode_kit::client::Server;
-use opencode_kit::servers::ServerKey;
+use ninecode_kit::client::Server;
+use ninecode_kit::servers::ServerKey;
 use rune::{Tx, Waker, time::Instant};
 use serde_json::Value;
 
@@ -98,9 +98,9 @@ pub(super) enum WorkerMsg {
     },
     /// The session's Location answered its plugin list (`AttachEffect::ListPlugins`): `any` when it names a plugin.
     PluginsListed { server_key: ServerKey, session_id: String, generation: u64, attempt: u64, any: bool },
-    /// Prewarmed binary WebSocket stream connected and now owns attachment liveness (`opencode#66217`).
+    /// Prewarmed binary WebSocket stream connected and now owns attachment liveness (`ninecode#66217`).
     StreamActivated { server_key: ServerKey, session_id: String, attempt: u64 },
-    /// Liveness-owning binary WebSocket stream closed or was replaced (`opencode#66217`).
+    /// Liveness-owning binary WebSocket stream closed or was replaced (`ninecode#66217`).
     StreamEnded { server_key: ServerKey, session_id: String, attempt: u64, replaced: bool, reason: String },
     CommandFetched {
         server_key: ServerKey,

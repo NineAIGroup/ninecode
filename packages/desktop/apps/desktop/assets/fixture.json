@@ -69,9 +69,9 @@
  ],
  "skills": [
   {
-   "id": "opencode",
-   "name": "OpenCode",
-   "description": "Questions about OpenCode itself."
+   "id": "ninecode",
+   "name": "NineCode",
+   "description": "Questions about NineCode itself."
   }
  ],
  "models": [
@@ -2024,7 +2024,7 @@
         }
        ],
        "metadata": {
-        "provider": "opencode"
+        "provider": "ninecode"
        }
       },
       "time": {

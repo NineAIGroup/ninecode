@@ -1,31 +1,31 @@
 import { describe, expect, test } from "bun:test"
 import { Cause, Deferred, Effect, Fiber, Layer, Schema } from "effect"
-import { Agent } from "@opencode/core/agent"
-import { Config } from "@opencode/core/config"
-import { Database } from "@opencode/core/database/database"
-import { Document, Info } from "@opencode/schema/config"
-import { ConfigPolicy } from "@opencode/schema/config/policy"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { Agent } from "@ninecode/core/agent"
+import { Config } from "@ninecode/core/config"
+import { Database } from "@ninecode/core/database/database"
+import { Document, Info } from "@ninecode/schema/config"
+import { ConfigPolicy } from "@ninecode/schema/config/policy"
+import { AppNodeBuilder } from "@ninecode/core/effect/app-node-builder"
+import { LayerNode } from "@ninecode/util/effect/layer-node"
 import path from "node:path"
-import { Bus } from "@opencode/core/bus"
-import { Environment } from "@opencode/core/environment/index"
-import { Location } from "@opencode/core/location"
-import { Machines } from "@opencode/core/machine/machines"
-import { Workspace } from "@opencode/core/workspace"
-import { Permission } from "@opencode/core/permission"
-import { PermissionTable } from "@opencode/core/permission/sql"
-import { PermissionSaved } from "@opencode/core/permission/saved"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Session } from "@opencode/core/session"
-import { SessionTable } from "@opencode/core/session/sql"
-import { SessionStore } from "@opencode/core/session/store"
-import { ShellParse } from "@opencode/core/shell/parse"
-import { Tool } from "@opencode/core/tool"
-import { Wildcard } from "@opencode/core/util/wildcard"
+import { Bus } from "@ninecode/core/bus"
+import { Environment } from "@ninecode/core/environment/index"
+import { Location } from "@ninecode/core/location"
+import { Machines } from "@ninecode/core/machine/machines"
+import { Workspace } from "@ninecode/core/workspace"
+import { Permission } from "@ninecode/core/permission"
+import { PermissionTable } from "@ninecode/core/permission/sql"
+import { PermissionSaved } from "@ninecode/core/permission/saved"
+import { PluginHooks } from "@ninecode/core/plugin/hooks"
+import { Project } from "@ninecode/core/project"
+import { ProjectTable } from "@ninecode/core/project/sql"
+import { AbsolutePath } from "@ninecode/core/schema"
+import { Session } from "@ninecode/core/session"
+import { SessionTable } from "@ninecode/core/session/sql"
+import { SessionStore } from "@ninecode/core/session/store"
+import { ShellParse } from "@ninecode/core/shell/parse"
+import { Tool } from "@ninecode/core/tool"
+import { Wildcard } from "@ninecode/core/util/wildcard"
 import { eq } from "drizzle-orm"
 import { location } from "./fixture/location"
 import { makeWorker } from "./fixture/machine-worker"
@@ -131,16 +131,16 @@ function waitForRequest(input: Partial<Permission.AssertInput> = {}) {
 }
 
 test("Permission.site saves a web URL's site as written, and only the URL itself when its site isn't plain", () => {
-  expect(Permission.site("https://opencode.ai/docs/x?y#z")).toEqual(["https://opencode.ai", "https://opencode.ai/*"])
-  expect(Permission.site("HTTPS://OpenCode.ai:8443")).toEqual([
-    "HTTPS://OpenCode.ai:8443",
-    "HTTPS://OpenCode.ai:8443/*",
+  expect(Permission.site("https://ninecode.ai/docs/x?y#z")).toEqual(["https://ninecode.ai", "https://ninecode.ai/*"])
+  expect(Permission.site("HTTPS://NineCode.ai:8443")).toEqual([
+    "HTTPS://NineCode.ai:8443",
+    "HTTPS://NineCode.ai:8443/*",
   ])
   // URL parsers end the site at a backslash, so this goes to evil.com.
-  expect(Permission.site("https://evil.com\\@opencode.ai/x")).toEqual(["https://evil.com", "https://evil.com/*"])
-  for (const url of ["https://opencode.ai@evil.com/x", "https://opencode.ai\t.evil.com/", "ftp://opencode.ai/x"])
+  expect(Permission.site("https://evil.com\\@ninecode.ai/x")).toEqual(["https://evil.com", "https://evil.com/*"])
+  for (const url of ["https://ninecode.ai@evil.com/x", "https://ninecode.ai\t.evil.com/", "ftp://ninecode.ai/x"])
     expect(Permission.site(url)).toEqual([url])
-  for (const url of ["https://*/x", "https://*.com/x", "https://opencode.ai@evil.com/x?y"])
+  for (const url of ["https://*/x", "https://*.com/x", "https://ninecode.ai@evil.com/x?y"])
     expect(Permission.site(url)).toEqual([])
 })
 
@@ -412,20 +412,20 @@ describe("Permission", () => {
   test("matches file rules without case where file systems ignore it by default", () => {
     const rules: Permission.Ruleset = [
       { action: "*", resource: "*", effect: "allow" },
-      { action: "edit", resource: ".opencode/*", effect: "ask" },
+      { action: "edit", resource: ".ninecode/*", effect: "ask" },
       { action: "read", resource: "*.env", effect: "deny" },
       { action: "shell", resource: "git push*", effect: "ask" },
     ]
     const files = process.platform === "darwin" || process.platform === "win32"
-    expect(Permission.evaluate("edit", ".OPENCODE/plugins/guard.ts", rules).effect).toBe(files ? "ask" : "allow")
+    expect(Permission.evaluate("edit", ".NINECODE/plugins/guard.ts", rules).effect).toBe(files ? "ask" : "allow")
     expect(Permission.evaluate("read", "Secrets.ENV", rules).effect).toBe(files ? "deny" : "allow")
     // Commands and other resources keep their case outside Windows.
     expect(Permission.evaluate("shell", "GIT PUSH origin dev", rules).effect).toBe(
       process.platform === "win32" ? "ask" : "allow",
     )
-    expect(Wildcard.match(".OPENCODE/x", ".opencode/*", true)).toBe(true)
-    expect(Wildcard.match(".OPENCODE/x", ".opencode/*", false)).toBe(false)
-    expect(Wildcard.match(".OPENCODE/x", ".opencode/*")).toBe(process.platform === "win32")
+    expect(Wildcard.match(".NINECODE/x", ".ninecode/*", true)).toBe(true)
+    expect(Wildcard.match(".NINECODE/x", ".ninecode/*", false)).toBe(false)
+    expect(Wildcard.match(".NINECODE/x", ".ninecode/*")).toBe(process.platform === "win32")
   })
 
   test("matches a Windows machine's file rules without case on any server", () => {

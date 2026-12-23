@@ -4,11 +4,11 @@
 //! Home and the health checks see them all. The runtime connects to the ones with an endpoint
 //! (`servers::runtime`); what lists call each is [`label`].
 
-use opencode_kit::servers::{HttpBase, ServerKey};
-use opencode_servers::ServerConn;
-use opencode_servers::plugin_server::{PluginStage, PluginStatus};
-use opencode_servers::registry::{server_hint, server_label};
-use opencode_plugin_spec::ServerState;
+use ninecode_kit::servers::{HttpBase, ServerKey};
+use ninecode_servers::ServerConn;
+use ninecode_servers::plugin_server::{PluginStage, PluginStatus};
+use ninecode_servers::registry::{server_hint, server_label};
+use ninecode_plugin_spec::ServerState;
 
 use crate::App;
 
@@ -30,7 +30,7 @@ impl Entry {
 /// distinct base paths and distinct ports/hosts strictly separate.
 #[cfg(target_arch = "wasm32")]
 pub(super) fn canonical_endpoint_url(url: &str) -> Option<String> {
-    let norm = opencode_kit::servers::key::normalize_server_url(url)?;
+    let norm = ninecode_kit::servers::key::normalize_server_url(url)?;
     let (scheme, rest) = norm.split_once("://")?;
     let (authority, path) = match rest.find(['/', '?', '#']) {
         Some(idx) => (&rest[..idx], &rest[idx..]),
@@ -45,11 +45,11 @@ pub(super) fn canonical_endpoint_url(url: &str) -> Option<String> {
     Some(format!("{scheme}://{authority_norm}{path}"))
 }
 
-/// Whether two resolved [`opencode_kit::client::Server`] transports target the exact same
+/// Whether two resolved [`ninecode_kit::client::Server`] transports target the exact same
 /// `(canonical_endpoint_url, auth_header)` endpoint (used on `wasm32` to alias duplicate health
 /// probes and SSE streams without dropping logical `servers.json` entries from Settings/tabs).
 #[cfg(target_arch = "wasm32")]
-pub(super) fn same_server_endpoint(a: &opencode_kit::client::Server, b: &opencode_kit::client::Server) -> bool {
+pub(super) fn same_server_endpoint(a: &ninecode_kit::client::Server, b: &ninecode_kit::client::Server) -> bool {
     a.auth_header() == b.auth_header()
         && canonical_endpoint_url(&a.base).is_some_and(|ca| canonical_endpoint_url(&b.base).as_deref() == Some(ca.as_str()))
 }
@@ -118,7 +118,7 @@ pub fn visible(s: &App) -> Vec<Entry> {
     all
 }
 
-/// Whether server `key` is currently hidden (`servers.isHidden`, `opencode#67520`).
+/// Whether server `key` is currently hidden (`servers.isHidden`, `ninecode#67520`).
 pub fn is_hidden(s: &App, key: &ServerKey) -> bool {
     let hidden = crate::projects::home::hidden();
     hidden.contains(key) && !visible(s).iter().any(|e| e.key() == *key)
@@ -126,7 +126,7 @@ pub fn is_hidden(s: &App, key: &ServerKey) -> bool {
 
 /// Whether server `key` can be hidden: any non-hidden server when at least one other visible
 /// server remains (`canHideServer`, `packages/app/src/servers/registry/controller.ts:26-34`,
-/// `opencode#67520`).
+/// `ninecode#67520`).
 pub fn can_hide(s: &App, key: &ServerKey) -> bool {
     if is_hidden(s, key) {
         return false;
@@ -140,12 +140,12 @@ pub fn can_hide(s: &App, key: &ServerKey) -> bool {
 pub fn label(conn: &ServerConn) -> String {
     let local = conn.is_local_builtin();
     let hostname = local.then(|| crate::servers::health::hostname(&conn.key())).flatten();
-    server_label(conn, local, hostname.as_deref(), opencode_i18n::t!("server.thisComputer"))
+    server_label(conn, local, hostname.as_deref(), ninecode_i18n::t!("server.thisComputer"))
 }
 
 /// "This computer" beside the app's own local server, unless its name says it (`servers.hint`).
 pub fn hint(conn: &ServerConn) -> Option<String> {
-    server_hint(conn.is_local_builtin(), &label(conn), opencode_i18n::t!("server.thisComputer"))
+    server_hint(conn.is_local_builtin(), &label(conn), ninecode_i18n::t!("server.thisComputer"))
 }
 
 /// `label` for the server keyed `key`.
@@ -153,7 +153,7 @@ pub fn label_of(s: &App, key: &ServerKey) -> String {
     list(s).into_iter().find(|e| e.key() == *key).map_or_else(|| crate::servers::runtime::label(key), |e| label(&e.conn))
 }
 
-/// `servers.tag(conn)` (`registry.tsx:346-348`, `tab-nav.tsx:202-207`, `opencode#67520`): the
+/// `servers.tag(conn)` (`registry.tsx:346-348`, `tab-nav.tsx:202-207`, `ninecode#67520`): the
 /// server's label when two or more visible servers are listed and `key` isn't the local built-in
 /// server.
 pub fn tag_of(s: &App, key: &ServerKey) -> Option<String> {
@@ -165,19 +165,19 @@ pub fn tag_of(s: &App, key: &ServerKey) -> Option<String> {
 
 /// The connection to `conn`'s server the probes and the folder picker use: the app's own as
 /// launch found it, another with its password.
-pub fn server_for(conn: &ServerConn) -> Option<opencode_kit::client::Server> {
+pub fn server_for(conn: &ServerConn) -> Option<ninecode_kit::client::Server> {
     let key = conn.key();
     if conn.builtin() {
         return crate::servers::runtime::own_server().map(|s| s.with_scope(key.as_str()));
     }
     let http = conn.http()?;
-    let expected = http.apply_auth(opencode_kit::client::Server::anonymous(&http.url));
+    let expected = http.apply_auth(ninecode_kit::client::Server::anonymous(&http.url));
     let (reused, local) = crate::servers::runtime::with_runtime_listed(|listed, own| {
         let local = conn.local(own.map(|o| o.base.as_str()));
         let found = listed.iter().find_map(|item| {
             let s = &item.server;
             let same_local =
-                s.is_local() == (local && opencode_kit::servers::loopback_origin(&s.base).is_some());
+                s.is_local() == (local && ninecode_kit::servers::loopback_origin(&s.base).is_some());
             (item.key == key && s.base == expected.base && s.auth_header() == expected.auth_header() && same_local)
                 .then(|| {
                     let s = s.clone().with_scope(key.as_str());

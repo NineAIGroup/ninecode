@@ -1,5 +1,5 @@
 //! Keyboard navigation and shortcuts inside the open model preset menu
-//! (`packages/app/src/providers/models/preset-menu.tsx` `onKeyDown`, `opencode#69456`).
+//! (`packages/app/src/providers/models/preset-menu.tsx` `onKeyDown`, `ninecode#69456`).
 
 use rune::{Key, KeyEvent, KeyPlatform, Tx};
 
@@ -136,7 +136,7 @@ fn classify_key(pk: &Pickers, ev: &KeyEvent, tx: &Tx) -> KeyAction {
     }
 
     // Left/Right step effort when the search caret is at the edge it points toward (RTL-aware).
-    let rtl = opencode_i18n::direction() == opencode_i18n::Direction::Rtl;
+    let rtl = ninecode_i18n::direction() == ninecode_i18n::Direction::Rtl;
     let up = if rtl { Key::Left } else { Key::Right };
     let down = if rtl { Key::Right } else { Key::Left };
     if ev.key == up || ev.key == down {
@@ -195,7 +195,7 @@ pub fn handle<S: PickerHost>(s: &mut S, ev: &KeyEvent, tx: &mut Tx) -> bool {
     }
 
     // The model command closes the menu it opened.
-    if opencode_ui::keymap::base::Bind::Model.matches_tx(ev, tx) {
+    if ninecode_ui::keymap::base::Bind::Model.matches_tx(ev, tx) {
         s.close_picker_with(menu::CloseReason::Escape, tx);
         return true;
     }

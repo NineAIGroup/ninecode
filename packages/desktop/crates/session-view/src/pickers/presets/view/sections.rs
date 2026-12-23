@@ -1,9 +1,9 @@
 //! Viewport layout for preset rows, group headings, and search notices.
 
-use opencode_ui::palette::Pal;
-use opencode_ui::popover as pop;
+use ninecode_ui::palette::Pal;
+use ninecode_ui::popover as pop;
 use rune::{El, Transition, Tx, col, el, icon, row, text};
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 
 use super::rows::memo_preset_row;
 use super::{HEADING, ROW_TEXT, SMALL, alt_label, heading_key, keys_label, speed_icon};
@@ -68,7 +68,7 @@ fn list_section_inner(
     let mut body = col()
         .key("model-presets-list")
         .role("listbox")
-        .label_static(opencode_i18n::t!("model.presets.label"))
+        .label_static(ninecode_i18n::t!("model.presets.label"))
         .w_full()
         .py(4.0)
         .px(7.0);
@@ -81,7 +81,7 @@ fn list_section_inner(
                 .px(10.0)
                 .py(7.0)
                 .child(
-                    text(opencode_i18n::t!("dialog.model.empty"))
+                    text(ninecode_i18n::t!("dialog.model.empty"))
                         .font(ROW_TEXT)
                         .color(p.faint),
                 ),
@@ -185,12 +185,12 @@ fn list_section_inner(
                 }
                 Entry::Moved => {
                     body = flush_gap(body, &mut skipped);
-                    let note = opencode_i18n::t!("model.presets.speeds.note");
+                    let note = ninecode_i18n::t!("model.presets.speeds.note");
                     let kbd = tune::kbd_chip(p, &keys_label(&[alt_label(), "F"]));
                     let dismiss = wire_dismiss(
                         el().key("model-presets-dismiss")
                             .role("button")
-                            .label_static(opencode_i18n::t!("common.dismiss"))
+                            .label_static(ninecode_i18n::t!("common.dismiss"))
                             .tab_index(-1)
                             .preserve_focus_on_press(true)
                             .size(20.0, 20.0)
@@ -251,13 +251,13 @@ fn list_section_inner(
                     };
                     let sp_name = speed_name(Some(speed));
                     let msg = if *count > 0 {
-                        opencode_i18n::plural!(
+                        ninecode_i18n::plural!(
                             "model.presets.speeds.found",
                             *count,
                             speed = sp_name
                         )
                     } else {
-                        opencode_i18n::t!("model.presets.speeds.none", speed = sp_name)
+                        ninecode_i18n::t!("model.presets.speeds.none", speed = sp_name)
                     };
                     body = body.child(note_banner(
                         p,
@@ -271,12 +271,12 @@ fn list_section_inner(
                     body = flush_gap(body, &mut skipped);
                     let msg = if *count > 0 {
                         if *free {
-                            opencode_i18n::plural!("model.presets.offers.free", *count)
+                            ninecode_i18n::plural!("model.presets.offers.free", *count)
                         } else {
-                            opencode_i18n::plural!("model.presets.offers.any", *count)
+                            ninecode_i18n::plural!("model.presets.offers.any", *count)
                         }
                     } else {
-                        opencode_i18n::t!("model.presets.offers.none").to_owned()
+                        ninecode_i18n::t!("model.presets.offers.none").to_owned()
                     };
                     body = body.child(note_banner(
                         p,
@@ -302,7 +302,7 @@ fn list_section_inner(
             rune::DragAutoScroll::new(EDGE, 360.0)
                 .on_pointer_drag(pk.preset_menu.drag.can_scroll()),
         );
-    opencode_ui::scroller::scroller("model-presets-scroll").hidden(viewport, body)
+    ninecode_ui::scroller::scroller("model-presets-scroll").hidden(viewport, body)
 }
 
 pub(super) fn list_section<S: PickerHost>(

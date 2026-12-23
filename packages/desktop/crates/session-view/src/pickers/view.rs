@@ -1,13 +1,13 @@
 //! The pickers on screen: the toolbar's triggers, the open menu, and the layer a host mounts
 //! over its window ([`layer`]). The model picker is a dialog of its own ([`super::dialog`]).
 
-use opencode_kit::model::{ModelRef, capitalize, effort_label, is_default_effort};
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::Pal;
-use opencode_ui::popover::{self as pop, MENU, Opt};
-use opencode_ui::style::UI;
+use ninecode_kit::model::{ModelRef, capitalize, effort_label, is_default_effort};
+use ninecode_ui::focus::FocusExt;
+use ninecode_ui::palette::Pal;
+use ninecode_ui::popover::{self as pop, MENU, Opt};
+use ninecode_ui::style::UI;
 use rune::{Align, Color, El, Side, Spring, Tx, col, el, icon, row, text};
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 
 use super::provider_box::Look;
 use super::{ADD_PROJECT_KEY, Item, Kind, PickerHost, Pickers};
@@ -15,7 +15,7 @@ use super::{ADD_PROJECT_KEY, Item, Kind, PickerHost, Pickers};
 /// The open picker over everything: the model dialog, or a menu over a scrim that closes it.
 pub fn layer<S: PickerHost>(s: &S, p: &Pal) -> Vec<El> {
     // Narrow viewports use drawers for composer pickers and touch composers open the agent
-    // picker in a drawer (`composer.tsx:192`, `editor.tsx:1126`, `opencode#62332`); a project
+    // picker in a drawer (`composer.tsx:192`, `editor.tsx:1126`, `ninecode#62332`); a project
     // keeps its menu.
     if s.pickers().open().is_some_and(|k| s.picker_uses_drawer(k)) {
         let win_h = rune::memo::layout_with("zoom", |r| r[3]).unwrap_or(800.0);
@@ -47,20 +47,20 @@ pub fn layer<S: PickerHost>(s: &S, p: &Pal) -> Vec<El> {
 const BUTTON: rune::TextStyle = UI.lh(20.0).features("\"tnum\"");
 /// The model button's names once ⌘⇧K › Composer chrome is tuned: [`BUTTON`] less `tnum`.
 const NAME: rune::TextStyle = UI.lh(20.0);
-/// Badge inside the model trigger (`packages/ui/src/data-display/badge/badge.css`, `opencode#66845`).
+/// Badge inside the model trigger (`packages/ui/src/data-display/badge/badge.css`, `ninecode#66845`).
 pub const TRIGGER_BADGE: rune::TextStyle = rune::TextStyle::new(11.0, 530.0)
     .lh(14.0)
     .tracking(0.05)
     .features("\"tnum\"");
 
 /// Formats a remaining budget for the model trigger (`packages/app/src/usage/format.ts`,
-/// `opencode#66845`): `auto` drops cents on whole amounts; a sliver below a cent reads `<$0.01`.
+/// `ninecode#66845`): `auto` drops cents on whole amounts; a sliver below a cent reads `<$0.01`.
 fn format_trigger_money(value: f64) -> String {
     if value > 0.0 && value < 0.01 {
-        return format!("< {}", opencode_i18n::usd(0.01, 2)).replacen("< ", "<", 1);
+        return format!("< {}", ninecode_i18n::usd(0.01, 2)).replacen("< ", "<", 1);
     }
     let whole = (value - value.trunc()).abs() < 1e-9;
-    opencode_i18n::usd(value, if whole { 0 } else { 2 })
+    ninecode_i18n::usd(value, if whole { 0 } else { 2 })
 }
 
 #[inline(never)]
@@ -74,12 +74,12 @@ fn model_trigger_budget_badge(pk: &Pickers, model_key: &str, left: f64) -> Optio
     let request = (context / 1_000_000.0) * input_cost;
     if left < request {
         Some((
-            opencode_i18n::t!("usage.budget.left", amount = format_trigger_money(left)),
+            ninecode_i18n::t!("usage.budget.left", amount = format_trigger_money(left)),
             true,
         ))
     } else if left < request * 3.0 {
         Some((
-            opencode_i18n::t!("usage.budget.left", amount = format_trigger_money(left)),
+            ninecode_i18n::t!("usage.budget.left", amount = format_trigger_money(left)),
             false,
         ))
     } else {
@@ -88,7 +88,7 @@ fn model_trigger_budget_badge(pk: &Pickers, model_key: &str, left: f64) -> Optio
 }
 
 /// What the model trigger says about the selected model's limits (`packages/app/src/usage/limits.ts`
-/// `modelBadge` / `usageLevel` and `packages/app/src/composer/composer.tsx:116-127`, `opencode#66845`):
+/// `modelBadge` / `usageLevel` and `packages/app/src/composer/composer.tsx:116-127`, `ninecode#66845`):
 /// `(label, danger)`. Free models always show `Free`; paid Console models show remaining budget
 /// only when it covers fewer than 3 full-context requests (`danger` when fewer than 1); reached
 /// budgets show no badge.
@@ -96,7 +96,7 @@ pub fn model_trigger_badge<S: PickerHost>(s: &S, model_key: &str) -> Option<(Str
     let pk = s.pickers();
     let model = pk.catalog.models.find_key(model_key)?;
     if model.free() {
-        return Some((opencode_i18n::t!("model.tag.free").into(), false));
+        return Some((ninecode_i18n::t!("model.tag.free").into(), false));
     }
     let left = s.model_budget_left(model_key)?;
     model_trigger_budget_badge(pk, model_key, left)
@@ -246,7 +246,7 @@ fn model_trigger_button(knobs: &rune_knobs::Knobs, p: &Pal, parts: ModelTriggerP
     }
 }
 
-/// The model's button, as Desktop's chip (`composer.tsx:158-204`, `opencode#66845`): its provider
+/// The model's button, as Desktop's chip (`composer.tsx:158-204`, `ninecode#66845`): its provider
 /// in `text-faint`, a slash, the model, an optional Free or low-budget badge, then the chevron.
 /// It opens a dialog rather than a menu, so it never shows as pressed (`composer.tsx:106-111`).
 /// ⌘⇧K › Composer chrome can lead it with the provider's glyph ([`provider_box`]) and name the
@@ -401,9 +401,9 @@ fn wrap_button_face(
     if !open_here && !uses_drawer {
         button = button.help(kind.choose_label()).help_above();
         if let Some(bind) = match kind {
-            Kind::Agent => Some(opencode_ui::keymap::Bind::Agent),
-            Kind::Model => Some(opencode_ui::keymap::Bind::Model),
-            Kind::Effort => Some(opencode_ui::keymap::Bind::Variant),
+            Kind::Agent => Some(ninecode_ui::keymap::Bind::Agent),
+            Kind::Model => Some(ninecode_ui::keymap::Bind::Model),
+            Kind::Effort => Some(ninecode_ui::keymap::Bind::Variant),
             Kind::Speed | Kind::Project => None,
         } {
             button = button.help_keys(bind.keycaps());
@@ -430,7 +430,7 @@ fn wrap<S: PickerHost>(s: &S, p: &Pal, kind: Kind, current: &str, button: El) ->
 
 #[inline(never)]
 fn agent_icon_face(p: &Pal, name: &str, open_here: bool, uses_drawer: bool) -> El {
-    let choose = opencode_i18n::t!("ui.promptInput.chooseAgent");
+    let choose = ninecode_i18n::t!("ui.promptInput.chooseAgent");
     let b = apply_trigger_label(el().key(Kind::Agent.key()).role("button"), choose, name)
         .has_popup(if uses_drawer {
             rune::HasPopup::Dialog
@@ -450,7 +450,7 @@ fn agent_icon_face(p: &Pal, name: &str, open_here: bool, uses_drawer: bool) -> E
     } else {
         b.help(format!(
             "{} ({name})",
-            opencode_i18n::t!("ui.promptInput.chooseAgent")
+            ninecode_i18n::t!("ui.promptInput.chooseAgent")
         ))
         .help_above()
         .hover(p.hover)
@@ -535,7 +535,7 @@ pub fn triggers<S: PickerHost>(s: &S, p: &Pal) -> Vec<El> {
 }
 
 /// The speed's button when the preset menu is off and a non-standard speed is active
-/// (`packages/app/src/composer/editor/editor.tsx:613-625`, `opencode#69456`).
+/// (`packages/app/src/composer/editor/editor.tsx:613-625`, `ninecode#69456`).
 pub fn speed_trigger<S: PickerHost>(s: &S, p: &Pal, chevron: bool) -> Option<El> {
     if !s.has_speeds() {
         return None;
@@ -564,12 +564,12 @@ fn effort_trigger_wrap(button: El, shown: bool) -> El {
 pub fn effort_trigger<S: PickerHost>(s: &S, p: &Pal, variant: &str, chevron: bool) -> El {
     let default = is_default_effort(variant);
     let label = if default {
-        opencode_i18n::t!("common.default").to_owned()
+        ninecode_i18n::t!("common.default").to_owned()
     } else {
         effort_label(variant)
     };
     let button = trigger(s, p, Kind::Effort, &label, p.muted, chevron);
-    let shown = opencode_ui::style::hover_none()
+    let shown = ninecode_ui::style::hover_none()
         || !default
         || s.pickers().open() == Some(Kind::Effort)
         || s.pickers().composer_hovered;
@@ -605,16 +605,16 @@ fn picker_menu_width(kind: Kind, items: &[Item]) -> f32 {
     for item in items {
         item.label.hash(&mut h);
     }
-    let scale = opencode_ui::scroller::device_scale();
+    let scale = ninecode_ui::scroller::device_scale();
     let key = PickerWidthKey {
         kind: kind as u8,
         len: items.len(),
         labels_hash: h.finish(),
-        locale: opencode_i18n::locale().id(),
+        locale: ninecode_i18n::locale().id(),
         font_epoch: rune::text::font_epoch(),
         system_fonts: rune::text::system_fonts_enabled(),
         scale_bits: if scale.is_finite() && scale > 0.0 { scale.to_bits() } else { 0 },
-        readability: opencode_ui::readability::stamp(),
+        readability: ninecode_ui::readability::stamp(),
     };
     if let Some((cached_key, width)) = CACHE.get()
         && cached_key == key
@@ -625,13 +625,13 @@ fn picker_menu_width(kind: Kind, items: &[Item]) -> f32 {
     let hug = |gap: f32| {
         let label = items
             .iter()
-            .map(|i| rune::text::measure(&i.label, &[], opencode_ui::style::UI, None).0)
+            .map(|i| rune::text::measure(&i.label, &[], ninecode_ui::style::UI, None).0)
             .fold(0.0, f32::max);
         label + gap + pop::SLOT + MENU.pad_l + MENU.pad_r + 2.0 * MENU.inset
     };
     let width = match kind {
         Kind::Project => 240.0,
-        // `fitMenuToOptions` (`packages/app/src/composer/editor/editor.tsx`, opencode#60026): the
+        // `fitMenuToOptions` (`packages/app/src/composer/editor/editor.tsx`, ninecode#60026): the
         // agent menu is as wide as its longest option, with 24 pt before the check.
         Kind::Agent => hug(24.0),
         // `min-width: 160px` (`packages/ui/src/navigation/menu/menu.css`), wider for a longer option.
@@ -655,18 +655,18 @@ fn picker_item_opt(
         .checked(!is_add && item.key == selected);
     if is_add {
         let tone = if is_active {
-            opencode_ui::keycap::Tone::Selected
+            ninecode_ui::keycap::Tone::Selected
         } else {
-            opencode_ui::keycap::Tone::Row
+            ninecode_ui::keycap::Tone::Row
         };
         o = o
             .role("menuitem")
             .lead(icon(&ic::PLUS, 16.0).color(p.icon_muted))
             .trailing(
-                opencode_ui::keycap::chord(
+                ninecode_ui::keycap::chord(
                     p,
-                    opencode_ui::keymap::base::Bind::OpenProject.keycaps(),
-                    opencode_ui::keycap::Size::Md,
+                    ninecode_ui::keymap::base::Bind::OpenProject.keycaps(),
+                    ninecode_ui::keycap::Size::Md,
                     tone,
                 )
                 .key("hint"),

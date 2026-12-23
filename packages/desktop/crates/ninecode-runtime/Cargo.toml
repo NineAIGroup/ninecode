@@ -1,0 +1,19 @@
+[package]
+name = "ninecode-runtime"
+version = "0.0.1"
+description = "Headless runtime primitives and explicit state machines for NineCode Rune hosts"
+edition = "2024"
+license.workspace = true
+publish = false
+
+[dependencies]
+http = "1"
+ninecode-i18n = { path = "../ninecode-i18n" }
+ninecode-kit = { path = "../ninecode-kit" }
+rune.workspace = true
+rustc-hash.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json.workspace = true
+
+[lints]
+workspace = true

@@ -1,4 +1,4 @@
-//! Recovering a session whose folder is gone: OpenCode Desktop's
+//! Recovering a session whose folder is gone: NineCode Desktop's
 //! `packages/app/src/session/composer/location-missing-machine.ts`. `Picking`: the directory
 //! picker is open. `Moving`: the move request runs. `Moved`: the server moved the session and the
 //! card waits for the session's new folder to take it away. `restore_focus`: a cancelled or failed

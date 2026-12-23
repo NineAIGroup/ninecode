@@ -10,7 +10,7 @@ use std::cell::Cell;
 use std::ops::Range;
 use std::rc::Rc;
 
-use opencode_ui::video_overlay::{self, speed, Effect, Event as OverlayEvent, Overlay};
+use ninecode_ui::video_overlay::{self, speed, Effect, Event as OverlayEvent, Overlay};
 use rune_markdown::{Event, Tag};
 use rune::{Direction, El, Player, PlayerState, Tx, col, el, icon, text};
 
@@ -126,7 +126,7 @@ impl Clips {
         self.slots.finish_loading(key, token, href, source)
     }
 
-    /// Renders a click-to-load video tile fitted inside a media bento frame (`opencode#68464`).
+    /// Renders a click-to-load video tile fitted inside a media bento frame (`ninecode#68464`).
     #[allow(clippy::too_many_arguments)]
     pub(crate) fn view_in_gallery<S: TimelineHost>(
         &self,
@@ -142,12 +142,12 @@ impl Clips {
         size: (f32, f32),
     ) -> El {
         let (key, resolved) = self.slots.resolve_player(s, session, gallery_key, index, path, ClipKind::Video, Clip::new);
-        let name = opencode_kit::path::basename(path);
+        let name = ninecode_kit::path::basename(path);
         if let Some(clip) = resolved {
             return self.render_clip::<S>(p, index, path, name, clip).size(size.0, size.1);
         }
         let loading = self.slots.is_loading(&key, path);
-        let play = opencode_i18n::t!("rune.video.playInline");
+        let play = ninecode_i18n::t!("rune.video.playInline");
         let shown_path = middle_truncate(display_path, 48);
         let click_path = path.to_owned();
         let click_folder = folder_hint.map(str::to_owned);
@@ -257,7 +257,7 @@ impl Clips {
             return self.render_clip::<S>(p, *at, href, name, clip);
         }
         let loading = self.slots.is_loading(&key, href);
-        let play = opencode_i18n::t!("rune.video.playInline");
+        let play = ninecode_i18n::t!("rune.video.playInline");
         let shown_path = middle_truncate(display_path, 56);
         let click_href = href.clone();
         inline_play_pill(
@@ -294,7 +294,7 @@ impl Clips {
 
 pub(crate) fn reply<S: TimelineHost>(s: &S, p: &Pal, session: &str, row_key: &str, src: &str, streaming: bool, render: impl Fn(Range<usize>, &str) -> El) -> Option<El> {
     // During streaming the final paragraph may still acquire more prose.
-    if streaming || !src.contains('[') || !opencode_kit::path::mentions_video(src) { return None; }
+    if streaming || !src.contains('[') || !ninecode_kit::path::mentions_video(src) { return None; }
     let parser = markdown_parser(src);
     let ref_defs = format_reference_defs(parser.reference_definitions());
     let mut depth = 0;

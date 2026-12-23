@@ -2,12 +2,12 @@
 
 use std::rc::Rc;
 
-use opencode_i18n::t;
-use opencode_ui::palette::{Pal, kit};
-use opencode_ui::widgets::button;
+use ninecode_i18n::t;
+use ninecode_ui::palette::{Pal, kit};
+use ninecode_ui::widgets::button;
 use rune::{Align, Color, El, TextStyle, Tx, col, el, icon, row, spacer, text};
 use rune_kit::{ButtonVariant, ControlSize, IconButton, IconButtonVariant, Loader, TextInput};
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 
 use crate::App;
 

@@ -183,7 +183,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "opencode-pty"
+name = "ninecode-pty"
 version = "0.6.1"
 dependencies = [
  "anyhow",

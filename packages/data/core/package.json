@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@opencode/data-core",
+  "name": "@ninecode/data-core",
   "version": "2.6.3",
   "private": true,
   "type": "module",

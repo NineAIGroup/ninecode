@@ -1,5 +1,5 @@
-import { AI, Provider } from "@opencode/ai"
-import { ChatCompletions } from "@opencode/ai/apis"
+import { AI, Provider } from "@ninecode/ai"
+import { ChatCompletions } from "@ninecode/ai/apis"
 
 export async function main(fetch?: typeof globalThis.fetch) {
   const ai = AI.make({ fetch })

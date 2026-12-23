@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@opencode/httpapi-codegen",
+  "name": "@ninecode/httpapi-codegen",
   "version": "2.6.3",
   "private": true,
   "type": "module",

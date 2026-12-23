@@ -7,11 +7,11 @@
 //! goes and the next queued request (or the composer with its draft) takes its place
 //! (`permission-machine.ts`).
 
-use opencode_i18n::t;
-use opencode_kit::model::Pending;
-use opencode_ui::focus::split_half;
+use ninecode_i18n::t;
+use ninecode_kit::model::Pending;
+use ninecode_ui::focus::split_half;
 use rune::{Direction, El, TextStyle, Tx, col, el, icon, row, text};
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 
 use super::{DockHost, DockPendingStamp, Variant, button, face_transition, morph};
 use crate::palette::{Elevate as _, Pal};
@@ -30,7 +30,7 @@ const PATTERNS_MAX_H: f32 = 240.0;
 /// Intentional divergence from official Desktop's `sessionPermissionRequest`
 /// (`packages/app/src/session/requests/session-request-tree.ts:57-64`), which walks
 /// `[sessionID, ...descendants]` on every read and lets a later main-session request replace an
-/// unanswered subagent request mid-read (`anomalyco/opencode#63838`, `#64010`). Pinning the open
+/// unanswered subagent request mid-read (`anomalyco/ninecode#63838`, `#64010`). Pinning the open
 /// request here keeps it stable until resolved, cancelled, or switched away from, and drains
 /// concurrent requests strictly in FIFO arrival order.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -95,22 +95,22 @@ pub fn step(state: &mut QueueState, event: QueueEvent<'_>) -> bool {
 /// Desktop has none for `shell` (its key is still `bash`), so a command shows the tool's name.
 pub fn description(action: &str) -> Option<&'static str> {
     Some(match action {
-        "read" => opencode_i18n::t!("settings.permissions.tool.read.description"),
-        "edit" => opencode_i18n::t!("settings.permissions.tool.edit.description"),
-        "glob" => opencode_i18n::t!("settings.permissions.tool.glob.description"),
-        "grep" => opencode_i18n::t!("settings.permissions.tool.grep.description"),
-        "list" => opencode_i18n::t!("settings.permissions.tool.list.description"),
-        "bash" => opencode_i18n::t!("settings.permissions.tool.bash.description"),
-        "task" => opencode_i18n::t!("settings.permissions.tool.task.description"),
-        "skill" => opencode_i18n::t!("settings.permissions.tool.skill.description"),
-        "lsp" => opencode_i18n::t!("settings.permissions.tool.lsp.description"),
-        "todowrite" => opencode_i18n::t!("settings.permissions.tool.todowrite.description"),
-        "webfetch" => opencode_i18n::t!("settings.permissions.tool.webfetch.description"),
-        "websearch" => opencode_i18n::t!("settings.permissions.tool.websearch.description"),
+        "read" => ninecode_i18n::t!("settings.permissions.tool.read.description"),
+        "edit" => ninecode_i18n::t!("settings.permissions.tool.edit.description"),
+        "glob" => ninecode_i18n::t!("settings.permissions.tool.glob.description"),
+        "grep" => ninecode_i18n::t!("settings.permissions.tool.grep.description"),
+        "list" => ninecode_i18n::t!("settings.permissions.tool.list.description"),
+        "bash" => ninecode_i18n::t!("settings.permissions.tool.bash.description"),
+        "task" => ninecode_i18n::t!("settings.permissions.tool.task.description"),
+        "skill" => ninecode_i18n::t!("settings.permissions.tool.skill.description"),
+        "lsp" => ninecode_i18n::t!("settings.permissions.tool.lsp.description"),
+        "todowrite" => ninecode_i18n::t!("settings.permissions.tool.todowrite.description"),
+        "webfetch" => ninecode_i18n::t!("settings.permissions.tool.webfetch.description"),
+        "websearch" => ninecode_i18n::t!("settings.permissions.tool.websearch.description"),
         "external_directory" => {
-            opencode_i18n::t!("settings.permissions.tool.external_directory.description")
+            ninecode_i18n::t!("settings.permissions.tool.external_directory.description")
         }
-        "doom_loop" => opencode_i18n::t!("settings.permissions.tool.doom_loop.description"),
+        "doom_loop" => ninecode_i18n::t!("settings.permissions.tool.doom_loop.description"),
         _ => return None,
     })
 }
@@ -312,7 +312,7 @@ fn active<S: DockHost>(s: &S) -> Option<(Pending, usize)> {
     }) {
         return None;
     }
-    // `model.ts:154-156` (`opencode#67687`): requests with `metadata.required === true` bypass auto-accept.
+    // `model.ts:154-156` (`ninecode#67687`): requests with `metadata.required === true` bypass auto-accept.
     pending.retain(|p| {
         matches!(
             p,
@@ -351,7 +351,7 @@ pub fn origin<S: DockHost>(s: &S, request_session: &str) -> Option<String> {
     Some(
         s.dock_session_label(request_session)
             .filter(|label| !label.trim().is_empty())
-            .unwrap_or_else(|| opencode_i18n::t!("rune.session.chip.subagent").to_owned()),
+            .unwrap_or_else(|| ninecode_i18n::t!("rune.session.chip.subagent").to_owned()),
     )
 }
 
@@ -397,7 +397,7 @@ fn permission_card_frame(
     fade: rune::Transition,
 ) -> El {
     let queue_counter = (total > 1)
-        .then(|| opencode_i18n::t!("rune.permission.queue", current = 1, total = total));
+        .then(|| ninecode_i18n::t!("rune.permission.queue", current = 1, total = total));
     let mut prompt = row()
         .key("permission-prompt")
         .grow(1.0)

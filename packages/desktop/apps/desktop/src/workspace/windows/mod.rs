@@ -1,6 +1,6 @@
 //! The app's windows, all in this process as Desktop's are in its main process
 //! (`packages/desktop/src/main/windows`): each has its own tabs, page and layout, and they share
-//! the server connection's event stream (`opencode_kit::client::EventHub`) and one copy of the
+//! the server connection's event stream (`ninecode_kit::client::EventHub`) and one copy of the
 //! session data it brings (`peer`), and the plugins' app halves (`plugin_host`).
 //!
 //! New Window (Ctrl+Shift+N, the ≡ menu) opens one with Rune's `open_window`; Close Window
@@ -12,7 +12,7 @@
 use std::cell::RefCell;
 use std::sync::mpsc::Receiver;
 
-use opencode_kit::client::{Incoming, Request, Write};
+use ninecode_kit::client::{Incoming, Request, Write};
 use rune::{AppHandle, WindowHandle};
 
 use crate::App;
@@ -52,11 +52,11 @@ pub(crate) use shown::{
 };
 
 /// Persistent frame key and window id for the singleton popped-out Settings window
-/// (`packages/desktop/src/main/windows/index.ts`, `opencode#67759`).
+/// (`packages/desktop/src/main/windows/index.ts`, `ninecode#67759`).
 #[cfg(not(target_arch = "wasm32"))]
 pub const SETTINGS_WINDOW_ID: &str = "settings";
 
-/// What kind of top-level window this `App` runs in (`WindowKind`, `opencode#67759`).
+/// What kind of top-level window this `App` runs in (`WindowKind`, `ninecode#67759`).
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Kind {
     #[default]
@@ -74,14 +74,14 @@ use placement::PlacementSave;
 /// One window's identity and what it tracks of itself.
 #[derive(Default)]
 pub struct Window {
-    /// Its persistent id (`opencode.window.<id>.dat`); empty for headless runs and tests, which
+    /// Its persistent id (`ninecode.window.<id>.dat`); empty for headless runs and tests, which
     /// keep nothing.
     pub id: String,
-    /// Main app window or dedicated popped-out Settings window (`opencode#67759`).
+    /// Main app window or dedicated popped-out Settings window (`ninecode#67759`).
     pub kind: Kind,
     /// Initial `(page, server)` handed to a freshly opened Settings window.
     #[cfg(not(target_arch = "wasm32"))]
-    pub settings_target: Option<(crate::settings::pages::Page, opencode_kit::servers::ServerKey)>,
+    pub settings_target: Option<(crate::settings::pages::Page, ninecode_kit::servers::ServerKey)>,
     /// The one window of a profile that never saved a window list: Desktop's tabs come into it
     /// (`crate::seed`).
     pub fresh: bool,
@@ -126,9 +126,9 @@ impl Window {
         Window { id, fresh, ..Window::default() }
     }
 
-    /// The dedicated popped-out Settings window (`opencode#67759`).
+    /// The dedicated popped-out Settings window (`ninecode#67759`).
     #[cfg(not(target_arch = "wasm32"))]
-    pub fn settings(page: crate::settings::pages::Page, server: opencode_kit::servers::ServerKey) -> Window {
+    pub fn settings(page: crate::settings::pages::Page, server: ninecode_kit::servers::ServerKey) -> Window {
         Window {
             id: SETTINGS_WINDOW_ID.to_owned(),
             kind: Kind::Settings,
@@ -151,7 +151,7 @@ impl Window {
 
 /// The profile's first saved window (a new one when none was saved), so a headless harness run
 /// that writes (`--harness-writes`) reads and writes the rows the app's first window keeps
-/// (`opencode.window.<id>.dat`): its tabs, page and drafts.
+/// (`ninecode.window.<id>.dat`): its tabs, page and drafts.
 pub fn first_saved() -> Window {
     let (mut ids, fresh) = store::launch_ids();
     Window::new(ids.swap_remove(0), fresh)
@@ -207,10 +207,10 @@ struct Open {
     shown_stamp: u64,
     /// Every `(server, session_id)` this window holds in its tabs or active route, so another
     /// window resting (`App::rest`) never evicts a session still open here.
-    shown: Vec<(opencode_kit::servers::ServerKey, String)>,
+    shown: Vec<(ninecode_kit::servers::ServerKey, String)>,
     /// Every server referenced by this window's tabs (including drafts), active route, Home/Settings
     /// foreground server, or checked-out server so sibling windows never truncate a shared server.
-    servers: Vec<opencode_kit::servers::ServerKey>,
+    servers: Vec<ninecode_kit::servers::ServerKey>,
     /// Weak handles to every `Pages` prefetch cache in this window (active and parked servers)
     /// so another window's `App::rest` never prunes user-message metadata for pages cached here.
     pages: Vec<crate::session_pages::CacheRef>,
@@ -704,7 +704,7 @@ pub(super) fn for_each_other_live_window(exclude_id: &str, mut f: impl FnMut(App
 }
 
 /// Closes the popped-out Settings window when the last main window closes
-/// (`packages/desktop/src/main/windows/index.ts`, `opencode#67759`).
+/// (`packages/desktop/src/main/windows/index.ts`, `ninecode#67759`).
 #[cfg(not(target_arch = "wasm32"))]
 fn close_settings_window() {
     for app in open_apps(|w| w.life.is_settings()) {
@@ -770,8 +770,8 @@ pub fn view_scale(s: &App) -> f32 {
 
 /// A window's own reads and writes on `server`. The event stream is its server's, which every
 /// window on it shares (`peer`).
-pub fn connect(server: &opencode_kit::client::Server, wake: rune::Waker) -> (opencode_kit::async_task::AsyncQueue<Request>, opencode_kit::async_task::AsyncQueue<Write>, Receiver<Incoming>) {
-    opencode_kit::client::connect_workers(server.clone(), wake)
+pub fn connect(server: &ninecode_kit::client::Server, wake: rune::Waker) -> (ninecode_kit::async_task::AsyncQueue<Request>, ninecode_kit::async_task::AsyncQueue<Write>, Receiver<Incoming>) {
+    ninecode_kit::client::connect_workers(server.clone(), wake)
 }
 
 impl App {

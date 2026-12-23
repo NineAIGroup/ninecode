@@ -1,5 +1,5 @@
 //! Desktop-side MV3 browser extension lifecycle, verified startup spec sync, and monotonic
-//! [`InstallMachine`] state stored in an `opencode_kernel::Slot` (zero `struct App` fields).
+//! [`InstallMachine`] state stored in an `ninecode_kernel::Slot` (zero `struct App` fields).
 //!
 //! Security invariants (`notes/review-rd274.md` & `notes/review-rd280.md`):
 //! - Always constructs [`ExtensionManager`] via [`ExtensionManager::in_user_data`] anchored at the
@@ -7,7 +7,7 @@
 //! - Never writes profile files during unattended runs without `RUNE_DIRS_ROOT`.
 //! - Drives install/review/swap transitions strictly through [`InstallMachine::step`] with a
 //!   monotonic [`Instant`]-derived millisecond clock (never wall-clock `SystemTime`).
-//! - Persisted [`StoredExtension`] records live in `opencode-storage` (`plugin.browser/extensions`),
+//! - Persisted [`StoredExtension`] records live in `ninecode-storage` (`plugin.browser/extensions`),
 //!   updated ONLY after disk swap + verification succeed.
 
 #![forbid(unsafe_code)]
@@ -27,7 +27,7 @@ use browser_extensions::{
     StoredExtension,
 };
 use browser_pane::StartupExtensionSpec;
-use opencode_kernel::Slot;
+use ninecode_kernel::Slot;
 use rune::time::Instant;
 
 use crate::App;
@@ -256,7 +256,7 @@ pub fn manager() -> Result<ExtensionManager, String> {
 pub fn platform_dirs() -> PlatformDirs {
     #[allow(clippy::disallowed_methods)]
     let env_path = |key: &str| std::env::var_os(key).filter(|v| !v.is_empty()).map(PathBuf::from);
-    if let Some(root) = env_path("OPENCODE_BROWSER_IMPORT_ROOT") {
+    if let Some(root) = env_path("NINECODE_BROWSER_IMPORT_ROOT") {
         return PlatformDirs {
             home: Some(root.clone()),
             local_app_data: Some(root.clone()),
@@ -302,7 +302,7 @@ pub fn invalidate_cache(app: &App) {
 /// Non-blocking UI-thread read for `Browser:ExtList` and `Browser:ExtActions` inside `render()`.
 ///
 /// Security invariant: this cache is strictly for Settings/toolbar display and non-blocking spec
-/// preparation. The real integrity gate always runs inside `opencode-browser-engine` before every
+/// preparation. The real integrity gate always runs inside `ninecode-browser-engine` before every
 /// `Extensions.loadUnpacked` (both startup in `extensions/integrity.rs` and runtime reload in
 /// `extensions/mod.rs::reload_extension`), which independently re-hashes every file against the
 /// approved SHA-256 and reports `EngineMsg::ExtensionIntegrityFailed` on mismatch.
@@ -543,7 +543,7 @@ pub fn poll(app: &mut App, mut engine_ready: bool) -> bool {
 }
 
 /// Syncs app notification settings to the browser engine and delivers extension OS notifications
-/// (`chrome.notifications`, `extension-api/notifications.ts:18-92`) via `opencode-feature-notifications`.
+/// (`chrome.notifications`, `extension-api/notifications.ts:18-92`) via `ninecode-feature-notifications`.
 fn poll_extension_notifications(app: &mut App, engine_ready: bool) {
     let allowed = crate::notifications::extension_notifications_allowed(app);
     if rune::Tracked::untracked(&app.workspace_panes.browser).host.extension_notifications_enabled() != Some(allowed) {
@@ -576,7 +576,7 @@ fn poll_extension_notifications(app: &mut App, engine_ready: bool) {
                 let title = if ext_id.starts_with("page:") {
                     ext_name
                 } else {
-                    opencode_i18n::t!("rune.browser.extension.notification.title", name = ext_name).to_string()
+                    ninecode_i18n::t!("rune.browser.extension.notification.title", name = ext_name).to_string()
                 };
                 if !crate::notifications::post_extension(app, &os_id, &title, &body, &ext_id, &notif_id) {
                     app.workspace_panes.browser.host.send_extension_notification_event(ext_id, notif_id, false, false);

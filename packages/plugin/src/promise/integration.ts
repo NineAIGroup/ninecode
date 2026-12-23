@@ -1,8 +1,8 @@
-import type { ConnectionInfo } from "@opencode/client"
-import type { IntegrationApi } from "@opencode/client/promise/api"
-import { Connection } from "@opencode/schema/connection"
-import { Credential } from "@opencode/schema/credential"
-import { Form } from "@opencode/schema/form"
+import type { ConnectionInfo } from "@ninecode/client"
+import type { IntegrationApi } from "@ninecode/client/promise/api"
+import { Connection } from "@ninecode/schema/connection"
+import { Credential } from "@ninecode/schema/credential"
+import { Form } from "@ninecode/schema/form"
 import type { Transform } from "./registration.js"
 
 type IntegrationRef = { id: string; name: string }

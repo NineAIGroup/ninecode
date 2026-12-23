@@ -1,6 +1,6 @@
 //! Memoized and unmemoized row builders for assistant text parts (`RowContent::TurnText`).
 
-use opencode_kit::model::{self, Message, Part, Transcript};
+use ninecode_kit::model::{self, Message, Part, Transcript};
 use rune::{El, col};
 
 use super::RowShell;
@@ -91,7 +91,7 @@ impl RowSpec {
         let (message, prompt) = (t.messages[mi].id(), prompt_dir(t, mi));
         let stream_key = super::stream_key::for_text_part(s, &t.session, message, part, &self.key, shown_body.len(), full_len, streaming, proof);
         let facts = reply_facts(shown_body, stream_key.map(|k| k.epoch));
-        let media_skip = if !streaming && s.transcript_media() && ((body_scan.is_none_or(|sc| sc.has(FLAG_TICK)) && opencode_kit::path::mentions_inline_media(shown_body)) || s.reply_index(&t.session).is_some_and(|i| i.contains(message)))
+        let media_skip = if !streaming && s.transcript_media() && ((body_scan.is_none_or(|sc| sc.has(FLAG_TICK)) && ninecode_kit::path::mentions_inline_media(shown_body)) || s.reply_index(&t.session).is_some_and(|i| i.contains(message)))
             && crate::media::Config::read(true, s.knobs()).dedupe == crate::media::Dedupe::Tools {
             crate::media::turn::turn_tool_media(&t.messages[crate::media::turn::turn_range(t, mi)], s.timeline_detail())
         } else { Vec::new() };

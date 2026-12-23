@@ -4,45 +4,45 @@ set -euo pipefail
 bin=$(realpath "${1:?usage: package-linux.sh binary output-directory}")
 mkdir -p "${2:?missing output directory}"
 out=$(realpath "$2")
-version=${OPENCODE_RUNE_VERSION:?}
-expected="opencode-rune $version (${OPENCODE_RUNE_BUILD_CHANNEL:?})"
+version=${NINECODE_RUNE_VERSION:?}
+expected="ninecode-rune $version (${NINECODE_RUNE_BUILD_CHANNEL:?})"
 [[ $("$bin" --version) == "$expected" ]] || { echo "Expected $expected" >&2; exit 1; }
 
-# Match official OpenCode channel identities, icons, and window classes
+# Match official NineCode channel identities, icons, and window classes
 # (packages/desktop/src/main/identity.ts; apps/desktop/src/workspace/lifecycle/launch/boot.rs).
-case $OPENCODE_RUNE_BUILD_CHANNEL in
+case $NINECODE_RUNE_BUILD_CHANNEL in
   stable)
-    app_name=${OPENCODE_RUNE_APP_NAME:-OpenCode}
-    wm_class=${OPENCODE_RUNE_BUNDLE_ID:-ai.opencode.desktop}
+    app_name=${NINECODE_RUNE_APP_NAME:-NineCode}
+    wm_class=${NINECODE_RUNE_BUNDLE_ID:-ai.ninecode.desktop}
     icon_assets=$(dirname "$0")/../assets/icon-prod
-    slug=opencode
-    deb_replaces=$'Replaces: opencode\n'
-    compat_relaunch_dir=opt/OpenCode
-    compat_relaunch_link=opt/OpenCode/ai.opencode
+    slug=ninecode
+    deb_replaces=$'Replaces: ninecode\n'
+    compat_relaunch_dir=opt/NineCode
+    compat_relaunch_link=opt/NineCode/ai.ninecode
     ;;
   dev)
-    app_name=${OPENCODE_RUNE_APP_NAME:-OpenCode Dev}
-    wm_class=${OPENCODE_RUNE_BUNDLE_ID:-ai.opencode.desktop.dev}
+    app_name=${NINECODE_RUNE_APP_NAME:-NineCode Dev}
+    wm_class=${NINECODE_RUNE_BUNDLE_ID:-ai.ninecode.desktop.dev}
     icon_assets=$(dirname "$0")/../assets/icon-dev
-    slug=opencode-dev
-    deb_replaces=$'Replaces: opencode-dev\n'
-    compat_relaunch_dir="opt/OpenCode Dev"
-    compat_relaunch_link="opt/OpenCode Dev/ai.opencode.desktop.dev"
+    slug=ninecode-dev
+    deb_replaces=$'Replaces: ninecode-dev\n'
+    compat_relaunch_dir="opt/NineCode Dev"
+    compat_relaunch_link="opt/NineCode Dev/ai.ninecode.desktop.dev"
     ;;
   beta)
-    app_name=${OPENCODE_RUNE_APP_NAME:-OpenCode (Rune) Beta}
-    wm_class=${OPENCODE_RUNE_BUNDLE_ID:-opencode-rune}
+    app_name=${NINECODE_RUNE_APP_NAME:-NineCode (Rune) Beta}
+    wm_class=${NINECODE_RUNE_BUNDLE_ID:-ninecode-rune}
     icon_assets=$(dirname "$0")/../assets/icon
-    slug=opencode-rune
+    slug=ninecode-rune
     deb_replaces=
     compat_relaunch_dir=
     compat_relaunch_link=
     ;;
   *)
-    app_name=${OPENCODE_RUNE_APP_NAME:-OpenCode Dev}
-    wm_class=${OPENCODE_RUNE_BUNDLE_ID:-ai.opencode.desktop.local}
+    app_name=${NINECODE_RUNE_APP_NAME:-NineCode Dev}
+    wm_class=${NINECODE_RUNE_BUNDLE_ID:-ai.ninecode.desktop.local}
     icon_assets=$(dirname "$0")/../assets/icon-dev
-    slug=opencode-dev-local
+    slug=ninecode-dev-local
     deb_replaces=
     compat_relaunch_dir=
     compat_relaunch_link=
@@ -55,7 +55,7 @@ case $machine in
   aarch64) arch=arm64 deb_arch=arm64 runtime_asset_id=326011362 runtime_sha=00cbdfcf917cc6c0ff6d3347d59e0ca1f7f45a6df1a428a0d6d8a78664d87444 ;;
   *) echo "Unsupported machine: $machine" >&2; exit 1 ;;
 esac
-stem="$out/OpenCode-Rune-$version-linux-$arch"
+stem="$out/NineCode-Rune-$version-linux-$arch"
 work=$(mktemp -d "$out/.package.XXXXXXXX")
 trap 'rm -rf "$work"' EXIT
 script_dir=$(cd "$(dirname "$0")" && pwd)
@@ -69,21 +69,21 @@ desktop=share/applications/$wm_class.desktop
 doc=share/doc/$slug
 # The app's own URL scheme, as the binary has it (`win_install::Product::from_build`): the one
 # the build was given, else the channel's. The desktop file claims it, so `xdg-open` and a
-# browser hand its links to the app (the OpenCode Console's return after a sign-in is one);
+# browser hand its links to the app (the NineCode Console's return after a sign-in is one);
 # a running app gets them from the new process (`rune::single_instance`).
-scheme=${OPENCODE_RUNE_URL_SCHEME:-}
+scheme=${NINECODE_RUNE_URL_SCHEME:-}
 if [[ -z $scheme ]]; then
-  case $OPENCODE_RUNE_BUILD_CHANNEL in
-    stable|dev) scheme=opencode ;;
-    beta) scheme=opencode-rune-beta ;;
-    *) scheme=opencode-local ;;
+  case $NINECODE_RUNE_BUILD_CHANNEL in
+    stable|dev) scheme=ninecode ;;
+    beta) scheme=ninecode-rune-beta ;;
+    *) scheme=ninecode-local ;;
   esac
 fi
 scheme=${scheme,,}
 install -Dm755 "$bin" "$root/usr/bin/$slug"
 # Strip the executable, removing ~45 MB of .symtab/.strtab while keeping .eh_frame for panic
-# unwinding. RPM disables __strip globally so bundled opencode-cli's EOF Bun payload stays intact.
-if [ "${OPENCODE_RUNE_KEEP_SYMBOLS:-0}" != "1" ]; then
+# unwinding. RPM disables __strip globally so bundled ninecode-cli's EOF Bun payload stays intact.
+if [ "${NINECODE_RUNE_KEEP_SYMBOLS:-0}" != "1" ]; then
   if command -v strip >/dev/null 2>&1; then
     strip --strip-unneeded "$root/usr/bin/$slug"
     "$root/usr/bin/$slug" --unwind-check >/dev/null
@@ -95,7 +95,7 @@ check_elf_glibc() {
   local elf=$1
   local max_glibc=$2
   command -v readelf >/dev/null 2>&1 || {
-    echo "package-linux: readelf not found (install binutils) while OPENCODE_RUNE_MAX_GLIBC=$max_glibc is set" >&2
+    echo "package-linux: readelf not found (install binutils) while NINECODE_RUNE_MAX_GLIBC=$max_glibc is set" >&2
     return 1
   }
   local elf_info
@@ -124,8 +124,8 @@ check_elf_glibc() {
   echo "package-linux: $elf glibc ok (max GLIBC_${max_found:-none} <= GLIBC_$max_glibc, no libstdc++.so.6)" >&2
 }
 
-if [ -n "${OPENCODE_RUNE_MAX_GLIBC:-}" ]; then
-  check_elf_glibc "$root/usr/bin/$slug" "$OPENCODE_RUNE_MAX_GLIBC"
+if [ -n "${NINECODE_RUNE_MAX_GLIBC:-}" ]; then
+  check_elf_glibc "$root/usr/bin/$slug" "$NINECODE_RUNE_MAX_GLIBC"
 fi
 office_out=$("$root/usr/bin/$slug" --office-check 2>&1) || {
   echo "package-linux: staged --office-check failed: $office_out" >&2
@@ -133,19 +133,19 @@ office_out=$("$root/usr/bin/$slug" --office-check 2>&1) || {
 }
 echo "package-linux: $office_out" >&2
 cli_rpm_files=""
-if [ "${OPENCODE_RUNE_BUNDLE_CLI:-1}" != "0" ]; then
+if [ "${NINECODE_RUNE_BUNDLE_CLI:-1}" != "0" ]; then
   bash "$repo_root/scripts/guardrails/run-js.sh" "$repo_root/scripts/fetch-cli.mjs" \
-    --target "linux-$arch" --dest "$root/usr/share/$slug" --channel "$OPENCODE_RUNE_BUILD_CHANNEL"
-  if [ -f "$root/usr/share/$slug/opencode-cli" ]; then
-    chmod 0755 "$root/usr/share/$slug/opencode-cli"
-    if [ -n "${OPENCODE_RUNE_MAX_GLIBC:-}" ]; then
-      check_elf_glibc "$root/usr/share/$slug/opencode-cli" "$OPENCODE_RUNE_MAX_GLIBC"
+    --target "linux-$arch" --dest "$root/usr/share/$slug" --channel "$NINECODE_RUNE_BUILD_CHANNEL"
+  if [ -f "$root/usr/share/$slug/ninecode-cli" ]; then
+    chmod 0755 "$root/usr/share/$slug/ninecode-cli"
+    if [ -n "${NINECODE_RUNE_MAX_GLIBC:-}" ]; then
+      check_elf_glibc "$root/usr/share/$slug/ninecode-cli" "$NINECODE_RUNE_MAX_GLIBC"
     fi
   fi
-  if [ -f "$root/usr/share/$slug/opencode-cli.version" ]; then
-    chmod 0644 "$root/usr/share/$slug/opencode-cli.version"
+  if [ -f "$root/usr/share/$slug/ninecode-cli.version" ]; then
+    chmod 0644 "$root/usr/share/$slug/ninecode-cli.version"
   fi
-  cli_rpm_files=$'/usr/share/'$slug$'/opencode-cli\n/usr/share/'$slug$'/opencode-cli.version'
+  cli_rpm_files=$'/usr/share/'$slug$'/ninecode-cli\n/usr/share/'$slug$'/ninecode-cli.version'
 fi
 icon_rpm_files=""
 for size in 16 22 24 32 48 64 128 256; do
@@ -169,11 +169,11 @@ cat > "$root/usr/$apparmor_src" <<EOF
 abi <abi/4.0>,
 include <tunables/global>
 
-profile opencode-rune-browser-engine "@{HOME}/.local/state/co.anomaly.opencode/browser-engine/[0-9]*/OpenCode Browser Engine/opencode-browser-engine{,-helper}" flags=(unconfined) {
+profile ninecode-rune-browser-engine "@{HOME}/.local/state/co.anomaly.ninecode/browser-engine/[0-9]*/NineCode Browser Engine/ninecode-browser-engine{,-helper}" flags=(unconfined) {
   userns,
 
   # Site-specific additions and overrides. See local/README for details.
-  include if exists <local/opencode-rune-browser-engine>
+  include if exists <local/ninecode-rune-browser-engine>
 }
 EOF
 chmod 0644 "$root/usr/$apparmor_src"
@@ -192,13 +192,13 @@ Terminal=false
 MimeType=x-scheme-handler/$scheme;
 EOF
 chmod 0644 "$root/usr/$desktop"
-# Electron's stable launcher was `opencode-desktop.desktop`: pins that name it keep working. Hidden,
-# without the scheme, and without StartupWMClass so the menu shows one OpenCode, only the visible
+# Electron's stable launcher was `ninecode-desktop.desktop`: pins that name it keep working. Hidden,
+# without the scheme, and without StartupWMClass so the menu shows one NineCode, only the visible
 # file claims links, and desktops (notably GNOME <= 42) bind windows to `$desktop`.
-compat_desktop=share/applications/opencode-desktop.desktop
+compat_desktop=share/applications/ninecode-desktop.desktop
 compat_rpm_install=""
 compat_rpm_files=""
-if [[ $OPENCODE_RUNE_BUILD_CHANNEL == stable ]]; then
+if [[ $NINECODE_RUNE_BUILD_CHANNEL == stable ]]; then
   cat > "$root/usr/$compat_desktop" <<EOF
 [Desktop Entry]
 Type=Application
@@ -214,8 +214,8 @@ EOF
 fi
 if [[ -n $compat_relaunch_link ]]; then
   # Electron's DebUpdater/RpmUpdater calls electron.app.relaunch() after dpkg/rpm upgrades package
-  # `opencode` (`/opt/OpenCode/ai.opencode`) or `opencode-dev`
-  # (`/opt/OpenCode Dev/ai.opencode.desktop.dev`). Ship a relative compat symlink to
+  # `ninecode` (`/opt/NineCode/ai.ninecode`) or `ninecode-dev`
+  # (`/opt/NineCode Dev/ai.ninecode.desktop.dev`). Ship a relative compat symlink to
   # `/usr/bin/$slug` so relaunch succeeds instead of ENOENT; `/proc/self/exe` canonicalizes
   # through the symlink to `/usr/bin/$slug`, preserving Deb/Rpm install detection.
   install -d -m 0755 "$root/opt" "$root/$compat_relaunch_dir"
@@ -236,7 +236,7 @@ find "$root/usr" -type d -exec chmod 0755 {} +
 # REST API asset endpoint (curl's built-in --retry ignores non-standard status codes like HTTP 618).
 fetch_appimage_runtime() {
   local dest=$1
-  local cache_file=${OPENCODE_RUNE_APPIMAGE_RUNTIME:-"${XDG_CACHE_HOME:-$HOME/.cache}/opencode-rune/appimage-runtime/20251108/runtime-$machine"}
+  local cache_file=${NINECODE_RUNE_APPIMAGE_RUNTIME:-"${XDG_CACHE_HOME:-$HOME/.cache}/ninecode-rune/appimage-runtime/20251108/runtime-$machine"}
   if [[ -f "$cache_file" ]] && echo "$runtime_sha  $cache_file" | sha256sum --check --status 2>/dev/null; then
     cp "$cache_file" "$dest"
     return 0
@@ -255,7 +255,7 @@ fetch_appimage_runtime() {
       rm -f "$tmp" "$err_file"
       set +e
       http_info=$(curl --silent --show-error --location --max-time 60 \
-        --user-agent "opencode-rune-package-linux" "$@" \
+        --user-agent "ninecode-rune-package-linux" "$@" \
         --write-out '%{http_code} %{url_effective}' -o "$tmp" "$url" 2>"$err_file")
       rc=$?
       set -e
@@ -298,12 +298,12 @@ fetch_appimage_runtime() {
 
 fetch_appimage_runtime "$work/runtime"
 echo "$runtime_sha  $work/runtime" | sha256sum --check --status
-# Legacy opencode-rune AppImage zsync embed, opt-in via OPENCODE_RUNE_APPIMAGE_ZSYNC=1 so
-# unified opencode.ai/update builds do not embed anomalyco/opencode-rune GitHub Release zsync URLs.
+# Legacy ninecode-rune AppImage zsync embed, opt-in via NINECODE_RUNE_APPIMAGE_ZSYNC=1 so
+# unified ninecode.ai/update builds do not embed anomalyco/ninecode-rune GitHub Release zsync URLs.
 appimage_update_info=""
-if [[ $OPENCODE_RUNE_BUILD_CHANNEL == dev && ${OPENCODE_RUNE_APPIMAGE_ZSYNC:-0} == 1 ]]; then
+if [[ $NINECODE_RUNE_BUILD_CHANNEL == dev && ${NINECODE_RUNE_APPIMAGE_ZSYNC:-0} == 1 ]]; then
   command -v python3 >/dev/null 2>&1 || { echo "package-linux: python3 not found" >&2; exit 1; }
-  appimage_update_info="gh-releases-zsync|anomalyco|opencode-rune|latest|OpenCode-Rune-*-linux-$arch.AppImage.zsync"
+  appimage_update_info="gh-releases-zsync|anomalyco|ninecode-rune|latest|NineCode-Rune-*-linux-$arch.AppImage.zsync"
   python3 "$script_dir/make-zsync.py" embed-update-info "$work/runtime" "$appimage_update_info"
 fi
 mkdir "$work/AppDir"
@@ -318,7 +318,7 @@ ln -s "usr/$icon" "$work/AppDir/.DirIcon"
 ln -s "usr/$desktop" "$work/AppDir/$wm_class.desktop"
 # Pack startup files at the front of the SquashFS image (higher priority comes first in mksquashfs,
 # range -32768..32767, default 0) so the desktop ELF sits contiguously at the head of the image
-# ahead of the bundled opencode-cli at the tail.
+# ahead of the bundled ninecode-cli at the tail.
 {
   printf 'AppRun 32000\n'
   printf 'usr/bin/%s 31000\n' "$slug"
@@ -327,14 +327,14 @@ ln -s "usr/$desktop" "$work/AppDir/$wm_class.desktop"
   printf '.DirIcon 15000\n'
   printf '%s.png 15000\n' "$slug"
   printf 'usr/%s 10000\n' "$icon_dir"
-  if [[ -e "$work/AppDir/usr/share/$slug/opencode-cli.version" ]]; then
-    printf 'usr/share/%s/opencode-cli.version -31000\n' "$slug"
+  if [[ -e "$work/AppDir/usr/share/$slug/ninecode-cli.version" ]]; then
+    printf 'usr/share/%s/ninecode-cli.version -31000\n' "$slug"
   fi
-  if [[ -e "$work/AppDir/usr/share/$slug/opencode-cli" ]]; then
-    printf 'usr/share/%s/opencode-cli -32000\n' "$slug"
+  if [[ -e "$work/AppDir/usr/share/$slug/ninecode-cli" ]]; then
+    printf 'usr/share/%s/ninecode-cli -32000\n' "$slug"
   fi
 } > "$work/squashfs.sort"
-if [[ $OPENCODE_RUNE_BUILD_CHANNEL == stable ]]; then
+if [[ $NINECODE_RUNE_BUILD_CHANNEL == stable ]]; then
   zstd_level=19
   deb_xz_flags=(-Zxz)
 else
@@ -359,7 +359,7 @@ if [[ -n $appimage_update_info ]]; then
   python3 "$script_dir/make-zsync.py" verify "$stem.AppImage" "$stem.AppImage.zsync"
 fi
 
-# Deterministic .tar.zst preserving the $root/usr tree (bin/$slug, share/$slug/opencode-cli,
+# Deterministic .tar.zst preserving the $root/usr tree (bin/$slug, share/$slug/ninecode-cli,
 # share/applications/..., share/icons/hicolor/...) for unpacked installs and ocpatch-v1 binary
 # deltas. Uses strict POSIX ustar + zstd -19 (8 MiB window) matching crates/tar-zst.
 if command -v zstd >/dev/null 2>&1; then
@@ -371,11 +371,11 @@ if command -v zstd >/dev/null 2>&1; then
   for size in 16 22 24 32 48 64 128 256 512; do
     grep -Eq "^-rw-r--r-- 0/0 .* $icon_dir/${size}x${size}/apps/$slug\.png\$" <<< "$tar_listing"
   done
-  if [ "${OPENCODE_RUNE_BUNDLE_CLI:-1}" != "0" ] && [ -f "$root/usr/share/$slug/opencode-cli" ]; then
-    grep -Eq "^-rwxr-xr-x 0/0 .* share/$slug/opencode-cli\$" <<< "$tar_listing"
+  if [ "${NINECODE_RUNE_BUNDLE_CLI:-1}" != "0" ] && [ -f "$root/usr/share/$slug/ninecode-cli" ]; then
+    grep -Eq "^-rwxr-xr-x 0/0 .* share/$slug/ninecode-cli\$" <<< "$tar_listing"
   fi
-elif [ "${OPENCODE_LINUX_REQUIRE_ZST:-0}" = "1" ]; then
-  echo "package-linux: zstd not found; required because OPENCODE_LINUX_REQUIRE_ZST=1" >&2
+elif [ "${NINECODE_LINUX_REQUIRE_ZST:-0}" = "1" ]; then
+  echo "package-linux: zstd not found; required because NINECODE_LINUX_REQUIRE_ZST=1" >&2
   exit 1
 else
   echo "warning: zstd CLI not found; skipping $stem.tar.zst" >&2
@@ -385,9 +385,9 @@ fi
 pkg_version=${version/-/\~}
 pkg_version=${pkg_version//-/.}
 rpm_obsoletes=
-case $OPENCODE_RUNE_BUILD_CHANNEL in
-  stable) rpm_obsoletes=$'Obsoletes: opencode < '$pkg_version$'\n' ;;
-  dev) rpm_obsoletes=$'Obsoletes: opencode-dev < '$pkg_version$'\n' ;;
+case $NINECODE_RUNE_BUILD_CHANNEL in
+  stable) rpm_obsoletes=$'Obsoletes: ninecode < '$pkg_version$'\n' ;;
+  dev) rpm_obsoletes=$'Obsoletes: ninecode-dev < '$pkg_version$'\n' ;;
 esac
 mkdir -p "$work/rpm"
 cat > "$work/app.spec" <<EOF
@@ -420,9 +420,9 @@ $cli_rpm_files
 %post
 if command -v apparmor_status >/dev/null 2>&1 && apparmor_status --enabled >/dev/null 2>&1; then
   if command -v apparmor_parser >/dev/null 2>&1 && apparmor_parser --skip-kernel-load --debug /usr/$apparmor_src >/dev/null 2>&1; then
-    install -Dm644 /usr/$apparmor_src /etc/apparmor.d/opencode-rune-browser-engine || true
+    install -Dm644 /usr/$apparmor_src /etc/apparmor.d/ninecode-rune-browser-engine || true
     if ! { [ -x /usr/bin/ischroot ] && /usr/bin/ischroot; }; then
-      apparmor_parser --replace --write-cache --skip-read-cache /etc/apparmor.d/opencode-rune-browser-engine || true
+      apparmor_parser --replace --write-cache --skip-read-cache /etc/apparmor.d/ninecode-rune-browser-engine || true
     fi
   fi
 fi
@@ -447,30 +447,30 @@ if [ -d /usr/share/icons/hicolor ]; then
     gtk4-update-icon-cache -q -t -f /usr/share/icons/hicolor || true
   fi
 fi
-if [ "\$1" = "0" ] && [ -f /etc/apparmor.d/opencode-rune-browser-engine ] && [ ! -f /usr/share/opencode/apparmor-profile ] && [ ! -f /usr/share/opencode-dev/apparmor-profile ] && [ ! -f /usr/share/opencode-rune/apparmor-profile ]; then
+if [ "\$1" = "0" ] && [ -f /etc/apparmor.d/ninecode-rune-browser-engine ] && [ ! -f /usr/share/ninecode/apparmor-profile ] && [ ! -f /usr/share/ninecode-dev/apparmor-profile ] && [ ! -f /usr/share/ninecode-rune/apparmor-profile ]; then
   if command -v apparmor_parser >/dev/null 2>&1 && ! { [ -x /usr/bin/ischroot ] && /usr/bin/ischroot; }; then
-    apparmor_parser --remove /etc/apparmor.d/opencode-rune-browser-engine >/dev/null 2>&1 || true
+    apparmor_parser --remove /etc/apparmor.d/ninecode-rune-browser-engine >/dev/null 2>&1 || true
   fi
-  rm -f /etc/apparmor.d/opencode-rune-browser-engine
+  rm -f /etc/apparmor.d/ninecode-rune-browser-engine
 fi
 EOF
-# The same for an opencode-rune package from before the shared profile: its %postun removes the file.
-if [[ $OPENCODE_RUNE_BUILD_CHANNEL == stable || $OPENCODE_RUNE_BUILD_CHANNEL == dev ]]; then
+# The same for an ninecode-rune package from before the shared profile: its %postun removes the file.
+if [[ $NINECODE_RUNE_BUILD_CHANNEL == stable || $NINECODE_RUNE_BUILD_CHANNEL == dev ]]; then
   cat >> "$work/app.spec" <<EOF
 
-%triggerpostun -- opencode-rune
+%triggerpostun -- ninecode-rune
 if [ -f /usr/share/$slug/apparmor-profile ] && command -v apparmor_status >/dev/null 2>&1 && apparmor_status --enabled >/dev/null 2>&1; then
   if command -v apparmor_parser >/dev/null 2>&1 && apparmor_parser --skip-kernel-load --debug /usr/share/$slug/apparmor-profile >/dev/null 2>&1; then
-    install -Dm644 /usr/share/$slug/apparmor-profile /etc/apparmor.d/opencode-rune-browser-engine || true
+    install -Dm644 /usr/share/$slug/apparmor-profile /etc/apparmor.d/ninecode-rune-browser-engine || true
     if ! { [ -x /usr/bin/ischroot ] && /usr/bin/ischroot; }; then
-      apparmor_parser --replace --write-cache --skip-read-cache /etc/apparmor.d/opencode-rune-browser-engine || true
+      apparmor_parser --replace --write-cache --skip-read-cache /etc/apparmor.d/ninecode-rune-browser-engine || true
     fi
   fi
 fi
 exit 0
 EOF
 fi
-# Keep __strip a no-op: opencode-cli is a Bun single-file executable whose payload sits at EOF.
+# Keep __strip a no-op: ninecode-cli is a Bun single-file executable whose payload sits at EOF.
 # Use multi-threaded zstd level 19 payload (RPM 4.14+: Fedora 31+, RHEL 8+, openSUSE, Ubuntu 20.04+).
 rpmbuild -bb --define "_topdir $work/rpm" --define 'debug_package %{nil}' --define '__strip /bin/true' --define "_binary_payload w${zstd_level}T0.zstdio" "$work/app.spec"
 cp "$work/rpm/RPMS/$machine/"*.rpm "$stem.rpm"
@@ -479,7 +479,7 @@ rpm -qp --list "$stem.rpm" | grep -Fx "/usr/bin/$slug"
 for size in 16 22 24 32 48 64 128 256 512; do
   rpm -qp --list "$stem.rpm" | grep -Fx "/usr/$icon_dir/${size}x${size}/apps/$slug.png"
 done
-if [[ $OPENCODE_RUNE_BUILD_CHANNEL == stable ]]; then
+if [[ $NINECODE_RUNE_BUILD_CHANNEL == stable ]]; then
   rpm -qp --list "$stem.rpm" | grep -Fx "/usr/$compat_desktop"
 fi
 if [[ -n $compat_relaunch_link ]]; then
@@ -491,18 +491,18 @@ cat > "$root/DEBIAN/control" <<EOF
 Package: $slug
 Version: $pkg_version
 Architecture: $deb_arch
-Maintainer: Anomaly <support@opencode.ai>
+Maintainer: Anomaly <support@ninecode.ai>
 ${deb_replaces}Depends: libc6, libgcc-s1, libstdc++6, libasound2t64 | libasound2, libfontconfig1, libxkbcommon0, libwayland-client0, libx11-6, libnss3, libnspr4, libatk1.0-0t64 | libatk1.0-0, libatk-bridge2.0-0t64 | libatk-bridge2.0-0, libcups2t64 | libcups2, libdrm2, libdbus-1-3, libxcomposite1, libxdamage1, libxfixes3, libxrandr2, libgbm1, libpango-1.0-0, libcairo2
 Description: $app_name native desktop client
 EOF
 cat > "$root/DEBIAN/postinst" <<'EOF'
 #!/bin/sh
 set -e
-# `triggered` (stable/dev, see DEBIAN/triggers) puts the profile back after an older opencode-rune's
+# `triggered` (stable/dev, see DEBIAN/triggers) puts the profile back after an older ninecode-rune's
 # postrm removed the shared /etc file.
 if [ "${1:-}" = "configure" ] || [ "${1:-}" = "triggered" ]; then
   SRC=/usr/share/@SLUG@/apparmor-profile
-  DST=/etc/apparmor.d/opencode-rune-browser-engine
+  DST=/etc/apparmor.d/ninecode-rune-browser-engine
   if [ -f "$SRC" ] && command -v apparmor_status >/dev/null 2>&1 && apparmor_status --enabled >/dev/null 2>&1; then
     if command -v apparmor_parser >/dev/null 2>&1 && apparmor_parser --skip-kernel-load --debug "$SRC" >/dev/null 2>&1; then
       install -Dm644 "$SRC" "$DST"
@@ -525,18 +525,18 @@ if [ "${1:-}" = "configure" ]; then
   fi
 fi
 EOF
-# An opencode-rune from before the two shared the profile removes it in its postrm; this package is
+# An ninecode-rune from before the two shared the profile removes it in its postrm; this package is
 # told of that change in its folder and restores the file.
-if [[ $OPENCODE_RUNE_BUILD_CHANNEL == stable || $OPENCODE_RUNE_BUILD_CHANNEL == dev ]]; then
-  echo "interest-noawait /usr/share/opencode-rune" > "$root/DEBIAN/triggers"
+if [[ $NINECODE_RUNE_BUILD_CHANNEL == stable || $NINECODE_RUNE_BUILD_CHANNEL == dev ]]; then
+  echo "interest-noawait /usr/share/ninecode-rune" > "$root/DEBIAN/triggers"
   chmod 0644 "$root/DEBIAN/triggers"
 fi
 cat > "$root/DEBIAN/postrm" <<'EOF'
 #!/bin/sh
 set -e
 if [ "${1:-}" = "remove" ] || [ "${1:-}" = "purge" ]; then
-  DST=/etc/apparmor.d/opencode-rune-browser-engine
-  if [ -f "$DST" ] && [ ! -f /usr/share/opencode/apparmor-profile ] && [ ! -f /usr/share/opencode-dev/apparmor-profile ] && [ ! -f /usr/share/opencode-rune/apparmor-profile ]; then
+  DST=/etc/apparmor.d/ninecode-rune-browser-engine
+  if [ -f "$DST" ] && [ ! -f /usr/share/ninecode/apparmor-profile ] && [ ! -f /usr/share/ninecode-dev/apparmor-profile ] && [ ! -f /usr/share/ninecode-rune/apparmor-profile ]; then
     if command -v apparmor_parser >/dev/null 2>&1 && ! { [ -x /usr/bin/ischroot ] && /usr/bin/ischroot; }; then
       apparmor_parser --remove "$DST" >/dev/null 2>&1 || true
     fi
@@ -579,7 +579,7 @@ grep -Fxq "MimeType=x-scheme-handler/$scheme;" "$work/installed/usr/$desktop"
 for size in 16 22 24 32 48 64 128 256 512; do
   [[ -f "$work/installed/usr/$icon_dir/${size}x${size}/apps/$slug.png" ]]
 done
-if [[ $OPENCODE_RUNE_BUILD_CHANNEL == stable ]]; then
+if [[ $NINECODE_RUNE_BUILD_CHANNEL == stable ]]; then
   grep -Fxq "NoDisplay=true" "$work/installed/usr/$compat_desktop"
   if grep -q "^MimeType=" "$work/installed/usr/$compat_desktop"; then echo "The hidden desktop file must not claim the scheme" >&2; exit 1; fi
   if grep -q "^StartupWMClass=" "$work/installed/usr/$compat_desktop"; then echo "The hidden desktop file must not claim StartupWMClass" >&2; exit 1; fi

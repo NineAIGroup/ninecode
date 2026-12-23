@@ -1,12 +1,12 @@
-//! Desktop host adapter for `opencode-feature-history::message_nav` (`features/history`) and
+//! Desktop host adapter for `ninecode-feature-history::message_nav` (`features/history`) and
 //! kernel feature registration for `HistoryFeature`.
 
-pub use opencode_feature_history::message_nav::*;
+pub use ninecode_feature_history::message_nav::*;
 
 use std::rc::Rc;
 
-use opencode_kernel::{CommandEntry, Feature, KernelBuilder, OverlayRegistration, Slot};
-use opencode_kit::model::Transcript;
+use ninecode_kernel::{CommandEntry, Feature, KernelBuilder, OverlayRegistration, Slot};
+use ninecode_kit::model::Transcript;
 use rune::{KeyEvent, LiveRegion, Tx};
 use session_view::timeline::Projection;
 
@@ -59,7 +59,7 @@ impl MessageNavHost for App {
     }
 
     fn session_revert(&self, session: &str) -> Option<&str> {
-        self.session(session).and_then(opencode_kit::model::SessionInfo::revert)
+        self.session(session).and_then(ninecode_kit::model::SessionInfo::revert)
     }
 
     fn timeline_at_end(&self, session: &str) -> bool {
@@ -84,7 +84,7 @@ impl MessageNavHost for App {
         App::read_toward_place(self, session, tx);
     }
 
-    fn active_server(&self) -> opencode_kit::servers::ServerKey {
+    fn active_server(&self) -> ninecode_kit::servers::ServerKey {
         crate::servers::runtime::active(self).clone()
     }
 
@@ -94,7 +94,7 @@ impl MessageNavHost for App {
         let expected_server = request.server.clone();
         let expected_base = server.base.clone();
         let deliver = self.deliverer();
-        opencode_kit::async_task::spawn_async("jump-history", async move {
+        ninecode_kit::async_task::spawn_async("jump-history", async move {
             let reply = jump::fetch_history(&server, &request).await;
             deliver(Box::new(move |s: &mut App, tx: &mut Tx| {
                 let same_source = matches!(&*s.source, Source::Live { server, .. } if server.base == expected_base);
@@ -175,13 +175,13 @@ impl Feature<App> for HistoryFeature {
         builder.add_command(
             CommandEntry::<App>::from_key(
                 "session.undo",
-                opencode_i18n::key!("command.session.undo"),
+                ninecode_i18n::key!("command.session.undo"),
                 crate::commands::order::UNDO,
                 |s, tx| {
                     s.undo_last(tx);
                 },
             )
-            .describe(opencode_i18n::key!("command.session.undo.description"))
+            .describe(ninecode_i18n::key!("command.session.undo.description"))
             .slash("undo")
             .section("session")
             .when(App::can_undo_session),
@@ -189,13 +189,13 @@ impl Feature<App> for HistoryFeature {
         builder.add_command(
             CommandEntry::<App>::from_key(
                 "session.redo",
-                opencode_i18n::key!("command.session.redo"),
+                ninecode_i18n::key!("command.session.redo"),
                 crate::commands::order::REDO,
                 |s, tx| {
                     s.redo_revert(tx);
                 },
             )
-            .describe(opencode_i18n::key!("command.session.redo.description"))
+            .describe(ninecode_i18n::key!("command.session.redo.description"))
             .slash("redo")
             .section("session")
             .when(App::can_redo_session),
@@ -203,13 +203,13 @@ impl Feature<App> for HistoryFeature {
         builder.add_command(
             CommandEntry::<App>::from_key(
                 "session.fork",
-                opencode_i18n::key!("command.session.fork"),
+                ninecode_i18n::key!("command.session.fork"),
                 crate::commands::order::FORK,
                 |s, tx| {
                     s.open_fork_dialog(tx);
                 },
             )
-            .describe(opencode_i18n::key!("command.session.fork.description"))
+            .describe(ninecode_i18n::key!("command.session.fork.description"))
             .slash("fork")
             .section("session")
             .when(App::can_fork_session),
@@ -218,13 +218,13 @@ impl Feature<App> for HistoryFeature {
         builder.add_command(
             CommandEntry::<App>::from_key(
                 "session.jumpToMessage",
-                opencode_i18n::key!("dialog.jump.title"),
+                ninecode_i18n::key!("dialog.jump.title"),
                 crate::commands::order::SESSION_JUMP_TO_MESSAGE,
                 |s, tx| {
                     s.open_jump_dialog(tx);
                 },
             )
-            .describe(opencode_i18n::key!("command.session.jumpToMessage.description"))
+            .describe(ninecode_i18n::key!("command.session.jumpToMessage.description"))
             .bind_id(Bind::JumpToMessage.id())
             .when(|s| s.active_session_id().is_some()),
         );
@@ -232,22 +232,22 @@ impl Feature<App> for HistoryFeature {
         builder.add_command(
             CommandEntry::<App>::from_key(
                 "message.previous",
-                opencode_i18n::key!("command.message.previous"),
+                ninecode_i18n::key!("command.message.previous"),
                 crate::commands::order::MESSAGE_PREVIOUS,
                 |s, tx| s.navigate_message(-1, tx),
             )
-            .describe(opencode_i18n::key!("command.message.previous.description"))
+            .describe(ninecode_i18n::key!("command.message.previous.description"))
             .bind_id(Bind::MessagePrev.id())
             .when(|s| s.active_session_id().is_some()),
         );
         builder.add_command(
             CommandEntry::<App>::from_key(
                 "message.next",
-                opencode_i18n::key!("command.message.next"),
+                ninecode_i18n::key!("command.message.next"),
                 crate::commands::order::MESSAGE_NEXT,
                 |s, tx| s.navigate_message(1, tx),
             )
-            .describe(opencode_i18n::key!("command.message.next.description"))
+            .describe(ninecode_i18n::key!("command.message.next.description"))
             .bind_id(Bind::MessageNext.id())
             .when(|s| s.active_session_id().is_some()),
         );

@@ -3,11 +3,11 @@
 use std::hash::{Hash, Hasher};
 use std::rc::Rc;
 
-use opencode_kit::model::{SessionInfo, Transcript};
-use opencode_plugin_runtime::i18n::number as format_number;
-use opencode_plugin_runtime::ui_nodes::ring_icons;
-use opencode_plugin_spec::{NumberFormat, NumberNotation, NumberStyle};
-use opencode_ui::odometer::odometer_end;
+use ninecode_kit::model::{SessionInfo, Transcript};
+use ninecode_plugin_runtime::i18n::number as format_number;
+use ninecode_plugin_runtime::ui_nodes::ring_icons;
+use ninecode_plugin_spec::{NumberFormat, NumberNotation, NumberStyle};
+use ninecode_ui::odometer::odometer_end;
 use rune::{Align, El, Side, TextStyle, Tx, el, icon, row, text};
 
 use crate::App;
@@ -114,7 +114,7 @@ fn context_usage(s: &App, info: &SessionInfo, t: Option<&Transcript>) -> Context
     };
 
     // Spend anywhere in the family shows the cost, even on a free model; an unknown model too,
-    // except OpenCode Go at zero spend (`indicator.tsx`).
+    // except NineCode Go at zero spend (`indicator.tsx`).
     let session_model = info.model.as_deref().filter(|m| !m.id.is_empty());
     let (provider, model) = match session_model {
         Some(m) => (Some(m.provider.as_str()), Some(m.id.as_str())),
@@ -123,7 +123,7 @@ fn context_usage(s: &App, info: &SessionInfo, t: Option<&Transcript>) -> Context
     let cost = s.session_cost_untracked(&info.id);
     let show_cost = if cost > 0.0 {
         true
-    } else if provider == Some("opencode-go") {
+    } else if provider == Some("ninecode-go") {
         false
     } else if let Some(model_id) = model.filter(|m| !m.is_empty()) {
         let prov = provider.unwrap_or("");
@@ -156,7 +156,7 @@ pub(super) fn context_button(
 
     let snap = precomputed.unwrap_or_else(|| context_snapshot(s, sid, t));
     let (usage, popover_open) = (snap.usage?, snap.open);
-    let lang = opencode_i18n::locale().id();
+    let lang = ninecode_i18n::locale().id();
     let open = compact && popover_open;
     let (mut key_buf, mut key_owned) = ([0u8; 160], String::new());
     let region_key = if scope.is_empty() {
@@ -350,7 +350,7 @@ fn toggle_context_popover(app: &mut App, anchor: &str, tx: &mut Tx) {
 }
 
 /// Compact 16 px `ProgressCircle` (`view: 14`, `stroke: 1.5`, `pal.q.layer4` track + `pal.icon`
-/// arc), sharing `opencode_plugin_runtime::ui_nodes::ring_icons`'s ephemeral icon cache.
+/// arc), sharing `ninecode_plugin_runtime::ui_nodes::ring_icons`'s ephemeral icon cache.
 fn compact_progress_circle(p: &Pal, percent: u32) -> El {
     let (track, arc) = ring_icons(RING_VIEW, RING_STROKE, percent.min(100));
     let place = |e: El| e.pin(Some(0.0), Some(0.0), None, None);

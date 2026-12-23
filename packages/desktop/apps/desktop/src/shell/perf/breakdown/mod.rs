@@ -55,7 +55,7 @@ use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 use std::sync::Arc;
 
-use opencode_kit::model::{
+use ninecode_kit::model::{
     Attachment, Inbox, ModelRef, Notice, NoticeKind, Project, SessionCold, SessionInfo,
     SessionRare,
 };
@@ -99,9 +99,9 @@ pub(super) fn collect(app: &App, now: Instant, has_rune_rewind: bool) -> Breakdo
         .saturating_add(Tracked::untracked(&app.sidebar_inbox.branches).estimated_bytes(&mut seen_bytes))
         .saturating_add(srv.parked_branches);
     push("app.inbox", inbox_bytes);
-    push("app.model.interners", opencode_kit::model::interner_table_bytes());
-    push("app.model.user_files", opencode_kit::model::user_files_bytes(&mut seen_bytes));
-    push("app.kit.stores", opencode_kit::stores_estimated_bytes());
+    push("app.model.interners", ninecode_kit::model::interner_table_bytes());
+    push("app.model.user_files", ninecode_kit::model::user_files_bytes(&mut seen_bytes));
+    push("app.kit.stores", ninecode_kit::stores_estimated_bytes());
     push("app.net_trust", net_trust::estimated_bytes());
     push("app.servers.search", srv.search);
     push("app.servers.inboxes", srv.inboxes);
@@ -164,9 +164,9 @@ pub(super) fn collect(app: &App, now: Instant, has_rune_rewind: bool) -> Breakdo
     push("app.storage.cache", storage_cache);
     push("native.storage.sqlite", storage_sqlite);
     push("app.terminal", crate::terminal::split::estimated_bytes(app));
-    push("app.ui.terminal_fonts", opencode_ui::terminal_font::interned_bytes());
-    push("app.ui.themes", opencode_ui::themes::estimated_bytes());
-    push("app.i18n", opencode_i18n::estimated_bytes());
+    push("app.ui.terminal_fonts", ninecode_ui::terminal_font::interned_bytes());
+    push("app.ui.themes", ninecode_ui::themes::estimated_bytes());
+    push("app.i18n", ninecode_i18n::estimated_bytes());
     push("app.project_icons", Tracked::untracked(&app.appearance_state.icons).estimated_bytes(&mut seen_bytes));
     push("app.diagrams", Tracked::untracked(&app.timeline_fx.diagram).estimated_bytes());
     push("app.turn_diffs", Tracked::untracked(&app.turn_diffs).estimated_bytes());
@@ -331,7 +331,7 @@ fn shrink_vm_cache<K: Eq + std::hash::Hash, V>(map: &mut HashMap<K, V>) {
 /// Returns the `app.plugins.*` rows in their stable export order.
 fn collect_plugins(app: &App, seen_bytes: &mut HashSet<usize>) -> [(&'static str, usize); 15] {
     use crate::plugin_host::ui::panel_cache::{AnswerEntry, AnswerKey, Listed, ListedKey, ListedKeyRef};
-    use opencode_plugin_spec::PanelTab;
+    use ninecode_plugin_spec::PanelTab;
 
     let plugins = Tracked::untracked(&app.plugins);
     let mut seen_halves: HashSet<usize> = HashSet::new();
@@ -529,7 +529,7 @@ fn collect_plugins(app: &App, seen_bytes: &mut HashSet<usize>) -> [(&'static str
         .saturating_add(crate::plugin_host::native::tree::estimated_bytes(app))
         .saturating_add(crate::plugin_host::native::sidebar::estimated_bytes(app))
         .saturating_add(crate::plugin_host::runtime::boot::watch::estimated_bytes(app))
-        .saturating_add(opencode_plugin_runtime::contracts::registries_estimated_bytes(seen_bytes, data_bytes));
+        .saturating_add(ninecode_plugin_runtime::contracts::registries_estimated_bytes(seen_bytes, data_bytes));
     let mut plugin_images = 0usize;
     if let Ok(images) = plugins.shared.images.try_borrow() {
         host_caches = host_caches.saturating_add(images.estimated_bytes(seen_bytes));
@@ -549,9 +549,9 @@ fn collect_plugins(app: &App, seen_bytes: &mut HashSet<usize>) -> [(&'static str
         ("app.plugins.images", plugin_images),
         ("app.plugins.completions", completions),
         ("app.plugins.dormant", plugins.dormant.estimated_bytes()),
-        ("app.plugins.console", opencode_plugin_runtime::console::estimated_bytes()),
+        ("app.plugins.console", ninecode_plugin_runtime::console::estimated_bytes()),
         ("app.plugins.compiled_chunks", compiled_chunks),
-        ("app.plugins.icon_pool", opencode_plugin_runtime::icons::estimated_bytes()),
+        ("app.plugins.icon_pool", ninecode_plugin_runtime::icons::estimated_bytes()),
         ("app.plugins.editors_and_events", editors_and_events),
         ("app.plugins.half_tables", half_tables),
     ]

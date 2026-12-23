@@ -1,28 +1,28 @@
 ---
 title: "Descripción general de la API"
-description: "Autentícate en la API de OpenCode Console con claves de API personales o claves de cuentas de servicio y delimita lo que puede hacer cada clave."
+description: "Autentícate en la API de NineCode Console con claves de API personales o claves de cuentas de servicio y delimita lo que puede hacer cada clave."
 ---
 
 La API de Console permite que tus scripts e integraciones llamen a modelos, exporten el uso y gestionen los miembros, las etiquetas, los roles y las invitaciones del espacio de trabajo. Cada solicitud se autentica con una clave de API.
 
 ```bash
-curl --fail-with-body "https://opencode.ai/inference/v1/models" \
+curl --fail-with-body "https://ninecode.ai/inference/v1/models" \
   --header "Authorization: Bearer oc_sk_..."
 ```
 
 | API                                                     | Endpoints                                         |
 | ------------------------------------------------------- | ------------------------------------------------- |
-| [Modelos](/console/api/models)                          | `https://opencode.ai/console/api/v1/models`       |
-| [Inferencia](/console/api/inference)                    | `https://opencode.ai/inference/...`               |
-| [Responses WebSocket](/console/api/responses-websocket) | OpenCode Models `wss://opencode.ai/inference/openai/v1/responses`<br />Go `wss://opencode.ai/inference/go/openai/v1/responses` |
+| [Modelos](/console/api/models)                          | `https://ninecode.ai/console/api/v1/models`       |
+| [Inferencia](/console/api/inference)                    | `https://ninecode.ai/inference/...`               |
+| [Responses WebSocket](/console/api/responses-websocket) | NineCode Models `wss://ninecode.ai/inference/openai/v1/responses`<br />Go `wss://ninecode.ai/inference/go/openai/v1/responses` |
 | [Imágenes](/console/api/images)                         | API nativas de cada proveedor                     |
 | [Videos](/console/api/videos)                           | API nativas de cada proveedor                     |
-| [Batch API](/console/api/batches)                       | `https://opencode.ai/inference/v1/batches`        |
-| [AI SDK](/console/api/ai-sdk)                           | `@opencode/ai-sdk-provider`                       |
-| [Proveedores](/console/api/providers)                   | `https://opencode.ai/inference/custom/...`        |
-| [Exportación de uso](/console/api/usage-export)         | `https://opencode.ai/console/api/v2/usage/export` |
-| [Políticas de presupuesto](/console/api/budget-policies) | `https://opencode.ai/console/api/v2/budget-policies` |
-| [Management API](/console/api/management)               | `https://opencode.ai/console/api/v2/...`          |
+| [Batch API](/console/api/batches)                       | `https://ninecode.ai/inference/v1/batches`        |
+| [AI SDK](/console/api/ai-sdk)                           | `@ninecode/ai-sdk-provider`                       |
+| [Proveedores](/console/api/providers)                   | `https://ninecode.ai/inference/custom/...`        |
+| [Exportación de uso](/console/api/usage-export)         | `https://ninecode.ai/console/api/v2/usage/export` |
+| [Políticas de presupuesto](/console/api/budget-policies) | `https://ninecode.ai/console/api/v2/budget-policies` |
+| [Management API](/console/api/management)               | `https://ninecode.ai/console/api/v2/...`          |
 
 ## Descubrimiento
 
@@ -30,9 +30,9 @@ Tres URL públicas describen la API, y ninguna necesita clave:
 
 | URL                                               | Qué devuelve                                                                                                              |
 | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `https://opencode.ai/console/api/v2`              | Un índice JSON de todos los endpoints a los que puede llegar una clave, con su `access` y su `conditional_access`, y los `links` del despliegue. |
-| `https://opencode.ai/console/api/v2/llms.txt`     | La referencia para agentes en Markdown, disponible también en `https://opencode.ai/console/llms.txt`.                     |
-| `https://opencode.ai/console/api/v2/openapi.json` | El documento OpenAPI 3.1.                                                                                                 |
+| `https://ninecode.ai/console/api/v2`              | Un índice JSON de todos los endpoints a los que puede llegar una clave, con su `access` y su `conditional_access`, y los `links` del despliegue. |
+| `https://ninecode.ai/console/api/v2/llms.txt`     | La referencia para agentes en Markdown, disponible también en `https://ninecode.ai/console/llms.txt`.                     |
+| `https://ninecode.ai/console/api/v2/openapi.json` | El documento OpenAPI 3.1.                                                                                                 |
 
 El índice y el documento OpenAPI indican lo que una clave debe tener para cada operación, como `access` en el índice y `x-required-access` en el documento. Un ámbito que una operación solo necesita en algunas solicitudes lleva `conditional_access` en el índice y `x-conditional-access` en el documento, ambos una lista de reglas `{ when, requires }`. Un valor de respuesta cuyo conjunto puede crecer, como el `code` de un error, es una cadena abierta con los valores de esta versión en `x-known-values`.
 

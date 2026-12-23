@@ -1,12 +1,12 @@
 //! Project avatars, color swatches, and custom icon selection.
 
-use opencode_i18n::t;
-use opencode_kit::model::Project;
-use opencode_kit::servers::ServerKey;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::Pal;
+use ninecode_i18n::t;
+use ninecode_kit::model::Project;
+use ninecode_kit::servers::ServerKey;
+use ninecode_ui::focus::FocusExt;
+use ninecode_ui::palette::Pal;
 use rune::{Color, El, TextStyle, Tx, col, el, icon, row, text};
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 use serde_json::{Value, json};
 
 use crate::host::SettingsHost;
@@ -104,7 +104,7 @@ pub(super) fn icon_button<H: SettingsHost + 'static>(s: &H, p: &Pal, x: &Project
         .radius(6.0)
         .focus_default(p)
         .hover_group_focus()
-        .hover_motion(opencode_ui::style::HOVER_FADE, opencode_ui::style::HOVER_FADE)
+        .hover_motion(ninecode_ui::style::HOVER_FADE, ninecode_ui::style::HOVER_FADE)
         .on_press(move |s: &mut H, tx: &mut Tx| {
             tx.instant();
             let server = s.active_server_key();
@@ -144,7 +144,7 @@ pub(super) fn colors<H: SettingsHost + 'static>(p: &Pal, x: &Project) -> El {
             .radius(6.0)
             .focus_default(p)
             .on_press(move |s: &mut H, tx: &mut Tx| pick_color(s, &id, i, selected, tx));
-        // Selection is a neutral ring and focus the shared outline, so the two stay apart (`project.css`, opencode#64909);
+        // Selection is a neutral ring and focus the shared outline, so the two stay apart (`project.css`, ninecode#64909);
         // unselected swatches fade in the `border-strong` double ring on hover over 120 ms (`project.css:341-346`).
         let swatch = if selected {
             ring(p.v2.border_inverse).into_iter().rev().fold(swatch, El::box_shadow)
@@ -153,7 +153,7 @@ pub(super) fn colors<H: SettingsHost + 'static>(p: &Pal, x: &Project) -> El {
                 el().key("hover-ring").pin(Some(0.0), Some(0.0), Some(0.0), Some(0.0)).radius(6.0).group_opacity(0.0, 1.0),
                 El::box_shadow,
             );
-            swatch.hover_group().hover_motion(opencode_ui::style::HOVER_FADE, opencode_ui::style::HOVER_FADE).child(hover_ring)
+            swatch.hover_group().hover_motion(ninecode_ui::style::HOVER_FADE, ninecode_ui::style::HOVER_FADE).child(hover_ring)
         };
         let swatch = swatch
             .child(tile(p, "", i, 20.0, 11.0))

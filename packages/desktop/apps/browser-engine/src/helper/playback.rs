@@ -81,7 +81,7 @@ pub(super) fn install(browser: Option<&Browser>, frame: Option<&Frame>, context:
     let (mut installer, mut exception) = (None, None);
     if ctx.eval(
         Some(&CefString::from(LISTEN)),
-        Some(&CefString::from("opencode-playback.js")),
+        Some(&CefString::from("ninecode-playback.js")),
         1,
         Some(&mut installer),
         Some(&mut exception),

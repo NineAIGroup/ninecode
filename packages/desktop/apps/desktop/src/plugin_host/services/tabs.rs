@@ -4,9 +4,9 @@
 use std::hash::{Hash, Hasher};
 use std::rc::Rc;
 
-use opencode_kit::servers::ServerKey;
-use opencode_plugin_runtime::bindings::{Encoded, TypedVal, services::tabs as binding};
-use opencode_plugin_spec as spec;
+use ninecode_kit::servers::ServerKey;
+use ninecode_plugin_runtime::bindings::{Encoded, TypedVal, services::tabs as binding};
+use ninecode_plugin_spec as spec;
 use rune::Tx;
 
 use super::session::server_id;

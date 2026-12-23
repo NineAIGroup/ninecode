@@ -1,15 +1,15 @@
-import { Config } from "@opencode/core/config"
-import { ConfigIdentityPlugin } from "@opencode/core/config/plugin/identity"
-import { ConfigProviderPlugin } from "@opencode/core/config/plugin/provider"
-import { Credential } from "@opencode/core/credential"
-import { Identity } from "@opencode/core/identity"
-import { Integration } from "@opencode/core/integration"
-import { Model } from "@opencode/core/model"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { LiteLLMPlugin } from "@opencode/core/plugin/provider/litellm"
-import { Provider } from "@opencode/core/provider"
-import { Document, Info } from "@opencode/schema/config"
+import { Config } from "@ninecode/core/config"
+import { ConfigIdentityPlugin } from "@ninecode/core/config/plugin/identity"
+import { ConfigProviderPlugin } from "@ninecode/core/config/plugin/provider"
+import { Credential } from "@ninecode/core/credential"
+import { Identity } from "@ninecode/core/identity"
+import { Integration } from "@ninecode/core/integration"
+import { Model } from "@ninecode/core/model"
+import { Plugin } from "@ninecode/core/plugin"
+import { PluginHost } from "@ninecode/core/plugin/host"
+import { LiteLLMPlugin } from "@ninecode/core/plugin/provider/litellm"
+import { Provider } from "@ninecode/core/provider"
+import { Document, Info } from "@ninecode/schema/config"
 import { describe, expect } from "bun:test"
 import { Clock, Effect, Schema } from "effect"
 import { TestClock } from "effect/testing"
@@ -160,7 +160,7 @@ const discoveredModel = (id: string) =>
     return yield* eventually(models.get(providerID, Model.ID.make(id)), (model) => model !== undefined)
   })
 
-// The browser: it follows the proxy's redirect back to OpenCode's loopback callback.
+// The browser: it follows the proxy's redirect back to NineCode's loopback callback.
 const signIn = Effect.gen(function* () {
   const integrations = yield* Integration.Service
   const attempt = yield* integrations.oauth.connect({ integrationID, methodID })
@@ -171,7 +171,7 @@ const signIn = Effect.gen(function* () {
   )
 })
 
-// Moves the stored sign-in to within the five minutes before expiry in which OpenCode renews it.
+// Moves the stored sign-in to within the five minutes before expiry in which NineCode renews it.
 const expireSoon = Effect.gen(function* () {
   const credentials = yield* Credential.Service
   const [stored] = yield* credentials.list(integrationID)
@@ -221,7 +221,7 @@ describe("LiteLLMPlugin", () => {
         expect(litellm.state.requests[0]?.path).toBe("/v1/model/info")
         expect(yield* providers.get(providerID)).toMatchObject({
           name: "LiteLLM",
-          package: "@opencode/ai/providers/openai-compatible",
+          package: "@ninecode/ai/providers/openai-compatible",
           activation: "enabled",
           settings: { baseURL: `${litellm.origin}/v1`, provider: "litellm" },
         })
@@ -278,7 +278,7 @@ describe("LiteLLMPlugin", () => {
         litellm.state.info = { error: { message: "key not allowed to access route" } }
         yield* configure({
           litellm: {
-            package: "@opencode/ai/providers/openai-compatible",
+            package: "@ninecode/ai/providers/openai-compatible",
             settings: { baseURL: litellm.origin, apiKey: "sk-key" },
             models: { "claude-sonnet": {} },
           },
@@ -486,7 +486,7 @@ describe("LiteLLMPlugin", () => {
         const credentials = yield* Credential.Service
         const integrations = yield* Integration.Service
         const plugin = yield* Plugin.Service
-        const identity = { issuer: "https://sso.corp.test", client_id: "opencode" }
+        const identity = { issuer: "https://sso.corp.test", client_id: "ninecode" }
         yield* config.setEntries([
           new Document({
             type: "document",

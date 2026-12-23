@@ -1,6 +1,6 @@
 import { createEffect, For } from "solid-js"
-import { Icon } from "@opencode/ui/icon"
-import { iconNames } from "@opencode/ui/icons/catalog"
+import { Icon } from "@ninecode/ui/icon"
+import { iconNames } from "@ninecode/ui/icons/catalog"
 import { IconButton, type IconButtonProps } from "./icon-button"
 
 type Args = Pick<IconButtonProps, "variant" | "size" | "disabled"> & {

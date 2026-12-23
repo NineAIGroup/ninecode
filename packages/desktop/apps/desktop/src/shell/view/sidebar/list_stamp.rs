@@ -11,7 +11,7 @@ use std::cmp::Ordering;
 use std::collections::VecDeque;
 use std::hash::{DefaultHasher, Hash, Hasher};
 
-use opencode_kit::model::{Pending, SessionInfo};
+use ninecode_kit::model::{Pending, SessionInfo};
 use rune::Tracked;
 use rustc_hash::FxHashMap;
 

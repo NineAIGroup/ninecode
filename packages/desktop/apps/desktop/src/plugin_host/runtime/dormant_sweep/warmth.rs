@@ -120,7 +120,7 @@ pub(in super::super) struct ActiveSleep {
     pub(super) code_block_cache: RefCell<BTreeMap<String, (String, u64, bool)>>,
     /// Confirmed no-goal `(server_id, session_id)` state machine for dormant `goal`.
     pub(in super::super) goal_empty: RefCell<super::super::event_wakes::GoalDormancy>,
-    /// Invalidation epoch for `goal_empty` (guards in-flight `opencode.goal/get` RPC replies).
+    /// Invalidation epoch for `goal_empty` (guards in-flight `ninecode.goal/get` RPC replies).
     pub(in super::super) goal_epoch: Cell<u64>,
     /// `(server_id, composer_directory)` scope for each plugin's retained model badges / Go usage.
     pub(in super::super) badge_scopes: RefCell<BTreeMap<String, (String, String)>>,

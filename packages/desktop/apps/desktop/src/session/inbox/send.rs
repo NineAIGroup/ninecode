@@ -1,5 +1,5 @@
-use opencode_kit::client::{Prompt, Write};
-use opencode_kit::model::{Delivery, Message, Transcript};
+use ninecode_kit::client::{Prompt, Write};
+use ninecode_kit::model::{Delivery, Message, Transcript};
 use rune::{TextEdit, Tx};
 
 use crate::pickers::PickerHost as _;
@@ -74,7 +74,7 @@ impl App {
         }
         let alternate = mode == SubmitMode::Alternate;
         if !self.kernel.slots.get(&crate::add_menu::ADD_MENU).shell() && attachments::stage_incompatible_audio(self) {
-            crate::status_toast::say(self, opencode_i18n::t!("rune.send.uploading.title"), opencode_i18n::t!("rune.send.uploading.description"));
+            crate::status_toast::say(self, ninecode_i18n::t!("rune.send.uploading.title"), ninecode_i18n::t!("rune.send.uploading.description"));
             return;
         }
         let active_draft = crate::restore::draft_key(&self.route);
@@ -98,16 +98,16 @@ impl App {
             if pending_reads || self.has_pending_draft_blobs() {
                 crate::status_toast::say(
                     self,
-                    opencode_i18n::t!("rune.send.loadingAttachments.title"),
-                    opencode_i18n::t!("rune.send.loadingAttachments.description"),
+                    ninecode_i18n::t!("rune.send.loadingAttachments.title"),
+                    ninecode_i18n::t!("rune.send.loadingAttachments.description"),
                 );
                 return;
             }
             if pending_uploads {
                 crate::status_toast::say(
                     self,
-                    opencode_i18n::t!("rune.send.uploading.title"),
-                    opencode_i18n::t!("rune.send.uploading.description"),
+                    ninecode_i18n::t!("rune.send.uploading.title"),
+                    ninecode_i18n::t!("rune.send.uploading.description"),
                 );
                 return;
             }
@@ -138,7 +138,7 @@ impl App {
                             && !session_view::TimelineHost::reduced_motion(self)
                         {
                             tx.animated();
-                            tx.motion(opencode_ui::roll::SLIDE);
+                            tx.motion(ninecode_ui::roll::SLIDE);
                             tx.follow_edge();
                             if let crate::queue::ConfirmedEdit::Queued { id: prompt } = other {
                                 self.launch_queue_ink(&id, &prompt, &from, tx);
@@ -219,8 +219,8 @@ impl App {
             {
                 crate::status_toast::say(
                     self,
-                    opencode_i18n::t!("rune.send.loadingAttachments.title"),
-                    opencode_i18n::t!("rune.send.loadingAttachments.description"),
+                    ninecode_i18n::t!("rune.send.loadingAttachments.title"),
+                    ninecode_i18n::t!("rune.send.loadingAttachments.description"),
                 );
                 return;
             }
@@ -231,8 +231,8 @@ impl App {
             {
                 crate::status_toast::say(
                     self,
-                    opencode_i18n::t!("rune.send.uploading.title"),
-                    opencode_i18n::t!("rune.send.uploading.description"),
+                    ninecode_i18n::t!("rune.send.uploading.title"),
+                    ninecode_i18n::t!("rune.send.uploading.description"),
                 );
                 return;
             }
@@ -242,7 +242,7 @@ impl App {
                 && !session_view::TimelineHost::reduced_motion(self)
             {
                 tx.animated();
-                tx.motion(opencode_ui::roll::SLIDE);
+                tx.motion(ninecode_ui::roll::SLIDE);
                 if mode != SubmitMode::InPlace && self.settings.scroll_to_bottom_on_submit {
                     tx.follow_edge();
                 }
@@ -257,8 +257,8 @@ impl App {
         {
             crate::status_toast::say(
                 self,
-                opencode_i18n::t!("rune.send.loadingAttachments.title"),
-                opencode_i18n::t!("rune.send.loadingAttachments.description"),
+                ninecode_i18n::t!("rune.send.loadingAttachments.title"),
+                ninecode_i18n::t!("rune.send.loadingAttachments.description"),
             );
             return;
         }
@@ -270,7 +270,7 @@ impl App {
             crate::servers::runtime::active(self),
             prev_key.as_deref(),
         ) {
-            crate::status_toast::say(self, opencode_i18n::t!("rune.send.uploading.title"), opencode_i18n::t!("rune.send.uploading.description"));
+            crate::status_toast::say(self, ninecode_i18n::t!("rune.send.uploading.title"), ninecode_i18n::t!("rune.send.uploading.description"));
             return;
         }
         self.suggest(crate::suggestions::machine::Event::Close, tx);
@@ -283,7 +283,7 @@ impl App {
                     && !session_view::TimelineHost::reduced_motion(self)
                 {
                     tx.animated();
-                    tx.motion(opencode_ui::roll::SLIDE);
+                    tx.motion(ninecode_ui::roll::SLIDE);
                     tx.follow_edge();
                 } else {
                     tx.instant();
@@ -310,7 +310,7 @@ impl App {
                     DraftChoices::Loading if clear_draft => return self.hold_for_catalog(mode, tx),
                     DraftChoices::Unavailable => return crate::submit::choices_failed(self),
                     DraftChoices::Loading => {
-                        crate::status_toast::say(self, opencode_i18n::t!("common.loading"), opencode_i18n::t!("provider.connect.console.modelsLoading"));
+                        crate::status_toast::say(self, ninecode_i18n::t!("common.loading"), ninecode_i18n::t!("provider.connect.console.modelsLoading"));
                         return;
                     }
                 }
@@ -320,8 +320,8 @@ impl App {
             if resolved.id.is_empty() || (loaded && !self.composer_ext.pickers.is_model_available(&resolved)) {
                 crate::status_toast::say(
                     self,
-                    opencode_i18n::t!("prompt.toast.modelAgentRequired.title"),
-                    opencode_i18n::t!("prompt.toast.modelAgentRequired.description"),
+                    ninecode_i18n::t!("prompt.toast.modelAgentRequired.title"),
+                    ninecode_i18n::t!("prompt.toast.modelAgentRequired.description"),
                 );
                 return;
             }
@@ -337,7 +337,7 @@ impl App {
         for r in &mut refs {
             r.mentions = wire
                 .attachment_mentions
-                .get(&opencode_kit::prompt::path_attachment_key(&r.path))
+                .get(&ninecode_kit::prompt::path_attachment_key(&r.path))
                 .cloned()
                 .unwrap_or_default();
         }
@@ -360,7 +360,7 @@ impl App {
                 Some((a, b)) => Some(crate::mentions::context_input(&directory, &f.path, a, b)),
                 None => {
                     #[cfg(not(target_arch = "wasm32"))]
-                    if local && !std::path::Path::new(&opencode_kit::path::absolute(&directory, &f.path)).is_file() {
+                    if local && !std::path::Path::new(&ninecode_kit::path::absolute(&directory, &f.path)).is_file() {
                         return None;
                     }
                     Some(crate::mentions::whole_file_input(&directory, &f.path))
@@ -370,7 +370,7 @@ impl App {
         let context: Vec<_> = if command.is_none() { commented.chain(crate::add_selection::take(self)).collect() } else { Vec::new() };
         let text = match &command {
             Some((_, args)) => args.clone(),
-            None => opencode_kit::quote::model_text(&attachments::path_lines(&wire.text, &refs), &quotes),
+            None => ninecode_kit::quote::model_text(&attachments::path_lines(&wire.text, &refs), &quotes),
         };
         // Direct sends from a floating/inline comment field launch from that field; otherwise a
         // prompt of only composer quote chips leaves from its first chip, and any other from `"prompt"`.
@@ -378,13 +378,13 @@ impl App {
         let (agent, model) = self.picked_choice();
         // The server's user message takes this id, so it replaces the local copy below.
         let prompt = Prompt {
-            id: Some(opencode_kit::client::message_id()),
+            id: Some(ninecode_kit::client::message_id()),
             text: text.clone(),
             files: wire
                 .files
                 .into_iter()
                 .chain(context)
-                .chain(opencode_kit::prompt::attachment_inputs_with_mentions(
+                .chain(ninecode_kit::prompt::attachment_inputs_with_mentions(
                     &self.composer_ext.attach.files,
                     &wire.attachment_mentions,
                 ))
@@ -426,15 +426,15 @@ impl App {
                 self.note_pick(&local, &prompt);
             }
             self.echo_mentions(&local);
-            opencode_kit::mention::set_user_path_attachments(&local, prompt.attachments.clone());
-            opencode_kit::model::set_user_secrets(&local, attached_secrets);
+            ninecode_kit::mention::set_user_path_attachments(&local, prompt.attachments.clone());
+            ninecode_kit::model::set_user_secrets(&local, attached_secrets);
             let queue_card = if queue && wire.display.trim().is_empty() && prompt.comments.is_empty() {
                 self.composer_ext.attach.files.iter().find(|f| !f.is_image())
-                    .map(|f| (opencode_kit::prompt::inline_attachment_key(f), f.name.clone(), false))
+                    .map(|f| (ninecode_kit::prompt::inline_attachment_key(f), f.name.clone(), false))
                     .or_else(|| prompt.attachments.first().map(|f| (
-                        opencode_kit::prompt::path_attachment_key(&f.path),
+                        ninecode_kit::prompt::path_attachment_key(&f.path),
                         f.name.clone(),
-                        f.mime == opencode_kit::prompt::DIRECTORY_MIME,
+                        f.mime == ninecode_kit::prompt::DIRECTORY_MIME,
                     )))
             } else {
                 None
@@ -461,7 +461,7 @@ impl App {
                     if !stay_in_place {
                         tx.follow_edge();
                     }
-                    tx.motion(opencode_ui::roll::SLIDE);
+                    tx.motion(ninecode_ui::roll::SLIDE);
                     if let Some((file, name, folder)) = queue_card {
                         // The empty editor has no outgoing text. Carry the file surface
                         // out of its scroll clip into the localized queue summary instead.
@@ -489,9 +489,9 @@ impl App {
         let starting = matches!(*self.route, Route::Draft(_));
         let id = match (*self.route).clone() {
             Route::Session { id, .. } => id,
-            Route::Draft(_) => opencode_kit::client::session_id(),
+            Route::Draft(_) => ninecode_kit::client::session_id(),
             _ => {
-                crate::status_toast::say(self, opencode_i18n::t!("rune.composer.openSession"), "");
+                crate::status_toast::say(self, ninecode_i18n::t!("rune.composer.openSession"), "");
                 return;
             }
         };
@@ -503,7 +503,7 @@ impl App {
                 // It runs now, so the server applies its switch before it has the prompt.
                 self.note_pick(&local, &prompt);
                 let sent = crate::send_failed::Sent::new(&id, &local, crate::prompt_history::Entry::of(&self.composer), self.composer_ext.attach.files.clone(), prompt.attachments.clone(), false).with_prompt(&prompt);
-                let staged = self.session(&id).is_some_and(opencode_kit::model::SessionInfo::has_revert);
+                let staged = self.session(&id).is_some_and(ninecode_kit::model::SessionInfo::has_revert);
                 let journal = matches!(*self.source, Source::Live {allow_send:true,..}) && self.fixture_run.stage.is_none();
                 if starting && journal {
                     // The start runs its phases and hands the prompt to the outbox (`new_session`).
@@ -576,12 +576,12 @@ impl App {
         crate::plugin_host::composer_submitted(self, sub_sid.or_else(|| Some(id.clone())), sub_dir, sub_mode);
         // A prompt sent while a stop settles runs next, so its Working shows.
         self.stops.forget(&id);
-        opencode_kit::model::set_user_files(&local, std::mem::take(&mut self.composer_ext.attach.files));
-        opencode_kit::mention::set_user_path_attachments(&local, refs);
-        opencode_kit::model::set_user_secrets(&local, attached_secrets);
+        ninecode_kit::model::set_user_files(&local, std::mem::take(&mut self.composer_ext.attach.files));
+        ninecode_kit::mention::set_user_path_attachments(&local, refs);
+        ninecode_kit::model::set_user_secrets(&local, attached_secrets);
         crate::session::composer::secrets::clear_attached_for(self, &secret_scope);
         self.echo_wire_mentions(&local, wire.marks);
-        opencode_kit::model::set_user_comments(&local, quotes);
+        ninecode_kit::model::set_user_comments(&local, quotes);
         self.kernel.slots.get_mut(&crate::quote::QUOTE).take();
         // Like the TUI, sent comments go with the prompt (`submit.ts:413-417`).
         self.clear_line_comments(&id);
@@ -686,7 +686,7 @@ impl App {
     /// prompt, so one sent now waits behind them rather than landing above them. A staged
     /// revert drops them, so a send from it goes straight in.
     fn steers_waiting(&self, id: &str) -> bool {
-        !self.session(id).is_some_and(opencode_kit::model::SessionInfo::has_revert) && self.inbox_for(id).is_some_and(|i| i.steering().next().is_some())
+        !self.session(id).is_some_and(ninecode_kit::model::SessionInfo::has_revert) && self.inbox_for(id).is_some_and(|i| i.steering().next().is_some())
     }
 
     /// Queues a write to the server; false (with a toast that says why) when this build can't write.
@@ -694,11 +694,11 @@ impl App {
         match self.offer(w) {
             Ok(sent) => sent,
             Err(Unsent::ReadOnly) => {
-                crate::status_toast::fail(self, opencode_i18n::t!("rune.send.nothingSent"), opencode_i18n::t!("rune.jobs.readOnly"));
+                crate::status_toast::fail(self, ninecode_i18n::t!("rune.send.nothingSent"), ninecode_i18n::t!("rune.jobs.readOnly"));
                 false
             }
             Err(Unsent::NoWriter) => {
-                crate::status_toast::fail(self, opencode_i18n::t!("rune.send.disconnected"), opencode_i18n::t!("rune.send.nothingSentSentence"));
+                crate::status_toast::fail(self, ninecode_i18n::t!("rune.send.disconnected"), ninecode_i18n::t!("rune.send.nothingSentSentence"));
                 false
             }
         }

@@ -1,11 +1,11 @@
 ---
 title: "Плагіни CLI"
-description: "Завантажуйте TUI-плагіни з конфігурації OpenCode у CLI та додавайте плагіни лише для CLI і їхні параметри в cli.json."
+description: "Завантажуйте TUI-плагіни з конфігурації NineCode у CLI та додавайте плагіни лише для CLI і їхні параметри в cli.json."
 ---
 
-CLI автоматично завантажує плагіни, налаштовані в `opencode.json(c)`, які надають компонент TUI. Щоб дізнатися,
+CLI автоматично завантажує плагіни, налаштовані в `ninecode.json(c)`, які надають компонент TUI. Щоб дізнатися,
 як створювати плагіни, дивіться [Створення плагінів](/build/plugins). Додавати той самий пакет у `cli.json` не потрібно. CLI
-отримує список активних плагінів від підключеного сервера OpenCode, тож це працює й тоді, коли сервер віддалений.
+отримує список активних плагінів від підключеного сервера NineCode, тож це працює й тоді, коли сервер віддалений.
 
 Використовуйте `cli.json` для плагінів лише для CLI. Ці плагіни працюють локально в терміналі й лишаються активними, коли CLI
 підключається до віддаленого сервера:
@@ -13,10 +13,10 @@ CLI автоматично завантажує плагіни, налаштов
 ```json title="cli.json"
 {
   "plugins": [
-    "opencode.example",
-    "opencode.example@1.0.0",
-    "@example/opencode-tui",
-    "@example/opencode-tui@1.0.0",
+    "ninecode.example",
+    "ninecode.example@1.0.0",
+    "@example/ninecode-tui",
+    "@example/ninecode-tui@1.0.0",
     "./plugins/status",
     "../plugins/status",
     "/home/user/plugins/status",
@@ -29,7 +29,7 @@ CLI автоматично завантажує плагіни, налаштов
 
 ```json title="cli.json"
 {
-  "plugins": ["*", "-opencode.notifications", "-team.*"]
+  "plugins": ["*", "-ninecode.notifications", "-team.*"]
 }
 ```
 
@@ -39,7 +39,7 @@ CLI автоматично завантажує плагіни, налаштов
 {
   "plugins": [
     {
-      "package": "@example/opencode-tui",
+      "package": "@example/ninecode-tui",
       "options": {
         "compact": true
       }
@@ -48,15 +48,15 @@ CLI автоматично завантажує плагіни, налаштов
 }
 ```
 
-OpenCode також знаходить плагіни в глобальному каталозі конфігурації та в каталогах `.opencode` проєкту. Кожен плагін має
+NineCode також знаходить плагіни в глобальному каталозі конфігурації та в каталогах `.ninecode` проєкту. Кожен плагін має
 ту саму структуру, що й опублікований пакет, із серверними точками входу й точками входу TUI разом.
 
 ```text title="Plugin discovery paths"
 <global-config>/plugins/status/index.ts
 <global-config>/plugins/status/tui.ts
-<project>/.opencode/plugins/status/index.ts
-<project>/.opencode/plugins/status/tui.ts
+<project>/.ninecode/plugins/status/index.ts
+<project>/.ninecode/plugins/status/tui.ts
 ```
 
-Знайдені плагіни можуть імпортувати `@opencode/plugin/tui` безпосередньо. OpenCode знаходить цей пакет під час виконання.
+Знайдені плагіни можуть імпортувати `@ninecode/plugin/tui` безпосередньо. NineCode знаходить цей пакет під час виконання.
 Приклади наведено в розділі [Створення TUI-плагінів](/build/plugins/cli).

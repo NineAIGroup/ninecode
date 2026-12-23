@@ -3,25 +3,25 @@ import fs from "fs/promises"
 import path from "path"
 import { Deferred, Duration, Effect, Fiber, Layer, Logger, Schedule } from "effect"
 import { TestClock } from "effect/testing"
-import { define } from "@opencode/plugin/effect/plugin"
-import { Event } from "@opencode/schema/config"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Config } from "@opencode/core/config"
-import { Integration } from "@opencode/core/integration"
-import { Global } from "@opencode/util/global"
-import { Npm } from "@opencode/util/npm"
-import { Bus } from "@opencode/core/bus"
-import { Command } from "@opencode/core/command"
-import { Database } from "@opencode/core/database/database"
-import { Watcher } from "@opencode/core/filesystem/watcher"
-import { Instance } from "@opencode/core/instance"
-import { LocationServiceMap } from "@opencode/core/location-services"
-import { Location } from "@opencode/core/location"
-import { Plugin } from "@opencode/core/plugin"
-import { Rpc } from "@opencode/core/rpc"
-import { SdkPlugins } from "@opencode/core/plugin/sdk"
-import { AbsolutePath } from "@opencode/core/schema"
+import { define } from "@ninecode/plugin/effect/plugin"
+import { Event } from "@ninecode/schema/config"
+import { AppNodeBuilder } from "@ninecode/core/effect/app-node-builder"
+import { LayerNode } from "@ninecode/util/effect/layer-node"
+import { Config } from "@ninecode/core/config"
+import { Integration } from "@ninecode/core/integration"
+import { Global } from "@ninecode/util/global"
+import { Npm } from "@ninecode/util/npm"
+import { Bus } from "@ninecode/core/bus"
+import { Command } from "@ninecode/core/command"
+import { Database } from "@ninecode/core/database/database"
+import { Watcher } from "@ninecode/core/filesystem/watcher"
+import { Instance } from "@ninecode/core/instance"
+import { LocationServiceMap } from "@ninecode/core/location-services"
+import { Location } from "@ninecode/core/location"
+import { Plugin } from "@ninecode/core/plugin"
+import { Rpc } from "@ninecode/core/rpc"
+import { SdkPlugins } from "@ninecode/core/plugin/sdk"
+import { AbsolutePath } from "@ninecode/core/schema"
 import { git, initRepo } from "../fixture/git"
 import { tempGlobalLayer } from "../fixture/global"
 import { organizationPolicy } from "../fixture/policy"
@@ -155,7 +155,7 @@ describe("PluginSupervisor reload", () => {
         yield* Effect.promise(async () => {
           await Bun.write(file, entry)
           await Bun.write(helper, source(1))
-          await Bun.write(path.join(directory.path, ".opencode/opencode.json"), JSON.stringify({ plugins: [root] }))
+          await Bun.write(path.join(directory.path, ".ninecode/ninecode.json"), JSON.stringify({ plugins: [root] }))
         })
         const watcher = yield* Watcher.Test
         const locations = yield* LocationServiceMap.Service
@@ -210,14 +210,14 @@ describe("PluginSupervisor reload", () => {
         const directory = yield* tmpdirScoped()
         const file = path.join(
           directory.path,
-          mode === "discovered" ? ".opencode/plugins/greeter.ts" : "external/greeter/index.ts",
+          mode === "discovered" ? ".ninecode/plugins/greeter.ts" : "external/greeter/index.ts",
         )
         yield* Effect.promise(async () => {
           await Bun.write(file, greeter("greet-v1"))
           await fs.utimes(file, new Date(0), new Date(0))
           if (mode === "configured") {
             await Bun.write(
-              path.join(directory.path, ".opencode/opencode.json"),
+              path.join(directory.path, ".ninecode/ninecode.json"),
               JSON.stringify({ plugins: [path.dirname(file)] }),
             )
           }
@@ -262,7 +262,7 @@ describe("PluginSupervisor reload", () => {
   it.live("keeps the running generation when an updated local plugin fails to import", () =>
     Effect.gen(function* () {
       const directory = yield* tmpdirScoped()
-      const file = path.join(directory.path, ".opencode/plugins/greeter.ts")
+      const file = path.join(directory.path, ".ninecode/plugins/greeter.ts")
       // Local plugin revisions key on mtime, so give each rewrite a distinct timestamp.
       const write = (content: string, mtime: Date) =>
         Effect.promise(async () => {
@@ -323,7 +323,7 @@ describe("PluginSupervisor reload", () => {
         for (const file of ["package.json", "server.js", "gui/plugin.toml"])
           await fs.utimes(path.join(plugin, file), old, old)
         await Bun.write(
-          path.join(directory.path, ".opencode/opencode.json"),
+          path.join(directory.path, ".ninecode/ninecode.json"),
           JSON.stringify({ plugins: ["../gui-plugin"] }),
         )
       })
@@ -373,7 +373,7 @@ describe("PluginSupervisor reload", () => {
         await Bun.write(path.join(plugin, "tui.js"), "export default {}\n")
         await Bun.write(path.join(plugin, "gui-experimental.cjs"), "module.exports = {}\n")
         await Bun.write(
-          path.join(directory.path, ".opencode/opencode.json"),
+          path.join(directory.path, ".ninecode/ninecode.json"),
           JSON.stringify({ plugins: ["../legacy-tui-plugin"] }),
         )
       })
@@ -411,7 +411,7 @@ describe("PluginSupervisor reload", () => {
       )
       yield* Effect.promise(() => Bun.write(path.join(npm.directory, "server.ts"), greeter("greet-pkg")))
       yield* Effect.promise(() =>
-        Bun.write(path.join(directory.path, ".opencode/opencode.json"), JSON.stringify({ plugins: ["fixture-pkg"] })),
+        Bun.write(path.join(directory.path, ".ninecode/ninecode.json"), JSON.stringify({ plugins: ["fixture-pkg"] })),
       )
       const bus = yield* Bus.Service
       const locations = yield* LocationServiceMap.Service
@@ -456,34 +456,34 @@ describe("PluginSupervisor reload", () => {
       const repo = path.join(directory.path, "repo")
       const worktree = path.join(repo, "sessions/dev")
       const sub = path.join(worktree, "sub")
-      const worktreeDemo = path.join(worktree, ".opencode/plugin/demo.ts")
+      const worktreeDemo = path.join(worktree, ".ninecode/plugin/demo.ts")
       yield* Effect.promise(async () => {
-        await Bun.write(path.join(directory.path, ".opencode/plugin/demo.ts"), plugin("acme.parent", "parent-demo"))
+        await Bun.write(path.join(directory.path, ".ninecode/plugin/demo.ts"), plugin("acme.parent", "parent-demo"))
         await fs.mkdir(repo, { recursive: true })
         await initRepo(repo)
-        await Bun.write(path.join(repo, ".opencode/plugin/demo.ts"), plugin("acme.demo", "demo-canonical"))
-        await git(repo, "add", ".opencode/plugin/demo.ts")
+        await Bun.write(path.join(repo, ".ninecode/plugin/demo.ts"), plugin("acme.demo", "demo-canonical"))
+        await git(repo, "add", ".ninecode/plugin/demo.ts")
         await git(repo, "commit", "-m", "add demo plugin")
         await Bun.write(
-          path.join(repo, ".opencode/plugin/only-canonical.ts"),
+          path.join(repo, ".ninecode/plugin/only-canonical.ts"),
           plugin("acme.canonical", "canonical-only"),
         )
         await Bun.write(
-          path.join(repo, ".opencode/plugins/empty-pkg/index.ts"),
+          path.join(repo, ".ninecode/plugins/empty-pkg/index.ts"),
           plugin("acme.empty", "empty-canonical"),
         )
-        await Bun.write(path.join(repo, ".opencode/plugins/tui-pkg/index.ts"), plugin("acme.tui", "tui-canonical"))
+        await Bun.write(path.join(repo, ".ninecode/plugins/tui-pkg/index.ts"), plugin("acme.tui", "tui-canonical"))
         await Bun.write(path.join(repo, "explicit-plugin/index.ts"), plugin("acme.explicit", "explicit-cmd"))
-        await Bun.write(path.join(repo, ".opencode/opencode.json"), JSON.stringify({ plugins: ["../explicit-plugin"] }))
+        await Bun.write(path.join(repo, ".ninecode/ninecode.json"), JSON.stringify({ plugins: ["../explicit-plugin"] }))
         await git(repo, "worktree", "add", "sessions/dev", "-b", "dev")
         await Bun.write(worktreeDemo, plugin("acme.demo", "demo-worktree"))
-        await fs.mkdir(path.join(worktree, ".opencode/plugins/empty-pkg"), { recursive: true })
+        await fs.mkdir(path.join(worktree, ".ninecode/plugins/empty-pkg"), { recursive: true })
         await Bun.write(
-          path.join(worktree, ".opencode/plugins/tui-pkg/package.json"),
+          path.join(worktree, ".ninecode/plugins/tui-pkg/package.json"),
           JSON.stringify({ name: "tui-pkg", type: "module", exports: { "./tui": "./tui.js" } }),
         )
-        await Bun.write(path.join(worktree, ".opencode/plugins/tui-pkg/tui.js"), "export default {}\n")
-        await Bun.write(path.join(sub, ".opencode/plugin/demo.ts"), plugin("acme.sub", "sub-demo"))
+        await Bun.write(path.join(worktree, ".ninecode/plugins/tui-pkg/tui.js"), "export default {}\n")
+        await Bun.write(path.join(sub, ".ninecode/plugin/demo.ts"), plugin("acme.sub", "sub-demo"))
       })
       const locations = yield* LocationServiceMap.Service
       yield* Effect.gen(function* () {
@@ -521,7 +521,7 @@ it.live("applies organization integration changes to running external plugins", 
     const directory = yield* tmpdirScoped()
     const root = path.join(directory.path, "external/policy-fixture")
     const entered = path.join(directory.path, "entered")
-    const configuration = path.join(directory.path, ".opencode/opencode.json")
+    const configuration = path.join(directory.path, ".ninecode/ninecode.json")
     yield* Effect.promise(async () => {
       await Bun.write(
         path.join(root, "index.ts"),
@@ -552,7 +552,7 @@ it.live("applies organization integration changes to running external plugins", 
       )
       expect(yield* Effect.promise(() => Bun.file(entered).exists())).toBe(true)
       yield* config.integration?.(
-        Integration.ID.make("opencode"),
+        Integration.ID.make("ninecode"),
         organizationPolicy([{ action: "plugin.use", resource: root, effect: "deny" }]),
       ) ?? Effect.void
       yield* commands.get("policy-greet").pipe(
@@ -561,7 +561,7 @@ it.live("applies organization integration changes to running external plugins", 
       )
       yield* plugins.awaitActivation
       expect((yield* plugins.list()).some((plugin) => plugin.id === "greeter")).toBe(false)
-      yield* config.integration?.(Integration.ID.make("opencode"), undefined) ?? Effect.void
+      yield* config.integration?.(Integration.ID.make("ninecode"), undefined) ?? Effect.void
       yield* commands.get("policy-greet").pipe(
         Effect.flatMap((command) => (command ? Effect.void : Effect.fail("pending"))),
         Effect.retry({ times: 200, schedule: Schedule.spaced("10 millis") }),

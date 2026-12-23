@@ -1,12 +1,12 @@
 //! Effort & speed tuning bar and speed submenu for the preset menu
-//! (`packages/app/src/providers/models/preset-menu.tsx`, `opencode#69456`).
+//! (`packages/app/src/providers/models/preset-menu.tsx`, `ninecode#69456`).
 
-use opencode_kit::model::effort_label;
-use opencode_ui::palette::{Elevate as _, Pal};
+use ninecode_kit::model::effort_label;
+use ninecode_ui::palette::{Elevate as _, Pal};
 use rune::{
     Align, Color, El, Side, Spring, TextStyle, Transition, Tx, col, icon, row, spacer, text,
 };
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 
 use super::actions::{flip_speed, open_speeds, set_effort, set_speed};
 use super::state::{Row, row_offer};
@@ -69,7 +69,7 @@ fn tune_bar_frame(p: &Pal, buttons: Vec<El>, speed: Option<El>) -> El {
     let mut level_track = row()
         .key("model-presets-levels")
         .role("group")
-        .label_static(opencode_i18n::t!("model.presets.effort"))
+        .label_static(ninecode_i18n::t!("model.presets.effort"))
         .grow(1.0)
         .shrink()
         .min_w(0.0)
@@ -148,7 +148,7 @@ fn speed_button<S: PickerHost>(
             tx.instant();
             flip_speed(s, true);
         });
-    let title = opencode_i18n::t!("model.presets.speeds");
+    let title = ninecode_i18n::t!("model.presets.speeds");
     let options = button()
         .key("model-presets-speed")
         .expanded(open)
@@ -191,12 +191,12 @@ pub(super) fn option_key(speed: Option<&str>) -> String {
 // Rune flips Right to Left and tracks the bottom edge as the picker moves.
 fn speed_placement(menu_w: f32, win_w: f32, preferred: f32) -> (&'static str, Side, f32) {
     if let Some([x, _, w, _]) = rune::memo::window_layout("picker-presets-dismiss") {
-        let [_, right, _, left] = opencode_ui::style::safe_area();
+        let [_, right, _, left] = ninecode_ui::style::safe_area();
         // Match anchored_in: intersect the scrim with the safe viewport, then mirror
         // the preferred side just as Rune mirrors Side::Right in RTL.
         let min_x = x.max(left);
         let max_x = (x + w).min(win_w - right);
-        let rtl = opencode_i18n::direction() == opencode_i18n::Direction::Rtl;
+        let rtl = ninecode_i18n::direction() == ninecode_i18n::Direction::Rtl;
         let width = rune::memo::window_layout_with("model-presets", move |[px, _, pw, _]| {
             let right = max_x - px - pw - MARGIN - SPEED_GAP;
             let left = px - min_x - MARGIN - SPEED_GAP;
@@ -258,7 +258,7 @@ fn speed_submenu_surface_face(p: &Pal, width: f32) -> El {
     col()
         .key("model-presets-speeds")
         .role("menu")
-        .label_static(opencode_i18n::t!("model.presets.speeds"))
+        .label_static(ninecode_i18n::t!("model.presets.speeds"))
         .w(width)
         .padding(4.0)
         .radius(8.0)
@@ -362,7 +362,7 @@ fn finish_speed_submenu(
     options: Vec<El>,
     layout: &SpeedMenuLayout,
 ) -> El {
-    let title = opencode_i18n::t!("model.presets.speeds.title", model = model_name);
+    let title = ninecode_i18n::t!("model.presets.speeds.title", model = model_name);
     let mut list = col().w_full().child(
         row()
             .key("speed-menu-heading")
@@ -387,7 +387,7 @@ fn finish_speed_submenu(
         .child(rune::hairline(p.border_muted).w_full().mt(4.0))
         .child(
             row().w_full().px(layout.pad).pt(6.0).pb(4.0).child(
-                text(opencode_i18n::t!("model.presets.speeds.footnote"))
+                text(ninecode_i18n::t!("model.presets.speeds.footnote"))
                     .font(if layout.compact {
                         TextStyle::new(10.0, 440.0).lh(14.0)
                     } else {
@@ -400,7 +400,7 @@ fn finish_speed_submenu(
         );
     let viewport = col().w_full().min_h(0.0).shrink();
     surface
-        .child(opencode_ui::scroller::scroller("speed-options").hidden(viewport, list))
+        .child(ninecode_ui::scroller::scroller("speed-options").hidden(viewport, list))
         .anchored_fit(layout.anchor, layout.side, Align::End, SPEED_GAP)
         .anchored_in("picker-presets-dismiss")
         .anchored_round()
@@ -458,5 +458,5 @@ pub(super) fn speed_submenu<S: PickerHost>(
 }
 
 pub(super) fn kbd_chip(p: &Pal, keys: &str) -> El {
-    opencode_ui::keycap::from_label(p, keys, opencode_ui::keycap::Size::Sm, opencode_ui::keycap::Tone::Row)
+    ninecode_ui::keycap::from_label(p, keys, ninecode_ui::keycap::Size::Sm, ninecode_ui::keycap::Tone::Row)
 }

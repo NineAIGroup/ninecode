@@ -3,7 +3,7 @@
 
 use std::ops::Range;
 
-use opencode_kit::model::{self, Inbox, Message, Part, Transcript};
+use ninecode_kit::model::{self, Inbox, Message, Part, Transcript};
 use rune::{El, KeyboardDismissMode, ScrollSpec, col, el, row, text};
 
 use super::{
@@ -165,7 +165,7 @@ pub(super) fn partial_output_card(p: &Pal, preview: El, copy_btn: El) -> El {
         .gap(4.0)
         .fill(p.bg_base)
         .child(
-            text(opencode_i18n::t!("plugin.file.view.preview"))
+            text(ninecode_i18n::t!("plugin.file.view.preview"))
                 .font(crate::style::UI_MED)
                 .color(p.text),
         )
@@ -183,7 +183,7 @@ pub(super) fn loading_retry_face(p: &Pal) -> El {
         .key("loading-retry")
         .role("button")
         .focusable(true)
-        .label_static(opencode_i18n::t!("common.retry"))
+        .label_static(ninecode_i18n::t!("common.retry"))
         .px(8.0)
         .min_h(28.0)
         .center()
@@ -191,7 +191,7 @@ pub(super) fn loading_retry_face(p: &Pal) -> El {
         .hover(p.hover)
         .fill(p.layer2)
         .child(
-            text(opencode_i18n::t!("common.retry"))
+            text(ninecode_i18n::t!("common.retry"))
                 .font(UI)
                 .color(p.text),
         )
@@ -250,11 +250,11 @@ pub(super) fn timeline_viewport_shell(
         })
         // It scrolls with the keys once a click focuses it but is no Tab stop, as Desktop's
         // `ScrollView` (`tabIndex={-1}` and its own `onKeyDown`, `scroll-view.tsx`,
-        // opencode#65758), with no ring: the rows inside show focus (opencode#65690).
+        // ninecode#65758), with no ring: the rows inside show focus (ninecode#65690).
         .focusable(true)
         .tab_index(-1)
         .role("region")
-        .label_static(opencode_i18n::t!("ui.scrollView.ariaLabel"))
+        .label_static(ninecode_i18n::t!("ui.scrollView.ariaLabel"))
         .no_focus_ring()
         // Either a legacy inline header or the non-sticky `HEADER_H` spacer preserving scroll
         // coordinates while the stationary overlay header sits outside `scroll-{id}` (`rune#6503`).

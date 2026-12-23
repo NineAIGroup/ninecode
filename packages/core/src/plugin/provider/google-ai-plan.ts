@@ -1,6 +1,6 @@
-import type { Context } from "@opencode/plugin/effect/plugin"
-import { define } from "@opencode/plugin/effect/plugin"
-import { Model } from "@opencode/schema/model"
+import type { Context } from "@ninecode/plugin/effect/plugin"
+import { define } from "@ninecode/plugin/effect/plugin"
+import { Model } from "@ninecode/schema/model"
 import { Clock, Effect, Option, Schema } from "effect"
 import { HttpClient, HttpClientRequest } from "effect/http"
 import { Credential } from "../../credential.js"
@@ -30,7 +30,7 @@ const tokenURL = "https://oauth2.googleapis.com/token"
 const revokeURL = "https://oauth2.googleapis.com/revoke"
 const quotaScope = "https://www.googleapis.com/auth/generative-language.peruserquota"
 const baseURL = "https://generativelanguage.googleapis.com/v1beta"
-const modelPackage = "@opencode/ai/providers/google/interactions"
+const modelPackage = "@ninecode/ai/providers/google/interactions"
 // Google sends a refresh token only with fresh consent, so a sign-in that got none asks for consent next time.
 const reconsentKey = "google-ai-plan-reconsent"
 // The release models with Google's official names, Google's default first. Other IDs fail on the per-user quota
@@ -100,7 +100,7 @@ const Metadata = Schema.Struct({
 const decodeMetadata = Schema.decodeUnknownOption(Metadata)
 
 export const GoogleAIPlanPlugin = define({
-  id: "opencode.provider.google-ai-plan",
+  id: "ninecode.provider.google-ai-plan",
   effect: Effect.fn(function* (ctx) {
     const http = yield* HttpClient.HttpClient
     const integrations = yield* Integration.Service
@@ -184,7 +184,7 @@ export const GoogleAIPlanPlugin = define({
           // Google attributes traffic by a plain <harness>/<semver> User-Agent, not App.useragent's longer form.
           request.headers.set(
             "user-agent",
-            `opencode/${/^\d+\.\d+\.\d+/.test(ctx.app.version) ? ctx.app.version : "0.0.0"}`,
+            `ninecode/${/^\d+\.\d+\.\d+/.test(ctx.app.version) ? ctx.app.version : "0.0.0"}`,
           )
           event.request = request
         }),
@@ -210,8 +210,8 @@ export const GoogleAIPlanPlugin = define({
         const copy = status === 429 ? describeLimit(message, violations, wait) : describe(status, message, text)
         if (!copy) return
         yield* Effect.promise(() => event.response.body?.cancel() ?? Promise.resolve())
-        // 402 is a quota error, which OpenCode shows once and doesn't retry. A per-minute 429 keeps its headers, so
-        // OpenCode waits Retry-After and retries.
+        // 402 is a quota error, which NineCode shows once and doesn't retry. A per-minute 429 keeps its headers, so
+        // NineCode waits Retry-After and retries.
         const keep = copy === burst
         const headers = keep ? new Headers(event.response.headers) : undefined
         // Google's guidance: without a Retry-After, wait 15 seconds (or the time the message gives).
@@ -382,7 +382,7 @@ const refresh = (http: HttpClient.HttpClient, value: Credential.OAuth) =>
     })
   })
 
-// Disconnect Google Account: Google's /revoke takes the refresh token without a DPoP proof. OpenCode deletes the local
+// Disconnect Google Account: Google's /revoke takes the refresh token without a DPoP proof. NineCode deletes the local
 // credential even when this fails.
 const revoke = (http: HttpClient.HttpClient, value: Credential.OAuth) =>
   http.execute(HttpClientRequest.post(revokeURL).pipe(HttpClientRequest.bodyUrlParams({ token: value.refresh }))).pipe(

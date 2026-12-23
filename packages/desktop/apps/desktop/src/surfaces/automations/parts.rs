@@ -4,12 +4,12 @@ use std::cell::{Cell, RefCell};
 use std::hash::{Hash, Hasher};
 use std::rc::Rc;
 
-use opencode_i18n::t;
-use opencode_kit::servers::ServerKey;
-use opencode_ui::palette::{Pal, kit};
+use ninecode_i18n::t;
+use ninecode_kit::servers::ServerKey;
+use ninecode_ui::palette::{Pal, kit};
 use rune::{Anim, Color, Direction, El, TextStyle, Tx, col, el, icon, row, text};
 use rune_kit::syntax::{Highlighter, SyntaxTheme};
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 use session_view::focus::FocusExt as _;
 
 use crate::App;

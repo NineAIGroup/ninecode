@@ -1,5 +1,5 @@
 //! Live `App` source collector and per-window `NavSession` memo cache for New navigation
-//! (`packages/app/src/shell/navigation/source.ts`, `opencode#67793`).
+//! (`packages/app/src/shell/navigation/source.ts`, `ninecode#67793`).
 
 mod branches;
 
@@ -8,9 +8,9 @@ use std::collections::HashMap;
 use std::collections::HashSet;
 use std::rc::Rc;
 
-use opencode_kit::model::{Inbox, InternedDir, OptInternedStr, Pending, Project, SessionInfo, SharedStr};
-use opencode_kit::path;
-use opencode_kit::servers::ServerKey;
+use ninecode_kit::model::{Inbox, InternedDir, OptInternedStr, Pending, Project, SessionInfo, SharedStr};
+use ninecode_kit::path;
+use ninecode_kit::servers::ServerKey;
 use rustc_hash::{FxHashMap, FxHashSet};
 
 pub(crate) use branches::branch_dirs;
@@ -157,7 +157,7 @@ struct ServerSnapshot<'a> {
 fn has_worktree_at(new_worktree: &crate::new_worktree::NewWorktree, project: &Project, dir: &str) -> bool {
     !path::same(dir, path::trim(&project.directory))
         && (new_worktree.has_listed_worktree(&project.id, dir)
-            || opencode_kit::project::project_has_sandbox(&project.id, dir))
+            || ninecode_kit::project::project_has_sandbox(&project.id, dir))
 }
 
 fn resolve_project_in<'a>(
@@ -426,7 +426,7 @@ fn collect_server<'a>(
             && c.raw_project == info.project
             && c.raw_dir == info.directory
         {
-            // A closed project's sessions stay out of the list until used again, except the one on screen (`opencode#69108`).
+            // A closed project's sessions stay out of the list until used again, except the one on screen (`ninecode#69108`).
             if c.nav.project_id.as_deref().is_some_and(is_closed) && current_root_id != Some(info.id.as_str()) {
                 continue;
             }
@@ -480,7 +480,7 @@ fn collect_server<'a>(
             .map(|np| Rc::clone(&np.name))
             .or_else(|| project.map(|p| Rc::from(p.name.as_str())))
             .unwrap_or_else(|| Rc::from(if projectless {
-                opencode_i18n::t!("navigation.section.noProject")
+                ninecode_i18n::t!("navigation.section.noProject")
             } else {
                 path::basename(&info.directory)
             }));
@@ -600,7 +600,7 @@ pub fn collect_input(s: &App) -> ViewInput {
     }
 
     let show_subagents = s.settings.new_navigation.subagents;
-    let sandboxes_ver = opencode_kit::model::project_sandboxes_version();
+    let sandboxes_ver = ninecode_kit::model::project_sandboxes_version();
     let archives = &s.sidebar_inbox.state_untracked().archives;
 
     // Visit servers in deterministic registry order (plus any unlisted checkout halves sorted by
@@ -659,7 +659,7 @@ pub fn collect_input(s: &App) -> ViewInput {
                     projects_stamp, is_active: false,
                 };
                 let sc = cache.servers.entry(key.clone()).or_default();
-                opencode_kit::project::with_project_scope(key.as_str(), || {
+                ninecode_kit::project::with_project_scope(key.as_str(), || {
                     collect_server(s, &snap, show_subagents, sc, &mut sessions);
                 });
                 projects_stamp

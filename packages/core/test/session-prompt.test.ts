@@ -1,51 +1,51 @@
 import { describe, expect } from "bun:test"
-import type { FileSystem } from "@opencode/core/filesystem"
+import type { FileSystem } from "@ninecode/core/filesystem"
 import { DateTime, Effect, Fiber, Layer, Schema, Stream } from "effect"
 import path from "path"
 import { pathToFileURL } from "url"
 import { eq } from "drizzle-orm"
-import { Database } from "@opencode/core/database/database"
-import { Agent } from "@opencode/core/agent"
-import { App } from "@opencode/core/app"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { makeGlobalNode } from "@opencode/util/effect/app-node"
-import { Bus } from "@opencode/core/bus"
-import { EventTable } from "@opencode/core/event/sql"
-import { Location } from "@opencode/schema/location"
-import { SessionEvent } from "@opencode/core/session/event"
-import { Model } from "@opencode/core/model"
-import { Provider } from "@opencode/core/provider"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Session } from "@opencode/core/session"
-import { SessionMessage } from "@opencode/core/session/message"
-import { SessionProjector } from "@opencode/core/session/projector"
-import { SessionExecution } from "@opencode/core/session/execution"
-import { SessionInbox } from "@opencode/core/session/inbox"
-import { SessionInboxTable, SessionMessageTable, SessionTable } from "@opencode/core/session/sql"
-import { SessionStore } from "@opencode/core/session/store"
-import { BlobStore } from "@opencode/core/blob-store"
-import { BlobV2Table } from "@opencode/core/blob-store/sql"
+import { Database } from "@ninecode/core/database/database"
+import { Agent } from "@ninecode/core/agent"
+import { App } from "@ninecode/core/app"
+import { AppNodeBuilder } from "@ninecode/core/effect/app-node-builder"
+import { LayerNode } from "@ninecode/util/effect/layer-node"
+import { makeGlobalNode } from "@ninecode/util/effect/app-node"
+import { Bus } from "@ninecode/core/bus"
+import { EventTable } from "@ninecode/core/event/sql"
+import { Location } from "@ninecode/schema/location"
+import { SessionEvent } from "@ninecode/core/session/event"
+import { Model } from "@ninecode/core/model"
+import { Provider } from "@ninecode/core/provider"
+import { Project } from "@ninecode/core/project"
+import { ProjectTable } from "@ninecode/core/project/sql"
+import { AbsolutePath } from "@ninecode/core/schema"
+import { Session } from "@ninecode/core/session"
+import { SessionMessage } from "@ninecode/core/session/message"
+import { SessionProjector } from "@ninecode/core/session/projector"
+import { SessionExecution } from "@ninecode/core/session/execution"
+import { SessionInbox } from "@ninecode/core/session/inbox"
+import { SessionInboxTable, SessionMessageTable, SessionTable } from "@ninecode/core/session/sql"
+import { SessionStore } from "@ninecode/core/session/store"
+import { BlobStore } from "@ninecode/core/blob-store"
+import { BlobV2Table } from "@ninecode/core/blob-store/sql"
 import { refRows } from "./fixture/blob-refs"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
+import { LocationServiceMap } from "@ninecode/core/location-service-map"
 import { makeLocationServiceMap } from "./fixture/location-service-map"
-import type { LocationServices } from "@opencode/core/location-services"
-import { Image } from "@opencode/core/image"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { Snapshot } from "@opencode/core/snapshot"
-import { Skill } from "@opencode/core/skill"
+import type { LocationServices } from "@ninecode/core/location-services"
+import { Image } from "@ninecode/core/image"
+import { Plugin } from "@ninecode/core/plugin"
+import { PluginHooks } from "@ninecode/core/plugin/hooks"
+import { Snapshot } from "@ninecode/core/snapshot"
+import { Skill } from "@ninecode/core/skill"
 import { tmpdirScoped } from "./fixture/tmpdir"
 import { testEffect } from "./lib/effect"
-import { Config } from "@opencode/core/config"
-import { Flag } from "@opencode/core/flag"
-import { Document, Info } from "@opencode/schema/config"
-import { ConfigExperimental } from "@opencode/schema/config/experimental"
-import { SessionStored } from "@opencode/core/session/stored"
-import { SessionTransfer } from "@opencode/core/session/transfer"
-import { PromptInput } from "@opencode/schema/prompt-input"
+import { Config } from "@ninecode/core/config"
+import { Flag } from "@ninecode/core/flag"
+import { Document, Info } from "@ninecode/schema/config"
+import { ConfigExperimental } from "@ninecode/schema/config/experimental"
+import { SessionStored } from "@ninecode/core/session/stored"
+import { SessionTransfer } from "@ninecode/core/session/transfer"
+import { PromptInput } from "@ninecode/schema/prompt-input"
 
 const executionCalls: Session.ID[] = []
 const interruptCalls: Session.ID[] = []
@@ -506,7 +506,7 @@ describe("Session.prompt", () => {
     Effect.gen(function* () {
       yield* setup
       const session = yield* Session.Service
-      const directory = yield* tmpdirScoped("opencode-session-prompt-")
+      const directory = yield* tmpdirScoped("ninecode-session-prompt-")
       const source = path.join(directory.path, "image.png")
       const bytes = Buffer.from(
         "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
@@ -538,7 +538,7 @@ describe("Session.prompt", () => {
     Effect.gen(function* () {
       yield* setup
       const session = yield* Session.Service
-      const directory = yield* tmpdirScoped("opencode-session-prompt-")
+      const directory = yield* tmpdirScoped("ninecode-session-prompt-")
       const source = path.join(directory.path, "screenshot.png")
       yield* Effect.promise(() => Bun.write(source, Buffer.from(pngBase64, "base64")))
       const bytes = yield* Effect.promise(() => Bun.file(source).arrayBuffer())

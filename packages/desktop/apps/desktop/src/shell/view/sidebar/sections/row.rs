@@ -9,9 +9,9 @@ use super::*;
 use crate::session_menu::Target;
 use crate::shell::navigation::row::{Design, LINE_GAP, Shown, TWO_LINE_H};
 use crate::shell::navigation::row_actions::{ACTION_BTN, ACTION_GAP, ActionRow, action_bar, actions_clear, visible_action_count};
-use opencode_feature_settings::new_navigation::RowAction;
+use ninecode_feature_settings::new_navigation::RowAction;
 use crate::tabs::sections::{self as sec, LIVE};
-use opencode_i18n::t;
+use ninecode_i18n::t;
 use rune::{Drag, PointerPress};
 use rune_kit::shell::TabItemStatus;
 
@@ -56,14 +56,14 @@ impl<'a> RowCtx<'a> {
         let current_tab = if s.settings_open() { None } else { s.current_tab_str() };
         let menu_on = s.kernel.slots.get(&crate::session_menu::MENUS).on.as_ref();
         Self {
-            pal_key: (p.theme, p.generation, p.dark, p.forced, p.readable, opencode_ui::readability::stamp()),
+            pal_key: (p.theme, p.generation, p.dark, p.forced, p.readable, ninecode_ui::readability::stamp()),
             icons_ver: (
                 rune::Tracked::id(&s.appearance_state.icons),
                 rune::Tracked::version(&s.appearance_state.icons),
             ),
             scale_bits: session_view::scroller::device_scale().to_bits(),
             font_epoch: rune::text::font_epoch(),
-            locale_id: opencode_i18n::locale().id(),
+            locale_id: ninecode_i18n::locale().id(),
             hover_none: session_view::style::hover_none(),
             reduced_motion,
             show_hints,
@@ -79,7 +79,7 @@ impl<'a> RowCtx<'a> {
 /// Returns `true` when `title` is guaranteed to align to the UI's inline-start edge under
 /// `Direction::Auto` (same-direction text with no strong opposite-direction characters).
 fn title_matches_ui_dir(title: &str) -> bool {
-    if opencode_i18n::direction() == opencode_i18n::Direction::Rtl {
+    if ninecode_i18n::direction() == ninecode_i18n::Direction::Rtl {
         return false;
     }
     !title.chars().any(|c| {

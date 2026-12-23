@@ -11,788 +11,788 @@ export interface GeneratedProviderPackage {
 }
 
 export const GENERATED_PROVIDER_PACKAGES: Readonly<Record<string, GeneratedProviderPackage>> = {
-  "@opencode/ai/providers/alibaba": {
-    load: () => import("@opencode/ai/providers/alibaba"),
+  "@ninecode/ai/providers/alibaba": {
+    load: () => import("@ninecode/ai/providers/alibaba"),
     provider: "alibaba",
     api: "chat-completions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/alibaba/chat": {
-    load: () => import("@opencode/ai/providers/alibaba/chat"),
+  "@ninecode/ai/providers/alibaba/chat": {
+    load: () => import("@ninecode/ai/providers/alibaba/chat"),
     provider: "alibaba",
     api: "chat-completions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/alibaba/embeddings": {
-    load: () => import("@opencode/ai/providers/alibaba/embeddings"),
+  "@ninecode/ai/providers/alibaba/embeddings": {
+    load: () => import("@ninecode/ai/providers/alibaba/embeddings"),
     provider: "alibaba",
     api: "openai-embeddings",
     auth: "api-key",
   },
-  "@opencode/ai/providers/alibaba/images": {
-    load: () => import("@opencode/ai/providers/alibaba/images"),
+  "@ninecode/ai/providers/alibaba/images": {
+    load: () => import("@ninecode/ai/providers/alibaba/images"),
     provider: "alibaba",
     api: "alibaba-images",
     auth: "api-key",
   },
-  "@opencode/ai/providers/alibaba/messages": {
-    load: () => import("@opencode/ai/providers/alibaba/messages"),
+  "@ninecode/ai/providers/alibaba/messages": {
+    load: () => import("@ninecode/ai/providers/alibaba/messages"),
     provider: "alibaba",
     api: "messages",
     auth: "api-key",
   },
-  "@opencode/ai/providers/alibaba/responses": {
-    load: () => import("@opencode/ai/providers/alibaba/responses"),
+  "@ninecode/ai/providers/alibaba/responses": {
+    load: () => import("@ninecode/ai/providers/alibaba/responses"),
     provider: "alibaba",
     api: "responses",
     auth: "api-key",
   },
-  "@opencode/ai/providers/amazon-bedrock": {
-    load: () => import("@opencode/ai/providers/amazon-bedrock"),
+  "@ninecode/ai/providers/amazon-bedrock": {
+    load: () => import("@ninecode/ai/providers/amazon-bedrock"),
     provider: "amazon-bedrock",
     api: "converse",
     auth: "sigv4",
   },
-  "@opencode/ai/providers/amazon-bedrock/mantle": {
-    load: () => import("@opencode/ai/providers/amazon-bedrock/mantle"),
+  "@ninecode/ai/providers/amazon-bedrock/mantle": {
+    load: () => import("@ninecode/ai/providers/amazon-bedrock/mantle"),
     provider: "amazon-bedrock",
     api: "responses",
     auth: "sigv4",
   },
-  "@opencode/ai/providers/amazon-bedrock/mantle/chat": {
-    load: () => import("@opencode/ai/providers/amazon-bedrock/mantle/chat"),
+  "@ninecode/ai/providers/amazon-bedrock/mantle/chat": {
+    load: () => import("@ninecode/ai/providers/amazon-bedrock/mantle/chat"),
     provider: "amazon-bedrock",
     api: "chat-completions",
     auth: "sigv4",
   },
-  "@opencode/ai/providers/amazon-bedrock/mantle/messages": {
-    load: () => import("@opencode/ai/providers/amazon-bedrock/mantle/messages"),
+  "@ninecode/ai/providers/amazon-bedrock/mantle/messages": {
+    load: () => import("@ninecode/ai/providers/amazon-bedrock/mantle/messages"),
     provider: "amazon-bedrock",
     api: "messages",
     auth: "sigv4",
   },
-  "@opencode/ai/providers/amazon-bedrock/mantle/responses": {
-    load: () => import("@opencode/ai/providers/amazon-bedrock/mantle/responses"),
+  "@ninecode/ai/providers/amazon-bedrock/mantle/responses": {
+    load: () => import("@ninecode/ai/providers/amazon-bedrock/mantle/responses"),
     provider: "amazon-bedrock",
     api: "responses",
     auth: "sigv4",
   },
-  "@opencode/ai/providers/anthropic": {
-    load: () => import("@opencode/ai/providers/anthropic"),
+  "@ninecode/ai/providers/anthropic": {
+    load: () => import("@ninecode/ai/providers/anthropic"),
     provider: "anthropic",
     api: "messages",
     auth: "auth-token",
   },
-  "@opencode/ai/providers/anthropic-compatible": {
-    load: () => import("@opencode/ai/providers/anthropic-compatible"),
+  "@ninecode/ai/providers/anthropic-compatible": {
+    load: () => import("@ninecode/ai/providers/anthropic-compatible"),
     provider: "anthropic-compatible",
     api: "messages",
     auth: "auth-token",
   },
-  "@opencode/ai/providers/azure": {
-    load: () => import("@opencode/ai/providers/azure"),
+  "@ninecode/ai/providers/azure": {
+    load: () => import("@ninecode/ai/providers/azure"),
     provider: "azure",
     api: "responses",
     auth: "api-key",
   },
-  "@opencode/ai/providers/azure/chat": {
-    load: () => import("@opencode/ai/providers/azure/chat"),
+  "@ninecode/ai/providers/azure/chat": {
+    load: () => import("@ninecode/ai/providers/azure/chat"),
     provider: "azure",
     api: "chat-completions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/azure/embeddings": {
-    load: () => import("@opencode/ai/providers/azure/embeddings"),
+  "@ninecode/ai/providers/azure/embeddings": {
+    load: () => import("@ninecode/ai/providers/azure/embeddings"),
     provider: "azure",
     api: "openai-embeddings",
     auth: "api-key",
   },
-  "@opencode/ai/providers/azure/images": {
-    load: () => import("@opencode/ai/providers/azure/images"),
+  "@ninecode/ai/providers/azure/images": {
+    load: () => import("@ninecode/ai/providers/azure/images"),
     provider: "azure",
     api: "openai-images",
     auth: "api-key",
   },
-  "@opencode/ai/providers/azure/messages": {
-    load: () => import("@opencode/ai/providers/azure/messages"),
+  "@ninecode/ai/providers/azure/messages": {
+    load: () => import("@ninecode/ai/providers/azure/messages"),
     provider: "azure",
     api: "messages",
     auth: "api-key",
   },
-  "@opencode/ai/providers/azure/responses": {
-    load: () => import("@opencode/ai/providers/azure/responses"),
+  "@ninecode/ai/providers/azure/responses": {
+    load: () => import("@ninecode/ai/providers/azure/responses"),
     provider: "azure",
     api: "responses",
     auth: "api-key",
   },
-  "@opencode/ai/providers/baseten": {
-    load: () => import("@opencode/ai/providers/baseten"),
+  "@ninecode/ai/providers/baseten": {
+    load: () => import("@ninecode/ai/providers/baseten"),
     provider: "baseten",
     api: "chat-completions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/baseten/decisions": {
-    load: () => import("@opencode/ai/providers/baseten/decisions"),
+  "@ninecode/ai/providers/baseten/decisions": {
+    load: () => import("@ninecode/ai/providers/baseten/decisions"),
     provider: "baseten",
     api: "baseten-system-one",
     auth: "api-key",
   },
-  "@opencode/ai/providers/byteplus/videos": {
-    load: () => import("@opencode/ai/providers/byteplus/videos"),
+  "@ninecode/ai/providers/byteplus/videos": {
+    load: () => import("@ninecode/ai/providers/byteplus/videos"),
     provider: "byteplus",
     api: "seedance-video",
     auth: "api-key",
   },
-  "@opencode/ai/providers/cerebras": {
-    load: () => import("@opencode/ai/providers/cerebras"),
+  "@ninecode/ai/providers/cerebras": {
+    load: () => import("@ninecode/ai/providers/cerebras"),
     provider: "cerebras",
     api: "chat-completions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/cloudflare-ai-gateway": {
-    load: () => import("@opencode/ai/providers/cloudflare-ai-gateway"),
+  "@ninecode/ai/providers/cloudflare-ai-gateway": {
+    load: () => import("@ninecode/ai/providers/cloudflare-ai-gateway"),
     provider: "cloudflare-ai-gateway",
     api: "chat-completions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/cloudflare-ai-gateway/decisions": {
-    load: () => import("@opencode/ai/providers/cloudflare-ai-gateway/decisions"),
+  "@ninecode/ai/providers/cloudflare-ai-gateway/decisions": {
+    load: () => import("@ninecode/ai/providers/cloudflare-ai-gateway/decisions"),
     provider: "cloudflare-ai-gateway",
     api: "cloudflare-run-decisions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/cloudflare-workers-ai": {
-    load: () => import("@opencode/ai/providers/cloudflare-workers-ai"),
+  "@ninecode/ai/providers/cloudflare-workers-ai": {
+    load: () => import("@ninecode/ai/providers/cloudflare-workers-ai"),
     provider: "cloudflare-workers-ai",
     api: "chat-completions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/cloudflare-workers-ai/decisions": {
-    load: () => import("@opencode/ai/providers/cloudflare-workers-ai/decisions"),
+  "@ninecode/ai/providers/cloudflare-workers-ai/decisions": {
+    load: () => import("@ninecode/ai/providers/cloudflare-workers-ai/decisions"),
     provider: "cloudflare-workers-ai",
     api: "cloudflare-run-decisions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/cloudflare-workers-ai/images": {
-    load: () => import("@opencode/ai/providers/cloudflare-workers-ai/images"),
+  "@ninecode/ai/providers/cloudflare-workers-ai/images": {
+    load: () => import("@ninecode/ai/providers/cloudflare-workers-ai/images"),
     provider: "cloudflare-workers-ai",
     api: "cloudflare-workers-ai-images",
     auth: "api-key",
   },
-  "@opencode/ai/providers/cohere": {
-    load: () => import("@opencode/ai/providers/cohere"),
+  "@ninecode/ai/providers/cohere": {
+    load: () => import("@ninecode/ai/providers/cohere"),
     provider: "cohere",
     api: "cohere-chat",
     auth: "api-key",
   },
-  "@opencode/ai/providers/cohere/chat": {
-    load: () => import("@opencode/ai/providers/cohere/chat"),
+  "@ninecode/ai/providers/cohere/chat": {
+    load: () => import("@ninecode/ai/providers/cohere/chat"),
     provider: "cohere",
     api: "chat-completions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/cohere/embeddings": {
-    load: () => import("@opencode/ai/providers/cohere/embeddings"),
+  "@ninecode/ai/providers/cohere/embeddings": {
+    load: () => import("@ninecode/ai/providers/cohere/embeddings"),
     provider: "cohere",
     api: "openai-embeddings",
     auth: "api-key",
   },
-  "@opencode/ai/providers/deepgram/transcriptions": {
-    load: () => import("@opencode/ai/providers/deepgram/transcriptions"),
+  "@ninecode/ai/providers/deepgram/transcriptions": {
+    load: () => import("@ninecode/ai/providers/deepgram/transcriptions"),
     provider: "deepgram",
     api: "deepgram-transcription",
     auth: "api-key",
   },
-  "@opencode/ai/providers/deepinfra": {
-    load: () => import("@opencode/ai/providers/deepinfra"),
+  "@ninecode/ai/providers/deepinfra": {
+    load: () => import("@ninecode/ai/providers/deepinfra"),
     provider: "deepinfra",
     api: "chat-completions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/deepinfra/embeddings": {
-    load: () => import("@opencode/ai/providers/deepinfra/embeddings"),
+  "@ninecode/ai/providers/deepinfra/embeddings": {
+    load: () => import("@ninecode/ai/providers/deepinfra/embeddings"),
     provider: "deepinfra",
     api: "openai-embeddings",
     auth: "api-key",
   },
-  "@opencode/ai/providers/deepinfra/images": {
-    load: () => import("@opencode/ai/providers/deepinfra/images"),
+  "@ninecode/ai/providers/deepinfra/images": {
+    load: () => import("@ninecode/ai/providers/deepinfra/images"),
     provider: "deepinfra",
     api: "openai-images",
     auth: "api-key",
   },
-  "@opencode/ai/providers/deepseek": {
-    load: () => import("@opencode/ai/providers/deepseek"),
+  "@ninecode/ai/providers/deepseek": {
+    load: () => import("@ninecode/ai/providers/deepseek"),
     provider: "deepseek",
     api: "chat-completions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/digitalocean": {
-    load: () => import("@opencode/ai/providers/digitalocean"),
+  "@ninecode/ai/providers/digitalocean": {
+    load: () => import("@ninecode/ai/providers/digitalocean"),
     provider: "digitalocean",
     api: "chat-completions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/digitalocean/decisions": {
-    load: () => import("@opencode/ai/providers/digitalocean/decisions"),
+  "@ninecode/ai/providers/digitalocean/decisions": {
+    load: () => import("@ninecode/ai/providers/digitalocean/decisions"),
     provider: "digitalocean",
     api: "system-one",
     auth: "api-key",
   },
-  "@opencode/ai/providers/digitalocean/embeddings": {
-    load: () => import("@opencode/ai/providers/digitalocean/embeddings"),
+  "@ninecode/ai/providers/digitalocean/embeddings": {
+    load: () => import("@ninecode/ai/providers/digitalocean/embeddings"),
     provider: "digitalocean",
     api: "openai-embeddings",
     auth: "api-key",
   },
-  "@opencode/ai/providers/digitalocean/images": {
-    load: () => import("@opencode/ai/providers/digitalocean/images"),
+  "@ninecode/ai/providers/digitalocean/images": {
+    load: () => import("@ninecode/ai/providers/digitalocean/images"),
     provider: "digitalocean",
     api: "openai-images",
     auth: "api-key",
   },
-  "@opencode/ai/providers/digitalocean/responses": {
-    load: () => import("@opencode/ai/providers/digitalocean/responses"),
+  "@ninecode/ai/providers/digitalocean/responses": {
+    load: () => import("@ninecode/ai/providers/digitalocean/responses"),
     provider: "digitalocean",
     api: "responses",
     auth: "api-key",
   },
-  "@opencode/ai/providers/fireworks": {
-    load: () => import("@opencode/ai/providers/fireworks"),
+  "@ninecode/ai/providers/fireworks": {
+    load: () => import("@ninecode/ai/providers/fireworks"),
     provider: "fireworks",
     api: "chat-completions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/fireworks/embeddings": {
-    load: () => import("@opencode/ai/providers/fireworks/embeddings"),
+  "@ninecode/ai/providers/fireworks/embeddings": {
+    load: () => import("@ninecode/ai/providers/fireworks/embeddings"),
     provider: "fireworks",
     api: "openai-embeddings",
     auth: "api-key",
   },
-  "@opencode/ai/providers/google": {
-    load: () => import("@opencode/ai/providers/google"),
+  "@ninecode/ai/providers/google": {
+    load: () => import("@ninecode/ai/providers/google"),
     provider: "google",
     api: "generate-content",
     auth: "api-key",
   },
-  "@opencode/ai/providers/google-vertex": {
-    load: () => import("@opencode/ai/providers/google-vertex"),
+  "@ninecode/ai/providers/google-vertex": {
+    load: () => import("@ninecode/ai/providers/google-vertex"),
     provider: "google-vertex",
     api: "generate-content",
     auth: "access-token",
   },
-  "@opencode/ai/providers/google-vertex-messages": {
-    load: () => import("@opencode/ai/providers/google-vertex-messages"),
+  "@ninecode/ai/providers/google-vertex-messages": {
+    load: () => import("@ninecode/ai/providers/google-vertex-messages"),
     provider: "google-vertex",
     api: "messages",
     auth: "access-token",
   },
-  "@opencode/ai/providers/google-vertex/chat": {
-    load: () => import("@opencode/ai/providers/google-vertex/chat"),
+  "@ninecode/ai/providers/google-vertex/chat": {
+    load: () => import("@ninecode/ai/providers/google-vertex/chat"),
     provider: "google-vertex",
     api: "chat-completions",
     auth: "access-token",
   },
-  "@opencode/ai/providers/google-vertex/embeddings": {
-    load: () => import("@opencode/ai/providers/google-vertex/embeddings"),
+  "@ninecode/ai/providers/google-vertex/embeddings": {
+    load: () => import("@ninecode/ai/providers/google-vertex/embeddings"),
     provider: "google-vertex",
     api: "google-vertex-predict-embeddings",
     auth: "access-token",
   },
-  "@opencode/ai/providers/google-vertex/gemini": {
-    load: () => import("@opencode/ai/providers/google-vertex/gemini"),
+  "@ninecode/ai/providers/google-vertex/gemini": {
+    load: () => import("@ninecode/ai/providers/google-vertex/gemini"),
     provider: "google-vertex",
     api: "generate-content",
     auth: "access-token",
   },
-  "@opencode/ai/providers/google-vertex/images": {
-    load: () => import("@opencode/ai/providers/google-vertex/images"),
+  "@ninecode/ai/providers/google-vertex/images": {
+    load: () => import("@ninecode/ai/providers/google-vertex/images"),
     provider: "google-vertex",
     api: "google-images",
     auth: "access-token",
   },
-  "@opencode/ai/providers/google-vertex/interactions": {
-    load: () => import("@opencode/ai/providers/google-vertex/interactions"),
+  "@ninecode/ai/providers/google-vertex/interactions": {
+    load: () => import("@ninecode/ai/providers/google-vertex/interactions"),
     provider: "google-vertex",
     api: "interactions",
     auth: "access-token",
   },
-  "@opencode/ai/providers/google-vertex/interactions-images": {
-    load: () => import("@opencode/ai/providers/google-vertex/interactions-images"),
+  "@ninecode/ai/providers/google-vertex/interactions-images": {
+    load: () => import("@ninecode/ai/providers/google-vertex/interactions-images"),
     provider: "google-vertex",
     api: "interactions-images",
     auth: "access-token",
   },
-  "@opencode/ai/providers/google-vertex/messages": {
-    load: () => import("@opencode/ai/providers/google-vertex/messages"),
+  "@ninecode/ai/providers/google-vertex/messages": {
+    load: () => import("@ninecode/ai/providers/google-vertex/messages"),
     provider: "google-vertex",
     api: "messages",
     auth: "access-token",
   },
-  "@opencode/ai/providers/google-vertex/mistral": {
-    load: () => import("@opencode/ai/providers/google-vertex/mistral"),
+  "@ninecode/ai/providers/google-vertex/mistral": {
+    load: () => import("@ninecode/ai/providers/google-vertex/mistral"),
     provider: "google-vertex",
     api: "mistral-chat",
     auth: "access-token",
   },
-  "@opencode/ai/providers/google-vertex/responses": {
-    load: () => import("@opencode/ai/providers/google-vertex/responses"),
+  "@ninecode/ai/providers/google-vertex/responses": {
+    load: () => import("@ninecode/ai/providers/google-vertex/responses"),
     provider: "google-vertex",
     api: "responses",
     auth: "access-token",
   },
-  "@opencode/ai/providers/google-vertex/speech": {
-    load: () => import("@opencode/ai/providers/google-vertex/speech"),
+  "@ninecode/ai/providers/google-vertex/speech": {
+    load: () => import("@ninecode/ai/providers/google-vertex/speech"),
     provider: "google-vertex",
     api: "google-speech",
     auth: "access-token",
   },
-  "@opencode/ai/providers/google-vertex/transcriptions": {
-    load: () => import("@opencode/ai/providers/google-vertex/transcriptions"),
+  "@ninecode/ai/providers/google-vertex/transcriptions": {
+    load: () => import("@ninecode/ai/providers/google-vertex/transcriptions"),
     provider: "google-vertex",
     api: "google-transcription",
     auth: "access-token",
   },
-  "@opencode/ai/providers/google/decisions": {
-    load: () => import("@opencode/ai/providers/google/decisions"),
+  "@ninecode/ai/providers/google/decisions": {
+    load: () => import("@ninecode/ai/providers/google/decisions"),
     provider: "google",
     api: "google-decisions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/google/embeddings": {
-    load: () => import("@opencode/ai/providers/google/embeddings"),
+  "@ninecode/ai/providers/google/embeddings": {
+    load: () => import("@ninecode/ai/providers/google/embeddings"),
     provider: "google",
     api: "google-embed-content",
     auth: "api-key",
   },
-  "@opencode/ai/providers/google/images": {
-    load: () => import("@opencode/ai/providers/google/images"),
+  "@ninecode/ai/providers/google/images": {
+    load: () => import("@ninecode/ai/providers/google/images"),
     provider: "google",
     api: "google-images",
     auth: "api-key",
   },
-  "@opencode/ai/providers/google/interactions": {
-    load: () => import("@opencode/ai/providers/google/interactions"),
+  "@ninecode/ai/providers/google/interactions": {
+    load: () => import("@ninecode/ai/providers/google/interactions"),
     provider: "google",
     api: "interactions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/google/interactions-images": {
-    load: () => import("@opencode/ai/providers/google/interactions-images"),
+  "@ninecode/ai/providers/google/interactions-images": {
+    load: () => import("@ninecode/ai/providers/google/interactions-images"),
     provider: "google",
     api: "interactions-images",
     auth: "api-key",
   },
-  "@opencode/ai/providers/google/speech": {
-    load: () => import("@opencode/ai/providers/google/speech"),
+  "@ninecode/ai/providers/google/speech": {
+    load: () => import("@ninecode/ai/providers/google/speech"),
     provider: "google",
     api: "google-speech",
     auth: "api-key",
   },
-  "@opencode/ai/providers/google/transcriptions": {
-    load: () => import("@opencode/ai/providers/google/transcriptions"),
+  "@ninecode/ai/providers/google/transcriptions": {
+    load: () => import("@ninecode/ai/providers/google/transcriptions"),
     provider: "google",
     api: "google-transcription",
     auth: "api-key",
   },
-  "@opencode/ai/providers/google/videos": {
-    load: () => import("@opencode/ai/providers/google/videos"),
+  "@ninecode/ai/providers/google/videos": {
+    load: () => import("@ninecode/ai/providers/google/videos"),
     provider: "google",
     api: "google-interactions-video",
     auth: "api-key",
   },
-  "@opencode/ai/providers/groq": {
-    load: () => import("@opencode/ai/providers/groq"),
+  "@ninecode/ai/providers/groq": {
+    load: () => import("@ninecode/ai/providers/groq"),
     provider: "groq",
     api: "chat-completions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/meta": {
-    load: () => import("@opencode/ai/providers/meta"),
+  "@ninecode/ai/providers/meta": {
+    load: () => import("@ninecode/ai/providers/meta"),
     provider: "meta",
     api: "responses",
     auth: "api-key",
   },
-  "@opencode/ai/providers/meta/chat": {
-    load: () => import("@opencode/ai/providers/meta/chat"),
+  "@ninecode/ai/providers/meta/chat": {
+    load: () => import("@ninecode/ai/providers/meta/chat"),
     provider: "meta",
     api: "chat-completions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/meta/images": {
-    load: () => import("@opencode/ai/providers/meta/images"),
+  "@ninecode/ai/providers/meta/images": {
+    load: () => import("@ninecode/ai/providers/meta/images"),
     provider: "meta",
     api: "meta-images",
     auth: "api-key",
   },
-  "@opencode/ai/providers/meta/messages": {
-    load: () => import("@opencode/ai/providers/meta/messages"),
+  "@ninecode/ai/providers/meta/messages": {
+    load: () => import("@ninecode/ai/providers/meta/messages"),
     provider: "meta",
     api: "messages",
     auth: "api-key",
   },
-  "@opencode/ai/providers/meta/responses": {
-    load: () => import("@opencode/ai/providers/meta/responses"),
+  "@ninecode/ai/providers/meta/responses": {
+    load: () => import("@ninecode/ai/providers/meta/responses"),
     provider: "meta",
     api: "responses",
     auth: "api-key",
   },
-  "@opencode/ai/providers/meta/videos": {
-    load: () => import("@opencode/ai/providers/meta/videos"),
+  "@ninecode/ai/providers/meta/videos": {
+    load: () => import("@ninecode/ai/providers/meta/videos"),
     provider: "meta",
     api: "meta-video",
     auth: "api-key",
   },
-  "@opencode/ai/providers/minimax": {
-    load: () => import("@opencode/ai/providers/minimax"),
+  "@ninecode/ai/providers/minimax": {
+    load: () => import("@ninecode/ai/providers/minimax"),
     provider: "minimax",
     api: "messages",
     auth: "api-key",
   },
-  "@opencode/ai/providers/minimax/chat": {
-    load: () => import("@opencode/ai/providers/minimax/chat"),
+  "@ninecode/ai/providers/minimax/chat": {
+    load: () => import("@ninecode/ai/providers/minimax/chat"),
     provider: "minimax",
     api: "chat-completions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/minimax/images": {
-    load: () => import("@opencode/ai/providers/minimax/images"),
+  "@ninecode/ai/providers/minimax/images": {
+    load: () => import("@ninecode/ai/providers/minimax/images"),
     provider: "minimax",
     api: "minimax-images",
     auth: "api-key",
   },
-  "@opencode/ai/providers/minimax/messages": {
-    load: () => import("@opencode/ai/providers/minimax/messages"),
+  "@ninecode/ai/providers/minimax/messages": {
+    load: () => import("@ninecode/ai/providers/minimax/messages"),
     provider: "minimax",
     api: "messages",
     auth: "api-key",
   },
-  "@opencode/ai/providers/minimax/responses": {
-    load: () => import("@opencode/ai/providers/minimax/responses"),
+  "@ninecode/ai/providers/minimax/responses": {
+    load: () => import("@ninecode/ai/providers/minimax/responses"),
     provider: "minimax",
     api: "responses",
     auth: "api-key",
   },
-  "@opencode/ai/providers/minimax/videos": {
-    load: () => import("@opencode/ai/providers/minimax/videos"),
+  "@ninecode/ai/providers/minimax/videos": {
+    load: () => import("@ninecode/ai/providers/minimax/videos"),
     provider: "minimax",
     api: "minimax-video",
     auth: "api-key",
   },
-  "@opencode/ai/providers/mistral": {
-    load: () => import("@opencode/ai/providers/mistral"),
+  "@ninecode/ai/providers/mistral": {
+    load: () => import("@ninecode/ai/providers/mistral"),
     provider: "mistral",
     api: "mistral-chat",
     auth: "api-key",
   },
-  "@opencode/ai/providers/moonshot": {
-    load: () => import("@opencode/ai/providers/moonshot"),
+  "@ninecode/ai/providers/moonshot": {
+    load: () => import("@ninecode/ai/providers/moonshot"),
     provider: "moonshotai",
     api: "chat-completions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/moonshot/chat": {
-    load: () => import("@opencode/ai/providers/moonshot/chat"),
+  "@ninecode/ai/providers/moonshot/chat": {
+    load: () => import("@ninecode/ai/providers/moonshot/chat"),
     provider: "moonshotai",
     api: "chat-completions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/moonshot/messages": {
-    load: () => import("@opencode/ai/providers/moonshot/messages"),
+  "@ninecode/ai/providers/moonshot/messages": {
+    load: () => import("@ninecode/ai/providers/moonshot/messages"),
     provider: "moonshotai",
     api: "messages",
     auth: "api-key",
   },
-  "@opencode/ai/providers/moonshot/responses": {
-    load: () => import("@opencode/ai/providers/moonshot/responses"),
+  "@ninecode/ai/providers/moonshot/responses": {
+    load: () => import("@ninecode/ai/providers/moonshot/responses"),
     provider: "moonshotai",
     api: "responses",
     auth: "api-key",
   },
-  "@opencode/ai/providers/openai": {
-    load: () => import("@opencode/ai/providers/openai"),
+  "@ninecode/ai/providers/openai": {
+    load: () => import("@ninecode/ai/providers/openai"),
     provider: "openai",
     api: "responses",
     auth: "api-key",
   },
-  "@opencode/ai/providers/openai-compatible": {
-    load: () => import("@opencode/ai/providers/openai-compatible"),
+  "@ninecode/ai/providers/openai-compatible": {
+    load: () => import("@ninecode/ai/providers/openai-compatible"),
     provider: "openai-compatible",
     api: "chat-completions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/openai-compatible/decisions": {
-    load: () => import("@opencode/ai/providers/openai-compatible/decisions"),
+  "@ninecode/ai/providers/openai-compatible/decisions": {
+    load: () => import("@ninecode/ai/providers/openai-compatible/decisions"),
     provider: "openai-compatible",
     api: "system-one",
     auth: "api-key",
   },
-  "@opencode/ai/providers/openai-compatible/embeddings": {
-    load: () => import("@opencode/ai/providers/openai-compatible/embeddings"),
+  "@ninecode/ai/providers/openai-compatible/embeddings": {
+    load: () => import("@ninecode/ai/providers/openai-compatible/embeddings"),
     provider: "openai-compatible",
     api: "openai-embeddings",
     auth: "api-key",
   },
-  "@opencode/ai/providers/openai-compatible/images": {
-    load: () => import("@opencode/ai/providers/openai-compatible/images"),
+  "@ninecode/ai/providers/openai-compatible/images": {
+    load: () => import("@ninecode/ai/providers/openai-compatible/images"),
     provider: "openai-compatible",
     api: "openai-images",
     auth: "api-key",
   },
-  "@opencode/ai/providers/openai-compatible/responses": {
-    load: () => import("@opencode/ai/providers/openai-compatible/responses"),
+  "@ninecode/ai/providers/openai-compatible/responses": {
+    load: () => import("@ninecode/ai/providers/openai-compatible/responses"),
     provider: "openai-compatible",
     api: "responses",
     auth: "api-key",
   },
-  "@opencode/ai/providers/openai-compatible/speech": {
-    load: () => import("@opencode/ai/providers/openai-compatible/speech"),
+  "@ninecode/ai/providers/openai-compatible/speech": {
+    load: () => import("@ninecode/ai/providers/openai-compatible/speech"),
     provider: "openai-compatible",
     api: "openai-speech",
     auth: "api-key",
   },
-  "@opencode/ai/providers/openai-compatible/transcriptions": {
-    load: () => import("@opencode/ai/providers/openai-compatible/transcriptions"),
+  "@ninecode/ai/providers/openai-compatible/transcriptions": {
+    load: () => import("@ninecode/ai/providers/openai-compatible/transcriptions"),
     provider: "openai-compatible",
     api: "openai-transcription",
     auth: "api-key",
   },
-  "@opencode/ai/providers/openai/chat": {
-    load: () => import("@opencode/ai/providers/openai/chat"),
+  "@ninecode/ai/providers/openai/chat": {
+    load: () => import("@ninecode/ai/providers/openai/chat"),
     provider: "openai",
     api: "chat-completions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/openai/decisions": {
-    load: () => import("@opencode/ai/providers/openai/decisions"),
+  "@ninecode/ai/providers/openai/decisions": {
+    load: () => import("@ninecode/ai/providers/openai/decisions"),
     provider: "openai",
     api: "openai-decisions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/openai/embeddings": {
-    load: () => import("@opencode/ai/providers/openai/embeddings"),
+  "@ninecode/ai/providers/openai/embeddings": {
+    load: () => import("@ninecode/ai/providers/openai/embeddings"),
     provider: "openai",
     api: "openai-embeddings",
     auth: "api-key",
   },
-  "@opencode/ai/providers/openai/images": {
-    load: () => import("@opencode/ai/providers/openai/images"),
+  "@ninecode/ai/providers/openai/images": {
+    load: () => import("@ninecode/ai/providers/openai/images"),
     provider: "openai",
     api: "openai-images",
     auth: "api-key",
   },
-  "@opencode/ai/providers/openai/responses": {
-    load: () => import("@opencode/ai/providers/openai/responses"),
+  "@ninecode/ai/providers/openai/responses": {
+    load: () => import("@ninecode/ai/providers/openai/responses"),
     provider: "openai",
     api: "responses",
     auth: "api-key",
   },
-  "@opencode/ai/providers/openai/speech": {
-    load: () => import("@opencode/ai/providers/openai/speech"),
+  "@ninecode/ai/providers/openai/speech": {
+    load: () => import("@ninecode/ai/providers/openai/speech"),
     provider: "openai",
     api: "openai-speech",
     auth: "api-key",
   },
-  "@opencode/ai/providers/openai/transcriptions": {
-    load: () => import("@opencode/ai/providers/openai/transcriptions"),
+  "@ninecode/ai/providers/openai/transcriptions": {
+    load: () => import("@ninecode/ai/providers/openai/transcriptions"),
     provider: "openai",
     api: "openai-transcription",
     auth: "api-key",
   },
-  "@opencode/ai/providers/opencode": {
-    load: () => import("@opencode/ai/providers/opencode"),
-    provider: "opencode",
+  "@ninecode/ai/providers/ninecode": {
+    load: () => import("@ninecode/ai/providers/ninecode"),
+    provider: "ninecode",
     api: "chat-completions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/opencode/decisions": {
-    load: () => import("@opencode/ai/providers/opencode/decisions"),
-    provider: "opencode",
+  "@ninecode/ai/providers/ninecode/decisions": {
+    load: () => import("@ninecode/ai/providers/ninecode/decisions"),
+    provider: "ninecode",
     api: "system-one",
     auth: "api-key",
   },
-  "@opencode/ai/providers/opencode/speech": {
-    load: () => import("@opencode/ai/providers/opencode/speech"),
-    provider: "opencode",
+  "@ninecode/ai/providers/ninecode/speech": {
+    load: () => import("@ninecode/ai/providers/ninecode/speech"),
+    provider: "ninecode",
     api: "openai-speech",
     auth: "api-key",
   },
-  "@opencode/ai/providers/opencode/transcriptions": {
-    load: () => import("@opencode/ai/providers/opencode/transcriptions"),
-    provider: "opencode",
+  "@ninecode/ai/providers/ninecode/transcriptions": {
+    load: () => import("@ninecode/ai/providers/ninecode/transcriptions"),
+    provider: "ninecode",
     api: "openai-transcription",
     auth: "api-key",
   },
-  "@opencode/ai/providers/openrouter": {
-    load: () => import("@opencode/ai/providers/openrouter"),
+  "@ninecode/ai/providers/openrouter": {
+    load: () => import("@ninecode/ai/providers/openrouter"),
     provider: "openrouter",
     api: "chat-completions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/openrouter/decisions": {
-    load: () => import("@opencode/ai/providers/openrouter/decisions"),
+  "@ninecode/ai/providers/openrouter/decisions": {
+    load: () => import("@ninecode/ai/providers/openrouter/decisions"),
     provider: "openrouter",
     api: "system-one",
     auth: "api-key",
   },
-  "@opencode/ai/providers/openrouter/embeddings": {
-    load: () => import("@opencode/ai/providers/openrouter/embeddings"),
+  "@ninecode/ai/providers/openrouter/embeddings": {
+    load: () => import("@ninecode/ai/providers/openrouter/embeddings"),
     provider: "openrouter",
     api: "openai-embeddings",
     auth: "api-key",
   },
-  "@opencode/ai/providers/openrouter/images": {
-    load: () => import("@opencode/ai/providers/openrouter/images"),
+  "@ninecode/ai/providers/openrouter/images": {
+    load: () => import("@ninecode/ai/providers/openrouter/images"),
     provider: "openrouter",
     api: "openai-images",
     auth: "api-key",
   },
-  "@opencode/ai/providers/openrouter/responses": {
-    load: () => import("@opencode/ai/providers/openrouter/responses"),
+  "@ninecode/ai/providers/openrouter/responses": {
+    load: () => import("@ninecode/ai/providers/openrouter/responses"),
     provider: "openrouter",
     api: "responses",
     auth: "api-key",
   },
-  "@opencode/ai/providers/openrouter/videos": {
-    load: () => import("@opencode/ai/providers/openrouter/videos"),
+  "@ninecode/ai/providers/openrouter/videos": {
+    load: () => import("@ninecode/ai/providers/openrouter/videos"),
     provider: "openrouter",
     api: "openrouter-video",
     auth: "api-key",
   },
-  "@opencode/ai/providers/togetherai": {
-    load: () => import("@opencode/ai/providers/togetherai"),
+  "@ninecode/ai/providers/togetherai": {
+    load: () => import("@ninecode/ai/providers/togetherai"),
     provider: "togetherai",
     api: "chat-completions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/typesafe-ai/decisions": {
-    load: () => import("@opencode/ai/providers/typesafe-ai/decisions"),
+  "@ninecode/ai/providers/typesafe-ai/decisions": {
+    load: () => import("@ninecode/ai/providers/typesafe-ai/decisions"),
     provider: "typesafe-ai",
     api: "system-one",
     auth: "api-key",
   },
-  "@opencode/ai/providers/venice": {
-    load: () => import("@opencode/ai/providers/venice"),
+  "@ninecode/ai/providers/venice": {
+    load: () => import("@ninecode/ai/providers/venice"),
     provider: "venice",
     api: "chat-completions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/venice/responses": {
-    load: () => import("@opencode/ai/providers/venice/responses"),
+  "@ninecode/ai/providers/venice/responses": {
+    load: () => import("@ninecode/ai/providers/venice/responses"),
     provider: "venice",
     api: "responses",
     auth: "api-key",
   },
-  "@opencode/ai/providers/vercel-ai-gateway": {
-    load: () => import("@opencode/ai/providers/vercel-ai-gateway"),
+  "@ninecode/ai/providers/vercel-ai-gateway": {
+    load: () => import("@ninecode/ai/providers/vercel-ai-gateway"),
     provider: "vercel-ai-gateway",
     api: "messages",
     auth: "api-key",
   },
-  "@opencode/ai/providers/vercel-ai-gateway/chat": {
-    load: () => import("@opencode/ai/providers/vercel-ai-gateway/chat"),
+  "@ninecode/ai/providers/vercel-ai-gateway/chat": {
+    load: () => import("@ninecode/ai/providers/vercel-ai-gateway/chat"),
     provider: "vercel-ai-gateway",
     api: "chat-completions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/vercel-ai-gateway/decisions": {
-    load: () => import("@opencode/ai/providers/vercel-ai-gateway/decisions"),
+  "@ninecode/ai/providers/vercel-ai-gateway/decisions": {
+    load: () => import("@ninecode/ai/providers/vercel-ai-gateway/decisions"),
     provider: "vercel-ai-gateway",
     api: "openai-decisions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/vercel-ai-gateway/embeddings": {
-    load: () => import("@opencode/ai/providers/vercel-ai-gateway/embeddings"),
+  "@ninecode/ai/providers/vercel-ai-gateway/embeddings": {
+    load: () => import("@ninecode/ai/providers/vercel-ai-gateway/embeddings"),
     provider: "vercel-ai-gateway",
     api: "openai-embeddings",
     auth: "api-key",
   },
-  "@opencode/ai/providers/vercel-ai-gateway/images": {
-    load: () => import("@opencode/ai/providers/vercel-ai-gateway/images"),
+  "@ninecode/ai/providers/vercel-ai-gateway/images": {
+    load: () => import("@ninecode/ai/providers/vercel-ai-gateway/images"),
     provider: "vercel-ai-gateway",
     api: "openai-images",
     auth: "api-key",
   },
-  "@opencode/ai/providers/vercel-ai-gateway/messages": {
-    load: () => import("@opencode/ai/providers/vercel-ai-gateway/messages"),
+  "@ninecode/ai/providers/vercel-ai-gateway/messages": {
+    load: () => import("@ninecode/ai/providers/vercel-ai-gateway/messages"),
     provider: "vercel-ai-gateway",
     api: "messages",
     auth: "api-key",
   },
-  "@opencode/ai/providers/vercel-ai-gateway/responses": {
-    load: () => import("@opencode/ai/providers/vercel-ai-gateway/responses"),
+  "@ninecode/ai/providers/vercel-ai-gateway/responses": {
+    load: () => import("@ninecode/ai/providers/vercel-ai-gateway/responses"),
     provider: "vercel-ai-gateway",
     api: "responses",
     auth: "api-key",
   },
-  "@opencode/ai/providers/volcengine/videos": {
-    load: () => import("@opencode/ai/providers/volcengine/videos"),
+  "@ninecode/ai/providers/volcengine/videos": {
+    load: () => import("@ninecode/ai/providers/volcengine/videos"),
     provider: "volcengine",
     api: "seedance-video",
     auth: "api-key",
   },
-  "@opencode/ai/providers/xai": {
-    load: () => import("@opencode/ai/providers/xai"),
+  "@ninecode/ai/providers/xai": {
+    load: () => import("@ninecode/ai/providers/xai"),
     provider: "xai",
     api: "responses",
     auth: "api-key",
   },
-  "@opencode/ai/providers/xai/images": {
-    load: () => import("@opencode/ai/providers/xai/images"),
+  "@ninecode/ai/providers/xai/images": {
+    load: () => import("@ninecode/ai/providers/xai/images"),
     provider: "xai",
     api: "xai-images",
     auth: "api-key",
   },
-  "@opencode/ai/providers/xai/speech": {
-    load: () => import("@opencode/ai/providers/xai/speech"),
+  "@ninecode/ai/providers/xai/speech": {
+    load: () => import("@ninecode/ai/providers/xai/speech"),
     provider: "xai",
     api: "xai-speech",
     auth: "api-key",
   },
-  "@opencode/ai/providers/xai/videos": {
-    load: () => import("@opencode/ai/providers/xai/videos"),
+  "@ninecode/ai/providers/xai/videos": {
+    load: () => import("@ninecode/ai/providers/xai/videos"),
     provider: "xai",
     api: "xai-video",
     auth: "api-key",
   },
-  "@opencode/ai/providers/zai": {
-    load: () => import("@opencode/ai/providers/zai"),
+  "@ninecode/ai/providers/zai": {
+    load: () => import("@ninecode/ai/providers/zai"),
     provider: "zai",
     api: "chat-completions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/zai-coding-plan": {
-    load: () => import("@opencode/ai/providers/zai-coding-plan"),
+  "@ninecode/ai/providers/zai-coding-plan": {
+    load: () => import("@ninecode/ai/providers/zai-coding-plan"),
     provider: "zai-coding-plan",
     api: "chat-completions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/zai-coding-plan/chat": {
-    load: () => import("@opencode/ai/providers/zai-coding-plan/chat"),
+  "@ninecode/ai/providers/zai-coding-plan/chat": {
+    load: () => import("@ninecode/ai/providers/zai-coding-plan/chat"),
     provider: "zai-coding-plan",
     api: "chat-completions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/zai-coding-plan/messages": {
-    load: () => import("@opencode/ai/providers/zai-coding-plan/messages"),
+  "@ninecode/ai/providers/zai-coding-plan/messages": {
+    load: () => import("@ninecode/ai/providers/zai-coding-plan/messages"),
     provider: "zai-coding-plan",
     api: "messages",
     auth: "api-key",
   },
-  "@opencode/ai/providers/zai-coding-plan/responses": {
-    load: () => import("@opencode/ai/providers/zai-coding-plan/responses"),
+  "@ninecode/ai/providers/zai-coding-plan/responses": {
+    load: () => import("@ninecode/ai/providers/zai-coding-plan/responses"),
     provider: "zai-coding-plan",
     api: "responses",
     auth: "api-key",
   },
-  "@opencode/ai/providers/zai/chat": {
-    load: () => import("@opencode/ai/providers/zai/chat"),
+  "@ninecode/ai/providers/zai/chat": {
+    load: () => import("@ninecode/ai/providers/zai/chat"),
     provider: "zai",
     api: "chat-completions",
     auth: "api-key",
   },
-  "@opencode/ai/providers/zai/images": {
-    load: () => import("@opencode/ai/providers/zai/images"),
+  "@ninecode/ai/providers/zai/images": {
+    load: () => import("@ninecode/ai/providers/zai/images"),
     provider: "zai",
     api: "zai-images",
     auth: "api-key",

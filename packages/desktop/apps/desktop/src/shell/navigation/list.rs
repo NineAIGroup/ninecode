@@ -1,5 +1,5 @@
 //! New navigation Sessions mode sidebar view
-//! (`packages/app/src/shell/navigation/{sidebar,list}.tsx`, `opencode#67793`),
+//! (`packages/app/src/shell/navigation/{sidebar,list}.tsx`, `ninecode#67793`),
 //! virtualized natively inside `nav-sessions-scroll` via Rune's `El::virtual_rows`.
 
 mod section;
@@ -7,12 +7,12 @@ mod section;
 use std::rc::Rc;
 use std::time::Duration;
 
-use opencode_feature_settings::new_navigation::RowAction;
-use opencode_i18n::t;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::Pal;
+use ninecode_feature_settings::new_navigation::RowAction;
+use ninecode_i18n::t;
+use ninecode_ui::focus::FocusExt;
+use ninecode_ui::palette::Pal;
 use rune::{Color, El, Key, KeyEvent, Mods, Tx, col, el, icon, row, text};
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 
 use super::row::{ROW_GAP, Shown, render_row, render_section_rows};
 use super::view_model::{HiddenMark, ListView, NavLine, Row, Section, SectionHeading, SectionKind};
@@ -248,8 +248,8 @@ pub fn view(s: &App, p: &Pal) -> El {
     let auto_active = *s.route == Route::Automations && !s.settings_open();
     let home_active = s.home_shown();
     let actions_ver = (
-        (p.theme, p.generation, p.dark, p.forced, p.readable, opencode_ui::readability::stamp()),
-        opencode_i18n::locale().id(),
+        (p.theme, p.generation, p.dark, p.forced, p.readable, ninecode_ui::readability::stamp()),
+        ninecode_i18n::locale().id(),
         home_active,
         auto_active,
     );
@@ -379,7 +379,7 @@ pub fn view(s: &App, p: &Pal) -> El {
     // anchoring, as side tabs have none: holding the top row in place scrolled at once under a
     // row leaving above it, cancelling its glide.
     let viewport = col().grow(1.0).shrink().min_h(0.0).ml(-GUTTER);
-    let scroller = opencode_ui::scroller::scroller(SCROLL_KEY).hidden(viewport, col().key(GUTTER_KEY).w_full().pl(GUTTER).child(body));
+    let scroller = ninecode_ui::scroller::scroller(SCROLL_KEY).hidden(viewport, col().key(GUTTER_KEY).w_full().pl(GUTTER).child(body));
 
     let shelf = shelf_idx.map(|idx| {
         let sec = &list_view.sections[idx];
@@ -398,7 +398,7 @@ pub fn view(s: &App, p: &Pal) -> El {
             .child(render_section_header(s, p, sec, false));
         if !sec.rows.is_empty() {
             let rows = render_section_rows(s, p, sec, input.selected.as_deref(), shown, &input.servers, &settings.row_actions);
-            tray = tray.child(opencode_ui::scroller::scroller(SHELF_SCROLL_KEY).hidden(
+            tray = tray.child(ninecode_ui::scroller::scroller(SHELF_SCROLL_KEY).hidden(
                 col().w_full().shrink().min_h(0.0).pl(INSET_START).pr(INSET_END + GAP_ROOM),
                 rows,
             ));

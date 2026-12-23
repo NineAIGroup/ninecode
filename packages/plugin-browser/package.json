@@ -1,13 +1,13 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@opencode/plugin-browser",
+  "name": "@ninecode/plugin-browser",
   "version": "2.6.3",
-  "description": "OpenCode's desktop browser plugin",
+  "description": "NineCode's desktop browser plugin",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anomalyco/opencode.git",
+    "url": "git+https://github.com/anomalyco/ninecode.git",
     "directory": "packages/plugin-browser"
   },
   "publishConfig": {
@@ -33,9 +33,9 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@opencode/plugin": "workspace:*",
-    "@opencode/schema": "workspace:*",
-    "@opencode/util": "workspace:*",
+    "@ninecode/plugin": "workspace:*",
+    "@ninecode/schema": "workspace:*",
+    "@ninecode/util": "workspace:*",
     "effect": "catalog:"
   },
   "devDependencies": {

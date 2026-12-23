@@ -1,5 +1,5 @@
 //! The changes a script made to files (`session-ui/src/tools/tool-renderer.tsx`'s
-//! `ScriptChanges`, `ScriptChangeGroup`, `opencode#66751`):
+//! `ScriptChanges`, `ScriptChangeGroup`, `ninecode#66751`):
 //! consecutive file changes (both diff-bearing accordions via [`super::files::stacked_script_changes`]
 //! and non-diff 32 pt rows via [`super::files::counts_row_summary`]) share one stacked bordered
 //! card with shared outer corners and 1 pt overlapped dividers. Repeated diff-bearing changes to
@@ -8,7 +8,7 @@
 use std::fmt::Write as _;
 use std::hash::{Hash, Hasher};
 
-use opencode_kit::model::{ToolFileSummary, ToolPayload, ToolStatus};
+use ninecode_kit::model::{ToolFileSummary, ToolPayload, ToolStatus};
 use rune::{El, col};
 
 use super::{Call, Ctx, relative, sub_key, write_file_disclosure_key, write_script_file_disclosure_key};
@@ -208,7 +208,7 @@ fn estimate_files_row_lower_bound_in(
                     continue;
                 };
                 if !file.is_card() {
-                    if file.status == Some(opencode_kit::model::FileChangeStatus::Deleted) {
+                    if file.status == Some(ninecode_kit::model::FileChangeStatus::Deleted) {
                         if !items.iter().any(|it| it.1 == &*file.file)
                             && !deleted_plain.contains(&&*file.file)
                         {
@@ -398,7 +398,7 @@ fn estimate_changes_height_in<'f>(
             let (m, sc, idx, file, _) = list[i];
             let expandable = file.is_card()
                 || match file.status {
-                    Some(opencode_kit::model::FileChangeStatus::Deleted) => {
+                    Some(ninecode_kit::model::FileChangeStatus::Deleted) => {
                         matches!(fallback(m, &file.file), crate::ScriptFileFallback::Diff(_))
                     }
                     _ => true,
@@ -506,7 +506,7 @@ pub(crate) fn is_expandable<S: TimelineHost>(
         return true;
     }
     match file.status {
-        Some(opencode_kit::model::FileChangeStatus::Deleted) => {
+        Some(ninecode_kit::model::FileChangeStatus::Deleted) => {
             matches!(
                 s.script_file_fallback(session, msg, &file.file, false),
                 crate::ScriptFileFallback::Diff(_)
@@ -528,7 +528,7 @@ fn has_open_fallback_in(
         if let crate::turns::Step::Change { file, .. } = st
             && !file.is_card()
         {
-            if file.status == Some(opencode_kit::model::FileChangeStatus::Deleted) {
+            if file.status == Some(ninecode_kit::model::FileChangeStatus::Deleted) {
                 return true;
             }
             any_patchless = true;
@@ -684,7 +684,7 @@ fn blocks<Id>(
 }
 
 /// A script's changes, `(msg, script, index, file_summary, script_payload)` in order
-/// (`ScriptChanges`, `tool-renderer.tsx:1178-1292`, `opencode#66751`). Consecutive changes share
+/// (`ScriptChanges`, `tool-renderer.tsx:1178-1292`, `ninecode#66751`). Consecutive changes share
 /// one stacked card, with diff-bearing accordions first (merging repeated edits to the same path
 /// and extracting `script_payload.file_patch(raw_index)` only when a file row opens or chains) and non-diff
 /// counts rows sorted to the bottom directly from [`ToolFileSummary`]; a non-empty script `Output`
@@ -700,7 +700,7 @@ pub fn changes<S: TimelineHost, Id: AsRef<str>>(
     // across the script, including changes after an Output row, for the file menu.
     let mut deleted = std::collections::BTreeSet::new();
     for (_, _, _, file, _) in list {
-        if file.status == Some(opencode_kit::model::FileChangeStatus::Deleted) {
+        if file.status == Some(ninecode_kit::model::FileChangeStatus::Deleted) {
             deleted.insert(file.file.as_ref());
         } else {
             deleted.remove(file.file.as_ref());
@@ -792,7 +792,7 @@ pub fn changes<S: TimelineHost, Id: AsRef<str>>(
                 let call = Call::from_payload(script_id, "execute", &meta.status, last_payload);
                 super::execute::output_row_for_call(s, p, cx.session, &call, true)
             };
-            // `margin-top: calc(var(--timeline-gap-m) - var(--execute-line-trim))` (20 - 2 = 18 pt, `timeline-next.css:80`, `opencode#67434`).
+            // `margin-top: calc(var(--timeline-gap-m) - var(--execute-line-trim))` (20 - 2 = 18 pt, `timeline-next.css:80`, `ninecode#67434`).
             out = out.child(output_el.mt(crate::timeline::rhythm::M - 2.0));
         }
     }

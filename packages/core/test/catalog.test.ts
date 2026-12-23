@@ -1,22 +1,22 @@
 import { describe, expect } from "bun:test"
-import { ChatCompletions } from "@opencode/ai/apis"
+import { ChatCompletions } from "@ninecode/ai/apis"
 import { Effect, Fiber, Layer, Ref, Stream } from "effect"
-import { Integration } from "@opencode/core/integration"
-import { Credential } from "@opencode/core/credential"
-import { Database } from "@opencode/core/database/database"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Bus } from "@opencode/core/bus"
-import { Location } from "@opencode/core/location"
-import { Model } from "@opencode/core/model"
-import { ModelResolver } from "@opencode/core/model-resolver"
-import { Provider } from "@opencode/core/provider"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { AbsolutePath } from "@opencode/core/schema"
-import { SessionTable } from "@opencode/core/session/sql"
-import { Project } from "@opencode/schema/project"
-import { Session } from "@opencode/schema/session"
-import { Money } from "@opencode/schema/money"
+import { Integration } from "@ninecode/core/integration"
+import { Credential } from "@ninecode/core/credential"
+import { Database } from "@ninecode/core/database/database"
+import { AppNodeBuilder } from "@ninecode/core/effect/app-node-builder"
+import { LayerNode } from "@ninecode/util/effect/layer-node"
+import { Bus } from "@ninecode/core/bus"
+import { Location } from "@ninecode/core/location"
+import { Model } from "@ninecode/core/model"
+import { ModelResolver } from "@ninecode/core/model-resolver"
+import { Provider } from "@ninecode/core/provider"
+import { ProjectTable } from "@ninecode/core/project/sql"
+import { AbsolutePath } from "@ninecode/core/schema"
+import { SessionTable } from "@ninecode/core/session/sql"
+import { Project } from "@ninecode/schema/project"
+import { Session } from "@ninecode/schema/session"
+import { Money } from "@ninecode/schema/money"
 import { withEnv } from "./fixture/env"
 import { location } from "./fixture/location"
 import { testEffect } from "./lib/effect"
@@ -48,7 +48,7 @@ describe("Provider and Model", () => {
         yield* providers.transform((editor) => editor.update(providerID, () => {}))
         yield* models.transform((editor) =>
           editor.update(providerID, modelID, (model) => {
-            model.package = path === "aisdk" ? Provider.aisdk("@ai-sdk/fixture") : "@opencode/ai/providers/openai"
+            model.package = path === "aisdk" ? Provider.aisdk("@ai-sdk/fixture") : "@ninecode/ai/providers/openai"
             model.settings = {
               apiKey: path === "empty-key" ? "" : "fixture-key",
               baseURL: "https://fixture.example/v1",
@@ -503,12 +503,12 @@ describe("Provider and Model", () => {
       })
 
       expect(required(yield* providers.get(providerID))).toMatchObject({
-        package: "@opencode/ai/providers/amazon-bedrock",
+        package: "@ninecode/ai/providers/amazon-bedrock",
         settings: { region: "us-east-1" },
         body: { tag: "provider" },
       })
       const model = required(yield* models.get(providerID, modelID))
-      expect(model.package).toBe("@opencode/ai/providers/amazon-bedrock")
+      expect(model.package).toBe("@ninecode/ai/providers/amazon-bedrock")
       expect(model.settings).not.toHaveProperty("reasoningConfig")
       expect(model.body).toMatchObject({
         additionalModelRequestFields: { thinking: { type: "adaptive" }, output_config: { effort: "high" } },
@@ -585,15 +585,15 @@ describe("Provider and Model", () => {
     }),
   )
 
-  it.effect("defaults to big-pickle when only free OpenCode models are available", () =>
+  it.effect("defaults to big-pickle when only free NineCode models are available", () =>
     Effect.gen(function* () {
       const providers = yield* Provider.Service
       const models = yield* Model.Service
       yield* providers.transform((editor) => {
-        editor.update(Provider.ID.opencode, () => {})
+        editor.update(Provider.ID.ninecode, () => {})
         ;["muse-spark-1.3-contributor-free", "new-free", "deepseek-v4.1-flash-free", "big-pickle"].forEach(
           (id, index) =>
-            editor.models.update(Provider.ID.opencode, Model.ID.make(id), (model) => {
+            editor.models.update(Provider.ID.ninecode, Model.ID.make(id), (model) => {
               model.time.released = 4000 - index * 1000
             }),
         )
@@ -614,11 +614,11 @@ describe("Provider and Model", () => {
       const providers = yield* Provider.Service
       const models = yield* Model.Service
       yield* providers.transform((editor) => {
-        editor.update(Provider.ID.opencode, () => {})
-        editor.models.update(Provider.ID.opencode, Model.ID.make("big-pickle"), (model) => {
+        editor.update(Provider.ID.ninecode, () => {})
+        editor.models.update(Provider.ID.ninecode, Model.ID.make("big-pickle"), (model) => {
           model.time.released = 1000
         })
-        editor.models.update(Provider.ID.opencode, Model.ID.make("paid"), (model) => {
+        editor.models.update(Provider.ID.ninecode, Model.ID.make("paid"), (model) => {
           model.time.released = 2000
           model.cost = [
             {

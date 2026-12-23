@@ -3,7 +3,7 @@
 
 use std::borrow::Cow;
 
-use opencode_kit::model::{Message, NoticeKind, Part, ProseText, ReasoningText, Transcript};
+use ninecode_kit::model::{Message, NoticeKind, Part, ProseText, ReasoningText, Transcript};
 use rune::Tx;
 
 use super::drip::{Drip, DripEvent, DripPhase, DripRole, MAX_ARMED_SPAN, Origin, drip_step};

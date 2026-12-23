@@ -3,7 +3,7 @@
 //! match leaves the draft clear to send.
 
 use rune::{Cx, El, icon};
-use rune_theme_opencode::file_icons;
+use rune_theme_ninecode::file_icons;
 use session_view::palette::Pal;
 
 use super::SuggestionsHost;
@@ -32,8 +32,8 @@ pub fn view<H: SuggestionsHost + 'static>(s: &H, p: &Pal, cx: &Cx<H>) -> Option<
         .collect();
     let spec = PopoverSpec {
         key: "directory",
-        label: opencode_i18n::t!("rune.composer.directories"),
-        empty: opencode_i18n::t!("ui.promptInput.noMatchingItems"),
+        label: ninecode_i18n::t!("rune.composer.directories"),
+        empty: ninecode_i18n::t!("ui.promptInput.noMatchingItems"),
         width,
         boundary: boundary(cx),
         search: None,

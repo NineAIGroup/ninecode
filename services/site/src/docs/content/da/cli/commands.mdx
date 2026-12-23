@@ -1,17 +1,17 @@
 ---
 title: "CLI-kommandoer"
-description: "Reference for opencode-kommandolinjen."
+description: "Reference for ninecode-kommandolinjen."
 ---
 
 Brug `--help` for at se alle flag for en kommando,
-f.eks. `opencode run --help`. Nogle kommandoer med serverforbindelse understøtter `--standalone` for at køre en privat server eller `--server <url>` for at bruge en bestemt server; se kommandoens hjælp for at se, hvilke flag den understøtter.
+f.eks. `ninecode run --help`. Nogle kommandoer med serverforbindelse understøtter `--standalone` for at køre en privat server eller `--server <url>` for at bruge en bestemt server; se kommandoens hjælp for at se, hvilke flag den understøtter.
 
 ## run
 
 Sender en besked og udskriver svaret uden at åbne den interaktive brugerflade.
 
 ```bash
-$ opencode run "Explain this repository"
+$ ninecode run "Explain this repository"
 ```
 
 ### CI
@@ -19,7 +19,7 @@ $ opencode run "Explain this repository"
 I CI skal du sende en udbyder-API-nøgle som en secret og bruge standalone-tilstand, så den private server modtager den. Denne GitHub Actions-job gennemgår f.eks. det udtjekkede repository:
 
 ```yaml
-name: OpenCode review
+name: NineCode review
 on: [pull_request]
 
 jobs:
@@ -27,8 +27,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: npm install --global @opencode/cli
-      - run: opencode run --standalone --model anthropic/claude-sonnet-5-5 "Review this repository for correctness and summarize any issues."
+      - run: npm install --global @ninecode/cli
+      - run: ninecode run --standalone --model anthropic/claude-sonnet-5-5 "Review this repository for correctness and summarize any issues."
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 ```
@@ -36,55 +36,55 @@ jobs:
 Vælg en model.
 
 ```bash
-$ opencode run --model anthropic/claude-sonnet-5-5 "Refactor parseToken"
+$ ninecode run --model anthropic/claude-sonnet-5-5 "Refactor parseToken"
 ```
 
 Fortsæt den seneste session.
 
 ```bash
-$ opencode run --continue "Now handle the expired case"
+$ ninecode run --continue "Now handle the expired case"
 ```
 
 Udskriv adskilte JSON-poster med én pr. linje til brug i scripts.
 
 ```bash
-$ opencode run --format json "List the TODO comments"
+$ ninecode run --format json "List the TODO comments"
 ```
 
 Vedhæft filer til beskeden.
 
 ```bash
-$ opencode run --file src/server.ts --file src/client.ts "Review these for bugs"
+$ ninecode run --file src/server.ts --file src/client.ts "Review these for bugs"
 ```
 
 Kør med en bestemt agent.
 
 ```bash
-$ opencode run --agent build "Fix the failing test"
+$ ninecode run --agent build "Fix the failing test"
 ```
 
 Fortsæt en bestemt session.
 
 ```bash
-$ opencode run --session ses_4f2a1c "Check edge cases"
+$ ninecode run --session ses_4f2a1c "Check edge cases"
 ```
 
 Godkend automatisk tilladelser, der ikke eksplicit er afvist.
 
 ```bash
-$ opencode run --auto "Fix the failing test"
+$ ninecode run --auto "Fix the failing test"
 ```
 
-Opret sessionen arkiveret, så scriptede eller CI-kørsler holdes ude af sessionslister og indbakken. Sessionen findes stadig: `opencode session list` omfatter den, og du kan åbne den efter ID.
+Opret sessionen arkiveret, så scriptede eller CI-kørsler holdes ude af sessionslister og indbakken. Sessionen findes stadig: `ninecode session list` omfatter den, og du kan åbne den efter ID.
 
 ```bash
-$ opencode run --archived "Review this diff"
+$ ninecode run --archived "Review this diff"
 ```
 
 Vis alle underkommandoer og flags.
 
 ```bash
-$ opencode run --help
+$ ninecode run --help
 ```
 
 ## mini
@@ -92,31 +92,31 @@ $ opencode run --help
 Starter den minimale interaktive brugerflade i stedet for TUI'en i fuld skærm.
 
 ```bash
-$ opencode mini
+$ ninecode mini
 ```
 
 Fortsæt den seneste session.
 
 ```bash
-$ opencode mini --continue
+$ ninecode mini --continue
 ```
 
 Start med en model og en indledende prompt.
 
 ```bash
-$ opencode mini --model anthropic/claude-sonnet-5-5 --prompt "Summarize this repository"
+$ ninecode mini --model anthropic/claude-sonnet-5-5 --prompt "Summarize this repository"
 ```
 
 Fortsæt en bestemt session.
 
 ```bash
-$ opencode mini --session ses_4f2a1c
+$ ninecode mini --session ses_4f2a1c
 ```
 
 Vis alle underkommandoer og flags.
 
 ```bash
-$ opencode mini --help
+$ ninecode mini --help
 ```
 
 ## session
@@ -124,49 +124,49 @@ $ opencode mini --help
 Administrerer sessioner.
 
 ```bash
-$ opencode session list
+$ ninecode session list
 ```
 
 Begræns listen, og udskriv JSON.
 
 ```bash
-$ opencode session list --max-count 20 --format json
+$ ninecode session list --max-count 20 --format json
 ```
 
 Slet en session og dens undersessioner.
 
 ```bash
-$ opencode session delete ses_9c1b08
+$ ninecode session delete ses_9c1b08
 ```
 
 Eksportér sessionsdata som JSON.
 
 ```bash
-$ opencode session export ses_4f2a1c
+$ ninecode session export ses_4f2a1c
 ```
 
 Maskér følsomme oplysninger fra samtaleloggen og filer ved eksport.
 
 ```bash
-$ opencode session export ses_4f2a1c --sanitize
+$ ninecode session export ses_4f2a1c --sanitize
 ```
 
 Importér sessionsdata fra en JSON-fil eller URL.
 
 ```bash
-$ opencode session import session.json
+$ ninecode session import session.json
 ```
 
 Importér til en bestemt mappe.
 
 ```bash
-$ opencode session import session.json --directory ~/code/project
+$ ninecode session import session.json --directory ~/code/project
 ```
 
 Vis alle underkommandoer og flags.
 
 ```bash
-$ opencode session --help
+$ ninecode session --help
 ```
 
 ## auth
@@ -174,50 +174,50 @@ $ opencode session --help
 Administrerer AI-udbydere og legitimationsoplysninger.
 
 ```bash
-$ opencode auth list
+$ ninecode auth list
 ```
 
 Vis dem som JSON.
 
 ```bash
-$ opencode auth list --format json
+$ ninecode auth list --format json
 ```
 
 Log ind på en udbyder.
 
 ```bash
-$ opencode auth login anthropic
+$ ninecode auth login anthropic
 ```
 
 Log ind med en bestemt autentificeringsmetode.
 
 ```bash
-$ opencode auth login anthropic --method key
+$ ninecode auth login anthropic --method key
 ```
 
 Log ud af en gemt konto.
 
 ```bash
-$ opencode auth logout anthropic work
+$ ninecode auth logout anthropic work
 ```
 
 Skift den aktive konto for en integration.
 
 ```bash
-$ opencode auth switch anthropic work
+$ ninecode auth switch anthropic work
 ```
 
 Eksportér gemte legitimationsoplysninger, og importér dem på en anden maskine. Filen indeholder hemmeligheder.
 
 ```bash
-$ opencode auth export anthropic > credentials.json
-$ opencode auth import credentials.json
+$ ninecode auth export anthropic > credentials.json
+$ ninecode auth import credentials.json
 ```
 
 Vis alle underkommandoer og flags.
 
 ```bash
-$ opencode auth --help
+$ ninecode auth --help
 ```
 
 ## models
@@ -225,13 +225,13 @@ $ opencode auth --help
 Viser hver tilgængelig model.
 
 ```bash
-$ opencode models
+$ ninecode models
 ```
 
 Vis alle underkommandoer og flags.
 
 ```bash
-$ opencode models --help
+$ ninecode models --help
 ```
 
 ## mcp
@@ -239,49 +239,49 @@ $ opencode models --help
 Administrerer MCP-servere (Model Context Protocol).
 
 ```bash
-$ opencode mcp list
+$ ninecode mcp list
 ```
 
 Tilføj en ekstern server.
 
 ```bash
-$ opencode mcp add context7 --url https://mcp.context7.com/mcp
+$ ninecode mcp add context7 --url https://mcp.context7.com/mcp
 ```
 
 Tilføj en lokal server til den globale konfiguration.
 
 ```bash
-$ opencode mcp add everything --global -- npx -y @modelcontextprotocol/server-everything
+$ ninecode mcp add everything --global -- npx -y @modelcontextprotocol/server-everything
 ```
 
 Tilføj en lokal server med en miljøvariabel.
 
 ```bash
-$ opencode mcp add everything --env LOG_LEVEL=debug -- npx -y @modelcontextprotocol/server-everything
+$ ninecode mcp add everything --env LOG_LEVEL=debug -- npx -y @modelcontextprotocol/server-everything
 ```
 
 Tilføj en ekstern server med en header.
 
 ```bash
-$ opencode mcp add context7 --url https://mcp.context7.com/mcp --header CONTEXT7_API_KEY=secret
+$ ninecode mcp add context7 --url https://mcp.context7.com/mcp --header CONTEXT7_API_KEY=secret
 ```
 
 Autentificér med en ekstern server, der understøtter OAuth.
 
 ```bash
-$ opencode mcp auth sentry
+$ ninecode mcp auth sentry
 ```
 
 Fjern gemte OAuth-legitimationsoplysninger for en server.
 
 ```bash
-$ opencode mcp logout sentry
+$ ninecode mcp logout sentry
 ```
 
 Vis alle underkommandoer og flags.
 
 ```bash
-$ opencode mcp --help
+$ ninecode mcp --help
 ```
 
 ## plugin
@@ -289,43 +289,43 @@ $ opencode mcp --help
 Administrerer plugins.
 
 ```bash
-$ opencode plugin list
+$ ninecode plugin list
 ```
 
 Medtag indbyggede serverplugins.
 
 ```bash
-$ opencode plugin list --builtin
+$ ninecode plugin list --builtin
 ```
 
 Installér et plugin, og føj det til den globale konfiguration.
 
 ```bash
-$ opencode plugin add @example/opencode-tui
+$ ninecode plugin add @example/ninecode-tui
 ```
 
 Kontrollér pakkeplugins for opdateringer.
 
 ```bash
-$ opencode plugin check
+$ ninecode plugin check
 ```
 
 Opdater pakkeplugins.
 
 ```bash
-$ opencode plugin update
+$ ninecode plugin update
 ```
 
 Fjern et plugin fra den globale konfiguration.
 
 ```bash
-$ opencode plugin remove @example/opencode-tui
+$ ninecode plugin remove @example/ninecode-tui
 ```
 
 Vis alle underkommandoer og flags.
 
 ```bash
-$ opencode plugin --help
+$ ninecode plugin --help
 ```
 
 ## stats
@@ -333,43 +333,43 @@ $ opencode plugin --help
 Viser delelig forbrugsstatistik.
 
 ```bash
-$ opencode stats
+$ ninecode stats
 ```
 
 Vis de seneste 7 dage.
 
 ```bash
-$ opencode stats --days 7
+$ ninecode stats --days 7
 ```
 
 Vis modelforbrug.
 
 ```bash
-$ opencode stats --models
+$ ninecode stats --models
 ```
 
 Vis omkostnings- og tokendetaljer.
 
 ```bash
-$ opencode stats --cost
+$ ninecode stats --cost
 ```
 
 Udskriv JSON i stedet for en rapport.
 
 ```bash
-$ opencode stats --json
+$ ninecode stats --json
 ```
 
 Vis kun det aktuelle projekt.
 
 ```bash
-$ opencode stats --project .
+$ ninecode stats --project .
 ```
 
 Vis alle underkommandoer og flags.
 
 ```bash
-$ opencode stats --help
+$ ninecode stats --help
 ```
 
 ## serve
@@ -377,25 +377,25 @@ $ opencode stats --help
 Starter API- og webserveren. Se [Web](/cli/web).
 
 ```bash
-$ opencode serve
+$ ninecode serve
 ```
 
 Bind til alle grænseflader på en fast port.
 
 ```bash
-$ opencode serve --hostname 0.0.0.0 --port 4096
+$ ninecode serve --hostname 0.0.0.0 --port 4096
 ```
 
 Tillad en browserklient fra en anden origin.
 
 ```bash
-$ opencode serve --cors https://app.example.com
+$ ninecode serve --cors https://app.example.com
 ```
 
 Vis alle underkommandoer og flags.
 
 ```bash
-$ opencode serve --help
+$ ninecode serve --help
 ```
 
 ## pair
@@ -404,13 +404,13 @@ Udskriver engangslink samt en QR-kode til det første, som logger en browser ell
 app ind på serveren. Linkene udløber efter 5 minutter og virker én gang.
 
 ```bash
-$ opencode pair
+$ ninecode pair
 ```
 
 Brug en ekstern URL i linkene.
 
 ```bash
-$ opencode pair --url https://dev.example.com
+$ ninecode pair --url https://dev.example.com
 ```
 
 Tilslut en klient fra hvor som helst via en ekstern OpenTunnel-adresse. Det gør
@@ -418,19 +418,19 @@ serveren tilgængelig på internettet, så første gang fjernadgang aktiveres, f
 en forklaring og bliver bedt om at acceptere. Se [Fjernadgang](/cli/web#remote-access).
 
 ```bash
-$ opencode pair --remote
+$ ninecode pair --remote
 ```
 
 Acceptér uden en prompt, f.eks. i et script uden en terminal.
 
 ```bash
-$ opencode pair --remote --yes
+$ ninecode pair --remote --yes
 ```
 
 Vis alle underkommandoer og flags.
 
 ```bash
-$ opencode pair --help
+$ ninecode pair --help
 ```
 
 ## service
@@ -438,61 +438,61 @@ $ opencode pair --help
 Administrerer baggrundsserveren. Se [Web](/cli/web).
 
 ```bash
-$ opencode service start
+$ ninecode service start
 ```
 
 Genstart den.
 
 ```bash
-$ opencode service restart
+$ ninecode service restart
 ```
 
 Vis dens status.
 
 ```bash
-$ opencode service status
+$ ninecode service status
 ```
 
 Stop den.
 
 ```bash
-$ opencode service stop
+$ ninecode service stop
 ```
 
 Læs en indstilling.
 
 ```bash
-$ opencode service get hostname
+$ ninecode service get hostname
 ```
 
 Angiv en indstilling.
 
 ```bash
-$ opencode service set hostname 0.0.0.0
+$ ninecode service set hostname 0.0.0.0
 ```
 
 Tillad en ekstra CORS-origin.
 
 ```bash
-$ opencode service set cors https://app.example.com
+$ ninecode service set cors https://app.example.com
 ```
 
 Send en miljøvariabel til serverprocessen.
 
 ```bash
-$ opencode service set env OPENCODE_LOG_LEVEL DEBUG
+$ ninecode service set env NINECODE_LOG_LEVEL DEBUG
 ```
 
 Nulstil en indstilling til dens standard.
 
 ```bash
-$ opencode service unset hostname
+$ ninecode service unset hostname
 ```
 
 Vis alle underkommandoer og flags.
 
 ```bash
-$ opencode service --help
+$ ninecode service --help
 ```
 
 ## reload
@@ -500,7 +500,7 @@ $ opencode service --help
 Genindlæser konfigurationen uden at genstarte serveren. Kørende sessioner fortsætter med de genindlæste tjenester, når det næste trin begynder.
 
 ```bash
-$ opencode reload
+$ ninecode reload
 ```
 
 ## api
@@ -508,31 +508,31 @@ $ opencode reload
 Sender en anmodning til den kørende server.
 
 ```bash
-$ opencode api GET /api/session
+$ ninecode api GET /api/session
 ```
 
 Kald et handlings-ID med en query-parameter.
 
 ```bash
-$ opencode api session.list --param limit=10
+$ ninecode api session.list --param limit=10
 ```
 
 Send en JSON-body.
 
 ```bash
-$ opencode api session.create --data '{"title": "New session"}'
+$ ninecode api session.create --data '{"title": "New session"}'
 ```
 
 Tilføj en request-header.
 
 ```bash
-$ opencode api GET /api/session -H "accept: application/json"
+$ ninecode api GET /api/session -H "accept: application/json"
 ```
 
 Vis alle underkommandoer og flags.
 
 ```bash
-$ opencode api --help
+$ ninecode api --help
 ```
 
 ## acp
@@ -540,13 +540,13 @@ $ opencode api --help
 Starter en Agent Client Protocol-server over stdin og stdout til editorintegrationer. Den kører, indtil klienten lukker forbindelsen.
 
 ```bash
-$ opencode acp
+$ ninecode acp
 ```
 
 Vis alle underkommandoer og flags.
 
 ```bash
-$ opencode acp --help
+$ ninecode acp --help
 ```
 
 ## debug
@@ -554,82 +554,82 @@ $ opencode acp --help
 Tilbyder debug- og fejlfindingsværktøjer.
 
 ```bash
-$ opencode debug agents
+$ ninecode debug agents
 ```
 
 Vis konfigurationskilder.
 
 ```bash
-$ opencode debug config
+$ ninecode debug config
 ```
 
 Skriv et heap-snapshot af den kørende baggrundsserver, og udskriv dets sti.
 
 ```bash
-$ opencode debug heap-dump
+$ ninecode debug heap-dump
 ```
 
 Skriv snapshottet i en mappe efter eget valg.
 
 ```bash
-$ opencode debug heap-dump --directory ./snapshots
+$ ninecode debug heap-dump --directory ./snapshots
 ```
 
 Vis globale stier.
 
 ```bash
-$ opencode debug paths
+$ ninecode debug paths
 ```
 
 Udskriv en enkelt sti.
 
 ```bash
-$ opencode debug paths db
+$ ninecode debug paths db
 ```
 
 Vis alle underkommandoer og flags.
 
 ```bash
-$ opencode debug --help
+$ ninecode debug --help
 ```
 
 ## upgrade
 
-Opgraderer OpenCode til den nyeste eller en bestemt version. Alias: `update`.
+Opgraderer NineCode til den nyeste eller en bestemt version. Alias: `update`.
 
 ```bash
-$ opencode upgrade
+$ ninecode upgrade
 ```
 
 Opgrader til en bestemt version med en bestemt pakkehåndtering.
 
 ```bash
-$ opencode upgrade 2.0.21 --method bun
+$ ninecode upgrade 2.0.21 --method bun
 ```
 
 Vis alle underkommandoer og flags.
 
 ```bash
-$ opencode upgrade --help
+$ ninecode upgrade --help
 ```
 
 ## uninstall
 
-Stopper baggrundstjenester, fjerner den globale cache og afinstallerer OpenCode. Sessionsdata, konfiguration og
+Stopper baggrundstjenester, fjerner den globale cache og afinstallerer NineCode. Sessionsdata, konfiguration og
 tilstand fjernes ikke.
 
 ```bash
-$ opencode uninstall
+$ ninecode uninstall
 ```
 
 Forhåndsvis, hvad der ville blive fjernet.
 
 ```bash
-$ opencode uninstall --dry-run
+$ ninecode uninstall --dry-run
 ```
 
 Vis alle underkommandoer og flags.
 
 ```bash
-$ opencode uninstall --help
+$ ninecode uninstall --help
 ```

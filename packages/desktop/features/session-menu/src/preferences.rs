@@ -1,18 +1,18 @@
 //! Per-session preferences the Recent sidebar sets (`shell/state/session-preferences.ts`):
 //! Hide takes a session out of Recent, Mute stops its notifications and its unread dot. Kept in
-//! `opencode.global.dat`'s `session.preferences` as Desktop keeps it, `{ hidden, muted }`, each a
+//! `ninecode.global.dat`'s `session.preferences` as Desktop keeps it, `{ hidden, muted }`, each a
 //! list of `${server}\u{0}${sessionID}` keys (`recentSessionKey`), so a session hidden or muted in
 //! either app is in the other. Windows share the set; a deleted session's entries go.
 
 use std::cell::RefCell;
 use std::collections::BTreeMap;
 
-use opencode_kit::servers::ServerKey;
+use ninecode_kit::servers::ServerKey;
 use serde_json::{Value, json};
 
 use crate::host::SessionMenuHost;
 
-pub const NAMESPACE: &str = "opencode.global.dat";
+pub const NAMESPACE: &str = "ninecode.global.dat";
 pub const KEY: &str = "session.preferences";
 
 const SEP: char = '\u{0}';
@@ -32,7 +32,7 @@ pub enum Kind {
 struct Prefs {
     hidden: Vec<String>,
     muted: Vec<String>,
-    /// `sessionKey -> activity_ms` for New navigation's Hide until reply (`opencode#67795`).
+    /// `sessionKey -> activity_ms` for New navigation's Hide until reply (`ninecode#67795`).
     hidden_until_reply: BTreeMap<String, i64>,
     /// `sessionKey -> ms`: hidden for a while, until that time.
     hidden_until: BTreeMap<String, i64>,
@@ -100,7 +100,7 @@ impl Prefs {
 }
 
 /// Desktop's `persisted(...)` with its `ready` promise, hydrated immediately from the in-memory
-/// boot packet (`opencode.global.dat`) and reconciled once full SQLite storage is ready.
+/// boot packet (`ninecode.global.dat`) and reconciled once full SQLite storage is ready.
 #[derive(Default)]
 enum State {
     #[default]
@@ -334,12 +334,12 @@ pub fn has_hidden_until_reply() -> bool {
     })
 }
 
-/// Timestamp (ms) at which `(server, id)` was hidden until reply, if any (`opencode#67795`).
+/// Timestamp (ms) at which `(server, id)` was hidden until reply, if any (`ninecode#67795`).
 pub fn hidden_at(server: &ServerKey, id: &str) -> Option<i64> {
     PREFS.with_borrow(|state| state.hidden_at(server.as_str(), id))
 }
 
-/// Hides `(server, id)` until its next reply after `activity_ms` (`hideUntilReply`, `opencode#67795`).
+/// Hides `(server, id)` until its next reply after `activity_ms` (`hideUntilReply`, `ninecode#67795`).
 pub fn hide_until_reply(host: &mut dyn SessionMenuHost, server: &ServerKey, id: &str, activity_ms: i64) {
     poll(host);
     let k = session_key(server.as_str(), id);
@@ -366,7 +366,7 @@ pub fn hide_until(host: &mut dyn SessionMenuHost, server: &ServerKey, id: &str, 
     }
 }
 
-/// Clears any Hide-until-reply or timed hide mark on `(server, id)` (`showAgain`, `opencode#67795`).
+/// Clears any Hide-until-reply or timed hide mark on `(server, id)` (`showAgain`, `ninecode#67795`).
 pub fn show_again(host: &mut dyn SessionMenuHost, server: &ServerKey, id: &str) {
     poll(host);
     let k = session_key(server.as_str(), id);

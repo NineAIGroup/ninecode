@@ -17,7 +17,7 @@ use super::store::Frame;
 
 /// Desktop's window size, in points, when none was saved.
 const DEFAULT_SIZE: (f32, f32) = (1280.0, 800.0);
-/// Desktop's Settings window size, in points, when none was saved (`windows/index.ts`, `opencode#67759`).
+/// Desktop's Settings window size, in points, when none was saved (`windows/index.ts`, `ninecode#67759`).
 const SETTINGS_DEFAULT_SIZE: (f32, f32) = (980.0, 720.0);
 
 /// A frame a window restores to: its top-left and its content size, in desktop pixels.
@@ -423,7 +423,7 @@ pub fn first(displays: &[Display]) -> Option<Frame> {
 }
 
 /// Where a Settings window with nothing saved opens (980 x 720 points, centred on the primary
-/// display, matching Desktop's `openSettings`, `opencode#67759`).
+/// display, matching Desktop's `openSettings`, `ninecode#67759`).
 pub fn settings_default(displays: &[Display]) -> Option<Frame> {
     let primary = displays.iter().find(|d| d.primary).or(displays.first())?;
     let (w, h) = size_on(primary, SETTINGS_DEFAULT_SIZE);

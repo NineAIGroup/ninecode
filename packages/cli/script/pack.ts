@@ -1,8 +1,8 @@
 #!/usr/bin/env bun
 import { $ } from "bun"
 import pkg from "../package.json"
-import { Script } from "@opencode/script"
-import { archiveDir as defaultArchiveDir, npmDir as defaultNpmDir } from "@opencode/script/pack"
+import { Script } from "@ninecode/script"
+import { archiveDir as defaultArchiveDir, npmDir as defaultNpmDir } from "@ninecode/script/pack"
 import { existsSync } from "fs"
 import { chmod, mkdir, rm, utimes } from "node:fs/promises"
 import path from "node:path"
@@ -24,25 +24,25 @@ if (!nodeOnly) {
   await packDistribution({
     root,
     name: pkg.name,
-    command: "opencode",
-    legacyCommand: "opencode2",
-    binary: "opencode",
-    packagePrefix: "@opencode/cli-",
+    command: "ninecode",
+    legacyCommand: "ninecode2",
+    binary: "ninecode",
+    packagePrefix: "@ninecode/cli-",
     archive: (target) => target.startsWith("linux-"),
   })
 }
 if (nodeOnly || existsSync(path.join(root, "node"))) {
-  const writeWrapper = !nodeOnly || !process.env.OPENCODE_TARGET || process.env.OPENCODE_TARGET === "linux-x64"
+  const writeWrapper = !nodeOnly || !process.env.NINECODE_TARGET || process.env.NINECODE_TARGET === "linux-x64"
   await packDistribution({
     root: path.join(root, "node"),
-    name: "@opencode/cli-node",
-    command: "opencode2-node",
-    binary: "opencode2-node",
-    packagePrefix: "@opencode/cli-node-",
+    name: "@ninecode/cli-node",
+    command: "ninecode2-node",
+    binary: "ninecode2-node",
+    packagePrefix: "@ninecode/cli-node-",
     archive: () => true,
     writeWrapper,
     wrapperDependencies: nodeOnly
-      ? Object.fromEntries(NODE_TARGETS.map((target) => [`@opencode/cli-node-${target}`, Script.version]))
+      ? Object.fromEntries(NODE_TARGETS.map((target) => [`@ninecode/cli-node-${target}`, Script.version]))
       : undefined,
   })
 }
@@ -71,14 +71,14 @@ async function packDistribution(input: {
   if (!version) throw new Error(`No binary packages found for ${input.name}`)
   if (version !== Script.version) throw new Error(`Expected ${Script.version}, got ${version} for ${input.name}`)
 
-  await Promise.all(Object.keys(binaries).map((name) => pack(`${input.root}/${name.replace("@opencode/", "")}`)))
+  await Promise.all(Object.keys(binaries).map((name) => pack(`${input.root}/${name.replace("@ninecode/", "")}`)))
   await Promise.all(
     Object.keys(binaries)
       .map((name) => name.slice(input.packagePrefix.length))
       .filter(input.archive)
       .map((target) =>
         archive(
-          path.join(input.root, `${input.packagePrefix.replace("@opencode/", "")}${target}`, "bin"),
+          path.join(input.root, `${input.packagePrefix.replace("@ninecode/", "")}${target}`, "bin"),
           target,
           input.binary,
         ),
@@ -106,11 +106,11 @@ async function packDistribution(input: {
           [input.command]: `./bin/${input.command}.exe`,
           ...(input.legacyCommand ? { [input.legacyCommand]: `./bin/${input.command}.exe` } : {}),
         },
-        ...(input.command !== input.binary ? { opencodeSourceBinary: input.binary } : {}),
+        ...(input.command !== input.binary ? { ninecodeSourceBinary: input.binary } : {}),
         scripts: { postinstall: "node ./postinstall.mjs" },
         version,
         license: pkg.license,
-        repository: { type: "git", url: "git+https://github.com/anomalyco/opencode.git" },
+        repository: { type: "git", url: "git+https://github.com/anomalyco/ninecode.git" },
         os: ["darwin", "linux", "win32"],
         cpu: ["arm64", "x64"],
         optionalDependencies: input.wrapperDependencies ?? binaries,

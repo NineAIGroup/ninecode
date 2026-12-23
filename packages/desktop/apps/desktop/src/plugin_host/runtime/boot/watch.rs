@@ -6,7 +6,7 @@ use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 
 #[cfg(not(target_arch = "wasm32"))]
-use opencode_plugin_runtime::hot::DirResyncWatcher;
+use ninecode_plugin_runtime::hot::DirResyncWatcher;
 
 use crate::App;
 use crate::plugin_host::runtime::hot;
@@ -53,8 +53,8 @@ pub(crate) fn estimated_bytes(app: &App) -> usize {
 }
 
 /// Kernel state slot for parent plugin-root directory watching (zero `struct App` fields).
-pub static PLUGIN_ROOT_WATCHER: opencode_kernel::Slot<PluginRootWatcher> =
-    opencode_kernel::Slot::new();
+pub static PLUGIN_ROOT_WATCHER: ninecode_kernel::Slot<PluginRootWatcher> =
+    ninecode_kernel::Slot::new();
 
 fn hot_enabled() -> bool {
     crate::flag("--plugin-hot") || (cfg!(debug_assertions) && !crate::headless())

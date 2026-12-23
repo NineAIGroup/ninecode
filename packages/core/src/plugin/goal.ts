@@ -1,10 +1,10 @@
 export * as GoalPlugin from "./goal.js"
 
-import { AIError, Message } from "@opencode/ai/effect"
-import { define } from "@opencode/plugin/effect/plugin"
-import type { SessionIdleBackground } from "@opencode/plugin/effect/session"
-import { Goal } from "@opencode/schema/goal"
-import { isExactRootFallback } from "@opencode/util/session-title-fallback"
+import { AIError, Message } from "@ninecode/ai/effect"
+import { define } from "@ninecode/plugin/effect/plugin"
+import type { SessionIdleBackground } from "@ninecode/plugin/effect/session"
+import { Goal } from "@ninecode/schema/goal"
+import { isExactRootFallback } from "@ninecode/util/session-title-fallback"
 import { Cause, Clock, DateTime, Duration, Effect, FiberMap, Option, Schema, Stream } from "effect"
 import { Database } from "../database/database.js"
 import { KeyedMutex } from "../effect/keyed-mutex.js"
@@ -47,7 +47,7 @@ const decodeVerdict = Schema.decodeUnknownOption(Schema.fromJsonString(Verdict))
 const USAGE = "Usage: /goal <objective> | pause | resume | clear"
 
 export const Plugin = define({
-  id: "opencode.goal",
+  id: "ninecode.goal",
   effect: Effect.fn(function* (ctx) {
     const sessions = yield* Session.Service
     const database = yield* Database.Service

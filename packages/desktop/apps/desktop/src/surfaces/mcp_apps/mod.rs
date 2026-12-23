@@ -38,9 +38,9 @@ mod native {
     use std::sync::atomic::{AtomicUsize, Ordering};
     use std::sync::{Arc, mpsc};
 
-    use opencode_kernel::{Feature, KernelBuilder, Slot};
-    use opencode_kit::model::ToolStatus;
-    use opencode_kit::servers::ServerKey;
+    use ninecode_kernel::{Feature, KernelBuilder, Slot};
+    use ninecode_kit::model::ToolStatus;
+    use ninecode_kit::servers::ServerKey;
     use rune::time::Instant;
     use rune::{El, Tx, Waker};
     use rustc_hash::{FxHashMap, FxHashSet};
@@ -284,7 +284,7 @@ mod native {
                         *total = total.saturating_add(call.estimated_bytes());
                     }
                     if seen_rc.insert(Rc::as_ptr(input).addr()) {
-                        *total = total.saturating_add(opencode_kit::json::value_heap_bytes(input));
+                        *total = total.saturating_add(ninecode_kit::json::value_heap_bytes(input));
                     }
                 };
             if let Ok(cache) = self.extracted_cache.try_borrow() {
@@ -515,7 +515,7 @@ mod native {
                     Placement::SidePanel => {
                         let pkey = panel::panel_key(&key.tab_id);
                         app.panel_session_id() == Some(app.panel_root(&key.session))
-                            && opencode_feature_panels::side_tab_visible(app, &pkey)
+                            && ninecode_feature_panels::side_tab_visible(app, &pkey)
                     }
                 };
             if (shown || keep_loading) && !out.contains(&tid) {

@@ -1,22 +1,22 @@
 import { describe, expect, test } from "bun:test"
 import { SqliteClient } from "@effect/sql-sqlite-bun"
-import { EffectDrizzleSqlite } from "@opencode/core/database/drizzle"
-import { Database } from "@opencode/core/database/database"
-import { DatabaseMigration } from "@opencode/core/database/migration"
-import { migrations } from "@opencode/core/database/migration.gen"
-import { V1Migration } from "@opencode/core/database/v1-migration"
-import { SessionMessage } from "@opencode/core/session/message"
-import { SessionSchema } from "@opencode/core/session/schema"
-import { SessionMessageTable, SessionTable } from "@opencode/core/session/sql"
-import { SessionHistory } from "@opencode/core/session/history"
-import { Project } from "@opencode/core/project"
-import { Agent } from "@opencode/schema/agent"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { AbsolutePath } from "@opencode/core/schema"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Global } from "@opencode/util/global"
+import { EffectDrizzleSqlite } from "@ninecode/core/database/drizzle"
+import { Database } from "@ninecode/core/database/database"
+import { DatabaseMigration } from "@ninecode/core/database/migration"
+import { migrations } from "@ninecode/core/database/migration.gen"
+import { V1Migration } from "@ninecode/core/database/v1-migration"
+import { SessionMessage } from "@ninecode/core/session/message"
+import { SessionSchema } from "@ninecode/core/session/schema"
+import { SessionMessageTable, SessionTable } from "@ninecode/core/session/sql"
+import { SessionHistory } from "@ninecode/core/session/history"
+import { Project } from "@ninecode/core/project"
+import { Agent } from "@ninecode/schema/agent"
+import { ProjectTable } from "@ninecode/core/project/sql"
+import { AbsolutePath } from "@ninecode/core/schema"
+import { AppNodeBuilder } from "@ninecode/core/effect/app-node-builder"
+import { LayerNode } from "@ninecode/util/effect/layer-node"
+import { FSUtil } from "@ninecode/util/fs-util"
+import { Global } from "@ninecode/util/global"
 import { Effect, Fiber, Layer, Logger, Schedule, Schema, Scope } from "effect"
 import { eq, sql } from "drizzle-orm"
 import type { SqlClient } from "effect/sql/SqlClient"
@@ -947,7 +947,7 @@ describe("V1Migration database workflow", () => {
           VALUES ('msg_stale', 'ses_old', 'user', 0, 1, 1, '{"text":"stale","time":{"created":1}}')
         `)
           yield* DatabaseMigration.apply(db)
-          // opencode-next.db can populate the same session before V1's rows are imported.
+          // ninecode-next.db can populate the same session before V1's rows are imported.
           if (scenario === "overlap") {
             yield* db.run(sql`
               INSERT INTO session_v2 (id, project_id, slug, directory, title, version, time_created, time_updated)
@@ -1034,7 +1034,7 @@ describe("V1Migration database workflow", () => {
 
   test("imports previous V2 sessions and messages containing apostrophes", async () => {
     await using tmp = await tmpdir()
-    const filename = path.join(tmp.path, "opencode-next.db")
+    const filename = path.join(tmp.path, "ninecode-next.db")
     const sqlite = await import("bun:sqlite")
     const source = new sqlite.Database(filename)
     source.run(`
@@ -1152,7 +1152,7 @@ describe("V1Migration database workflow", () => {
 
   test("imports previous V2 databases missing newer nullable columns", async () => {
     await using tmp = await tmpdir()
-    const filename = path.join(tmp.path, "opencode-next.db")
+    const filename = path.join(tmp.path, "ninecode-next.db")
     const sqlite = await import("bun:sqlite")
     const source = new sqlite.Database(filename)
     source.run(`

@@ -1,7 +1,7 @@
 #!/usr/bin/env bun
 /**
- * Syncs the bundled models.dev provider catalogs for `opencode-ai`
- * (`crates/opencode-ai/catalog/<provider>.json`).
+ * Syncs the bundled models.dev provider catalogs for `ninecode-ai`
+ * (`crates/ninecode-ai/catalog/<provider>.json`).
  *
  * Called automatically by `packages/ai/script/catalog.ts` (`bun run --cwd packages/ai catalog`).
  *
@@ -15,7 +15,7 @@ import path from "node:path"
 
 const root = path.resolve(import.meta.dir, "..")
 const tsCatalogDir = path.resolve(root, "../ai/src/providers/catalog")
-const rsCatalogDir = path.resolve(root, "crates/opencode-ai/catalog")
+const rsCatalogDir = path.resolve(root, "crates/ninecode-ai/catalog")
 
 function listCatalogFiles(dir: string) {
   return [...new Bun.Glob("*.json").scanSync(dir)].sort()

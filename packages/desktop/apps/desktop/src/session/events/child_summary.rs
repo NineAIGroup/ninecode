@@ -16,7 +16,7 @@
 use std::collections::HashMap;
 use std::hash::{DefaultHasher, Hash, Hasher};
 
-use opencode_kit::model::{Assistant, Message, Part, ProseText, Transcript};
+use ninecode_kit::model::{Assistant, Message, Part, ProseText, Transcript};
 use rustc_hash::FxHashMap;
 use serde_json::Value;
 
@@ -237,7 +237,7 @@ fn find_tail_assistant_by_id<'a>(t: &'a Transcript, mid: &str) -> Option<(usize,
     })
 }
 
-/// Mirrors `opencode_kit::model::transcript::slot` for `Part::Text`.
+/// Mirrors `ninecode_kit::model::transcript::slot` for `Part::Text`.
 fn text_slot(parts: &[Part], ordinal: Option<usize>) -> Option<usize> {
     match ordinal {
         Some(o) => parts

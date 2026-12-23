@@ -2,23 +2,23 @@ import fs from "fs/promises"
 import path from "path"
 import { describe, expect, test } from "bun:test"
 import { Deferred, Effect, Fiber, Layer, PubSub, Schema, Stream } from "effect"
-import { Config } from "@opencode/core/config"
-import { Directory, Document, type Entry, Event, Info } from "@opencode/schema/config"
-import { ConfigSkillPlugin } from "@opencode/core/config/plugin/skill"
-import { SkillFile } from "@opencode/core/config/plugin/skill-file"
-import { SkillScan } from "@opencode/core/config/plugin/skill-scan"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Watcher } from "@opencode/core/filesystem/watcher"
-import { Bus } from "@opencode/core/bus"
-import { Credential } from "@opencode/core/credential"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Global } from "@opencode/util/global"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Location } from "@opencode/core/location"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Skill } from "@opencode/core/skill"
-import { SkillDiscovery } from "@opencode/core/skill/discovery"
-import { WellKnown } from "@opencode/core/wellknown"
+import { Config } from "@ninecode/core/config"
+import { Directory, Document, type Entry, Event, Info } from "@ninecode/schema/config"
+import { ConfigSkillPlugin } from "@ninecode/core/config/plugin/skill"
+import { SkillFile } from "@ninecode/core/config/plugin/skill-file"
+import { SkillScan } from "@ninecode/core/config/plugin/skill-scan"
+import { AppNodeBuilder } from "@ninecode/core/effect/app-node-builder"
+import { Watcher } from "@ninecode/core/filesystem/watcher"
+import { Bus } from "@ninecode/core/bus"
+import { Credential } from "@ninecode/core/credential"
+import { FSUtil } from "@ninecode/util/fs-util"
+import { Global } from "@ninecode/util/global"
+import { LayerNode } from "@ninecode/util/effect/layer-node"
+import { Location } from "@ninecode/core/location"
+import { AbsolutePath } from "@ninecode/core/schema"
+import { Skill } from "@ninecode/core/skill"
+import { SkillDiscovery } from "@ninecode/core/skill/discovery"
+import { WellKnown } from "@ninecode/core/wellknown"
 import { emptyCredentialNode, emptyWellknownNode } from "../fixture/config-nodes"
 import { advance, drain } from "../lib/clock"
 import { tmpdir } from "../fixture/tmpdir"
@@ -129,7 +129,7 @@ describe("SkillFile.parse", () => {
     expect(parse("disable-model-invocation: yes")).toMatchObject({ skill: { autoinvoke: false } })
     expect(parse("disable-model-invocation: false")).not.toMatchObject({ skill: { autoinvoke: expect.anything() } })
     expect(parse("disable-model-invocation: maybe")).not.toMatchObject({ skill: { autoinvoke: expect.anything() } })
-    expect(parse("disable-model-invocation: true\nmetadata:\n  opencode/autoinvoke: true")).toMatchObject({
+    expect(parse("disable-model-invocation: true\nmetadata:\n  ninecode/autoinvoke: true")).toMatchObject({
       skill: { autoinvoke: true },
     })
   })
@@ -144,7 +144,7 @@ describe("SkillFile.parse", () => {
 name: Manual
 description: Manual only
 metadata:
-  opencode/autoinvoke: false
+  ninecode/autoinvoke: false
 ---
 # manual`,
       ),
@@ -180,14 +180,14 @@ describe("ConfigSkillPlugin.Plugin", () => {
         Effect.gen(function* () {
           const claude = path.join(tmp.path, "claude")
           const agents = path.join(tmp.path, "agents")
-          const opencode = path.join(tmp.path, "opencode")
+          const ninecode = path.join(tmp.path, "ninecode")
           const home = path.join(tmp.path, "home")
           const directory = path.join(tmp.path, "project")
           const expected = [
             path.join(claude, "skills"),
             path.join(agents, "skills"),
-            path.join(opencode, "skill"),
-            path.join(opencode, "skills"),
+            path.join(ninecode, "skill"),
+            path.join(ninecode, "skills"),
             path.join(home, "shared"),
             path.join(directory, "relative"),
           ]
@@ -195,7 +195,7 @@ describe("ConfigSkillPlugin.Plugin", () => {
 
           yield* startEntries(
             [
-              new Directory({ type: "directory", path: AbsolutePath.make(opencode) }),
+              new Directory({ type: "directory", path: AbsolutePath.make(ninecode) }),
               new Document({ type: "document", info: decode({ skills: ["~/shared", "./relative"] }) }),
             ],
             directory,
@@ -577,7 +577,7 @@ describe("ConfigSkillPlugin.Plugin", () => {
           )
           yield* Effect.yieldNow
 
-          yield* configTest.emitChange({ type: "update", path: path.join(tmp.path, "opencode.json") })
+          yield* configTest.emitChange({ type: "update", path: path.join(tmp.path, "ninecode.json") })
           yield* configTest.emitChange({ type: "create", path: path.join(tmp.path, "commands", "review.md") })
           yield* configTest.emitChange({ type: "create", path: path.join(tmp.path, "agents", "reviewer.md") })
           yield* drain

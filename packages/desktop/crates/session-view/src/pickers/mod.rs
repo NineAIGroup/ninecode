@@ -21,14 +21,14 @@ mod host;
 pub mod hover;
 mod items_cache;
 pub mod manage;
-pub use opencode_ui::provider_mark as mark;
+pub use ninecode_ui::provider_mark as mark;
 pub mod menu;
 mod order;
 mod parse_stream;
 pub mod prefs;
 pub mod presets;
 pub mod provider_box;
-pub use opencode_search::model_search as search;
+pub use ninecode_search::model_search as search;
 mod shared;
 pub mod view;
 pub mod workspace;
@@ -37,9 +37,9 @@ use std::collections::{HashMap, HashSet};
 use std::ops::{Deref, DerefMut};
 use std::sync::Arc;
 
-pub use opencode_kit::model::{AttachmentInput, Model};
-use opencode_kit::model::ModelRef;
-use opencode_ui::popover::Highlight;
+pub use ninecode_kit::model::{AttachmentInput, Model};
+use ninecode_kit::model::ModelRef;
+use ninecode_ui::popover::Highlight;
 use rune::{TextEdit, Tracked};
 use serde_json::Value;
 
@@ -74,7 +74,7 @@ pub enum ModelAction {
 
 impl ModelAction {
     pub fn label(self) -> &'static str {
-        match self { Self::Connect => opencode_i18n::t!("command.provider.connect"), Self::Manage => opencode_i18n::t!("dialog.model.manage") }
+        match self { Self::Connect => ninecode_i18n::t!("command.provider.connect"), Self::Manage => ninecode_i18n::t!("dialog.model.manage") }
     }
 }
 
@@ -86,11 +86,11 @@ impl Kind {
     /// Its trigger's and menu's name: Choose model, Choose agent, Choose model variant, Choose model speed.
     pub fn choose_label(self) -> &'static str {
         match self {
-            Self::Agent => opencode_i18n::t!("ui.promptInput.chooseAgent"),
-            Self::Model => opencode_i18n::t!("ui.promptInput.chooseModel"),
-            Self::Effort => opencode_i18n::t!("ui.promptInput.chooseVariant"),
-            Self::Speed => opencode_i18n::t!("ui.promptInput.chooseSpeed"),
-            Self::Project => opencode_i18n::t!("session.new.project.trigger.tooltip"),
+            Self::Agent => ninecode_i18n::t!("ui.promptInput.chooseAgent"),
+            Self::Model => ninecode_i18n::t!("ui.promptInput.chooseModel"),
+            Self::Effort => ninecode_i18n::t!("ui.promptInput.chooseVariant"),
+            Self::Speed => ninecode_i18n::t!("ui.promptInput.chooseSpeed"),
+            Self::Project => ninecode_i18n::t!("session.new.project.trigger.tooltip"),
         }
     }
 }
@@ -119,7 +119,7 @@ pub struct Item {
     pub note: String,
     pub free: bool,
     pub latest: bool,
-    /// Whether this row's section heads or follows inside the Console OpenCode group (`opencode#66848`).
+    /// Whether this row's section heads or follows inside the Console NineCode group (`ninecode#66848`).
     pub workspace: Option<WorkspaceRole>,
 }
 
@@ -153,7 +153,7 @@ pub struct PickerCatalog {
     pub configured: Option<ModelRef>,
     /// Context windows in tokens by `provider:id`, backed by the shared models slice.
     pub limits: SharedModelLimits,
-    /// Input token prices per 1M tokens by `provider:id` (`model.cost.input`, `usage/limits.ts`, `opencode#66845`).
+    /// Input token prices per 1M tokens by `provider:id` (`model.cost.input`, `usage/limits.ts`, `ninecode#66845`).
     pub input_costs: SharedModelInputCosts,
     /// Models whose tokens cost money (any `cost` tier above 0), backed by the shared models slice.
     pub paid: SharedModelPaid,
@@ -171,12 +171,12 @@ pub struct PickerCatalog {
 /// Window-scoped composer picker UI state (open overlay, search, highlight, picks, hover, prefs).
 #[derive(Default)]
 pub struct PickersState {
-    /// Open popover menu from the model picker's OpenCode header (Account switcher or Go usage).
+    /// Open popover menu from the model picker's NineCode header (Account switcher or Go usage).
     pub header_menu: workspace::HeaderMenu,
     /// Explicit state machine for the open overlay (`Closed | Model | Menu`).
     pub menu: menu::State,
     /// Optional provider id restricting the open model dialog (`DialogSelectModel provider="..."`,
-    /// `opencode#69823`). Cleared on close and normal opens.
+    /// `ninecode#69823`). Cleared on close and normal opens.
     pub provider_filter: Option<String>,
     pub search: TextEdit,
     pub(crate) active: Highlight,
@@ -235,7 +235,7 @@ impl DerefMut for Pickers {
 }
 
 fn wall_ms() -> i64 {
-    // session-view does not depend on opencode-platform; rune::time::SystemTime is wasm32-safe for model release age checks.
+    // session-view does not depend on ninecode-platform; rune::time::SystemTime is wasm32-safe for model release age checks.
     #[allow(clippy::disallowed_methods)]
     rune::time::SystemTime::now().duration_since(rune::time::UNIX_EPOCH).map_or(0, |d| d.as_millis() as i64)
 }
@@ -351,8 +351,8 @@ impl Pickers {
         cat.cache.active_models_providers = 0;
     }
 
-    /// The OpenCode integration's provider ids, by id over every provider so a search that hides
-    /// `"opencode"` still keeps them together (`packages/app/src/providers/models/picker-sections.ts`).
+    /// The NineCode integration's provider ids, by id over every provider so a search that hides
+    /// `"ninecode"` still keeps them together (`packages/app/src/providers/models/picker-sections.ts`).
     pub(crate) fn console_provider_ids(&self) -> HashSet<String> {
         workspace::console_provider_group(self).map(|g| g.provider_ids).unwrap_or_default()
     }
@@ -391,13 +391,13 @@ impl Pickers {
         cat.cache.active_config = 0;
     }
 
-    /// Whether any connected provider beyond keyless free OpenCode Zen models is available
+    /// Whether any connected provider beyond keyless free NineCode Zen models is available
     /// (`providers/catalog/providers.ts:96-109`).
     pub fn has_paid_provider(&self) -> bool {
         let cat = &*self.catalog;
         let connected = |id: &str| cat.provider_order.is_empty() || cat.provider_order.iter().any(|p| p == id);
-        cat.provider_order.iter().any(|id| id != "opencode")
-            || cat.models.iter().any(|m| connected(m.provider()) && (m.provider() != "opencode" || !m.free()))
+        cat.provider_order.iter().any(|id| id != "ninecode")
+            || cat.models.iter().any(|m| connected(m.provider()) && (m.provider() != "ninecode" || !m.free()))
     }
 
     /// Desktop's model when neither the session nor its agent names one (`selection.tsx:366-404`):
@@ -444,13 +444,13 @@ impl Pickers {
 
     /// The pointer moved onto row `key` (`list-machine.ts` `pointer.move`).
     pub fn point(&mut self, key: String) {
-        self.active.step(opencode_ui::popover::HighlightEvent::Pointer(key));
+        self.active.step(ninecode_ui::popover::HighlightEvent::Pointer(key));
     }
 
     /// The search's text changed: a new query lights its first row (`list-machine.ts`
     /// `query.change`, whose answer opens on `keys[0]`).
     pub fn query_changed(&mut self) {
-        self.active.step(opencode_ui::popover::HighlightEvent::QueryChanged);
+        self.active.step(ninecode_ui::popover::HighlightEvent::QueryChanged);
         // Close any inline-portaled header menu so filtering out its trigger never leaves stale
         // menu state intercepting keyboard navigation or Escape.
         self.header_menu.close();
@@ -577,7 +577,7 @@ impl Pickers {
     /// loaded without it, or a formatted fallback before the catalog loads.
     pub fn model_name(&self, m: &ModelRef) -> String {
         if m.id.is_empty() {
-            return opencode_i18n::t!("dialog.model.select.title").to_owned();
+            return ninecode_i18n::t!("dialog.model.select.title").to_owned();
         }
         let std_key = self.standard_key(&m.key());
         let connected = self.catalog.provider_order.is_empty()
@@ -586,15 +586,15 @@ impl Pickers {
             return x.name.to_string();
         }
         if self.catalog.models_loaded {
-            return opencode_i18n::t!("dialog.model.unavailable", model = m.id);
+            return ninecode_i18n::t!("dialog.model.unavailable", model = m.id);
         }
         m.display()
     }
 
     /// The provider before the model's name in the composer (`composerProviderName`): its
-    /// name, or its id when the server doesn't name it; none for OpenCode's own models.
+    /// name, or its id when the server doesn't name it; none for NineCode's own models.
     pub fn provider_label(&self, m: &ModelRef) -> Option<String> {
-        if m.provider.is_empty() || m.provider == "opencode" {
+        if m.provider.is_empty() || m.provider == "ninecode" {
             return None;
         }
         Some(self.catalog.providers.get(&m.provider).cloned().unwrap_or_else(|| m.provider.clone()))
@@ -608,19 +608,19 @@ pub(super) fn tight_string(s: &str) -> String {
 }
 
 pub(super) fn intern_group(
-    cache: &mut HashMap<String, opencode_kit::model::ModelGroupName>,
+    cache: &mut HashMap<String, ninecode_kit::model::ModelGroupName>,
     label: &str,
-) -> opencode_kit::model::ModelGroupName {
+) -> ninecode_kit::model::ModelGroupName {
     if let Some(shared) = cache.get(label) {
         return shared.clone();
     }
-    let shared = opencode_kit::model::ModelGroupName::new(label);
+    let shared = ninecode_kit::model::ModelGroupName::new(label);
     cache.insert(label.to_owned(), shared.clone());
     shared
 }
 
 fn intern_model_groups(models: &mut [Model], names: &HashMap<String, String>) {
-    let mut cache: HashMap<String, opencode_kit::model::ModelGroupName> = HashMap::with_capacity(names.len().max(8));
+    let mut cache: HashMap<String, ninecode_kit::model::ModelGroupName> = HashMap::with_capacity(names.len().max(8));
     for m in models {
         let label = names.get(m.provider()).map_or(m.provider(), String::as_str);
         m.group = intern_group(&mut cache, label);

@@ -2,18 +2,18 @@ import { expect } from "bun:test"
 import { randomBytes } from "node:crypto"
 import { mkdir, writeFile } from "node:fs/promises"
 import path from "node:path"
-import { Database } from "@opencode/core/database/database"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Environment } from "@opencode/core/environment/index"
-import { Frames } from "@opencode/core/machine/frames"
-import { Identity } from "@opencode/core/machine/identity"
-import { Join } from "@opencode/core/machine/join"
-import { Link } from "@opencode/core/machine/link"
-import { Machine } from "@opencode/core/machine/index"
-import { Machines } from "@opencode/core/machine/machines"
-import { Mux } from "@opencode/core/machine/mux"
-import { Global } from "@opencode/util/global"
-import { LayerNode } from "@opencode/util/effect/layer-node"
+import { Database } from "@ninecode/core/database/database"
+import { AppNodeBuilder } from "@ninecode/core/effect/app-node-builder"
+import { Environment } from "@ninecode/core/environment/index"
+import { Frames } from "@ninecode/core/machine/frames"
+import { Identity } from "@ninecode/core/machine/identity"
+import { Join } from "@ninecode/core/machine/join"
+import { Link } from "@ninecode/core/machine/link"
+import { Machine } from "@ninecode/core/machine/index"
+import { Machines } from "@ninecode/core/machine/machines"
+import { Mux } from "@ninecode/core/machine/mux"
+import { Global } from "@ninecode/util/global"
+import { LayerNode } from "@ninecode/util/effect/layer-node"
 import { Cause, Deferred, Effect, Fiber, Queue, Result, Schema, type Scope, Stream } from "effect"
 import vectors from "./fixture/mux-v1-vectors.json"
 import { tmpdirScoped } from "./fixture/tmpdir"
@@ -36,7 +36,7 @@ const layers = (directory: string) =>
         repos: directory,
       }),
     ),
-    Database.node.replace(Database.configured({ path: path.join(directory, "opencode.db") })),
+    Database.node.replace(Database.configured({ path: path.join(directory, "ninecode.db") })),
   ])
 
 const home = <A, E>(body: Effect.Effect<A, E, Machines.Service | Identity.Service | Scope.Scope>, seed?: Uint8Array) =>

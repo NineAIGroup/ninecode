@@ -1,9 +1,9 @@
 //! The servers Settings lists (`settings/servers/inventory.ts`): every server reported by
 //! [`SettingsHost::servers_inventory`], with its name, connection, health, and availability.
 
-use opencode_kit::servers::{HttpBase, ServerKey};
-use opencode_servers::ServerConn;
-use opencode_servers::settings::{self, Input};
+use ninecode_kit::servers::{HttpBase, ServerKey};
+use ninecode_servers::ServerConn;
+use ninecode_servers::settings::{self, Input};
 
 pub use crate::host::{ServerEntry as Server, ServerKind as Kind};
 use crate::host::SettingsHost;
@@ -19,7 +19,7 @@ pub(crate) fn fallback_own() -> Server {
     });
     Server {
         key: ServerKey::sidecar(),
-        name: opencode_i18n::t!("server.thisComputer").to_owned(),
+        name: ninecode_i18n::t!("server.thisComputer").to_owned(),
         kind: Kind::Own { address: String::new() },
         connection: Some(conn),
         health: None,

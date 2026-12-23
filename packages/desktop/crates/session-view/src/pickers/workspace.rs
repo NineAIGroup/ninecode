@@ -1,52 +1,52 @@
-//! Console workspace grouping, OpenCode account switcher header, and header popover state
+//! Console workspace grouping, NineCode account switcher header, and header popover state
 //! machine for the model picker (`packages/app/src/providers/models/picker-header.tsx`,
-//! `picker-sections.ts`, `providers/catalog/console.ts`, `opencode#66848`, `opencode#66849`).
+//! `picker-sections.ts`, `providers/catalog/console.ts`, `ninecode#66848`, `ninecode#66849`).
 
 use std::collections::HashSet;
 
-use opencode_ui::focus::FocusExt as _;
-use opencode_ui::palette::Pal;
-use opencode_ui::popover::{self as pop, MENU, cycle};
+use ninecode_ui::focus::FocusExt as _;
+use ninecode_ui::palette::Pal;
+use ninecode_ui::popover::{self as pop, MENU, cycle};
 use rune::{Align, El, EscapeBand, Key, KeyEvent, Side, Transition, Tx, col, el, icon, row, text};
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 use rustc_hash::FxHashMap;
 
 use super::go_meter::{self, GoUsage};
 use super::{Item, PickerHost, Pickers};
 
 /// Console integration id (`CONSOLE_INTEGRATION` in `dialog-machine.ts`).
-pub const CONSOLE_INTEGRATION: &str = "opencode";
+pub const CONSOLE_INTEGRATION: &str = "ninecode";
 const ACCOUNT_MAX_W: f32 = 220.0;
 
-/// Whether a model picker section heads the Console workspace's OpenCode group (`Lead`) or
-/// follows inside it (`Sub`) (`picker-sections.ts:38-43`, `opencode#66848`).
+/// Whether a model picker section heads the Console workspace's NineCode group (`Lead`) or
+/// follows inside it (`Sub`) (`picker-sections.ts:38-43`, `ninecode#66848`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum WorkspaceRole {
     Lead,
     Sub,
 }
 
-/// One OpenCode OAuth sign-in account shown in the model picker's account menu.
+/// One NineCode OAuth sign-in account shown in the model picker's account menu.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct WorkspaceAccount {
     pub id: String,
     pub label: String,
 }
 
-/// Data the host supplies for the OpenCode group's header in the model picker.
+/// Data the host supplies for the NineCode group's header in the model picker.
 #[derive(Clone, Debug, PartialEq)]
 pub struct WorkspaceHeaderInfo {
     /// The active Console connection's label, shown when it isn't an OAuth sign-in.
     pub workspace: String,
     /// OAuth sign-in accounts, the active one first; empty when an API key is active or none exist.
     pub accounts: Vec<WorkspaceAccount>,
-    /// Whether the workspace has OpenCode Go (`opencode-go` in the Console group).
+    /// Whether the workspace has NineCode Go (`ninecode-go` in the Console group).
     pub has_go: bool,
-    /// OpenCode Go allowance windows when subscribed to Go in this workspace (`opencode#66849`).
+    /// NineCode Go allowance windows when subscribed to Go in this workspace (`ninecode#66849`).
     pub go_usage: Option<GoUsage>,
 }
 
-/// The OpenCode integration's providers (`opencode`, `opencode-go` and the workspace's own).
+/// The NineCode integration's providers (`ninecode`, `ninecode-go` and the workspace's own).
 #[derive(Clone, Debug)]
 pub struct ConsoleGroup {
     pub provider_ids: HashSet<String>,
@@ -54,12 +54,12 @@ pub struct ConsoleGroup {
 
 impl ConsoleGroup {
     pub fn has_go(&self) -> bool {
-        self.provider_ids.contains("opencode-go")
+        self.provider_ids.contains("ninecode-go")
     }
 }
 
-/// Finds the OpenCode integration's providers by id in `Pickers::provider_integrations`. A
-/// provider's name is Console's display value (`<workspace> / OpenCode` today): it is shown as
+/// Finds the NineCode integration's providers by id in `Pickers::provider_integrations`. A
+/// provider's name is Console's display value (`<workspace> / NineCode` today): it is shown as
 /// sent and never read to decide anything.
 pub fn console_provider_group(pk: &Pickers) -> Option<ConsoleGroup> {
     let cat = &*pk.catalog;
@@ -78,17 +78,17 @@ pub fn console_provider_group(pk: &Pickers) -> Option<ConsoleGroup> {
     Some(ConsoleGroup { provider_ids })
 }
 
-/// Rank of a Console workspace provider within the OpenCode group (`picker-sections.ts:47-54`):
-/// `opencode` (0), then `opencode-go` (1), then the workspace's other providers (2).
+/// Rank of a Console workspace provider within the NineCode group (`picker-sections.ts:47-54`):
+/// `ninecode` (0), then `ninecode-go` (1), then the workspace's other providers (2).
 pub(super) fn workspace_provider_rank(provider_id: &str) -> usize {
     match provider_id {
-        "opencode" => 0,
-        "opencode-go" => 1,
+        "ninecode" => 0,
+        "ninecode-go" => 1,
         _ => 2,
     }
 }
 
-/// Explicit state machine for popovers opened from the model picker's OpenCode header.
+/// Explicit state machine for popovers opened from the model picker's NineCode header.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub enum HeaderMenu {
     #[default]
@@ -159,10 +159,10 @@ fn sorted_accounts(accounts: &[WorkspaceAccount]) -> Vec<WorkspaceAccount> {
 }
 
 /// Whether the lead workspace section suppresses its own provider sub-heading line
-/// (`select-dialog.tsx:1299-1305`): `opencode` and `opencode-go` sit directly under the group header.
+/// (`select-dialog.tsx:1299-1305`): `ninecode` and `ninecode-go` sit directly under the group header.
 pub(super) fn shows_sub_line(item: &Item) -> bool {
     item.workspace == Some(WorkspaceRole::Lead)
-        && !matches!(item.group.as_str(), "opencode" | "opencode-go")
+        && !matches!(item.group.as_str(), "ninecode" | "ninecode-go")
 }
 
 /// Height of the lead workspace header content (`20` for single line, `44` with a sub-line).
@@ -172,8 +172,8 @@ pub(super) fn lead_header_height(item: &Item) -> f32 {
 
 #[inline(never)]
 fn account_trigger_face(p: &Pal, active_label: &str, has_go: bool, accounts_open: bool) -> El {
-    let provider_name = opencode_i18n::t!("provider.connect.opencode.name");
-    let aria = opencode_i18n::t!(
+    let provider_name = ninecode_i18n::t!("provider.connect.ninecode.name");
+    let aria = ninecode_i18n::t!(
         "dialog.model.account.title",
         provider = provider_name,
         account = active_label
@@ -238,7 +238,7 @@ fn static_account_face(p: &Pal, info: &WorkspaceHeaderInfo) -> El {
 
 #[inline(never)]
 fn lead_header_frame(p: &Pal, account_el: El, go_el: Option<El>, item: &Item) -> El {
-    let provider_name = opencode_i18n::t!("provider.connect.opencode.name");
+    let provider_name = ninecode_i18n::t!("provider.connect.ninecode.name");
     let top_line = row()
         .key("model-dialog-header-line")
         .w_full()
@@ -282,7 +282,7 @@ fn lead_header_frame(p: &Pal, account_el: El, go_el: Option<El>, item: &Item) ->
         .child(sub_line)
 }
 
-/// The OpenCode group's header in the model picker (`WorkspaceHeader`, `picker-header.tsx`,
+/// The NineCode group's header in the model picker (`WorkspaceHeader`, `picker-header.tsx`,
 /// `select-dialog.tsx:1278-1325`).
 pub(super) fn lead_header<S: PickerHost>(
     s: &S,
@@ -309,7 +309,7 @@ pub(super) fn lead_header<S: PickerHost>(
                 });
             }
             if let HeaderMenu::Accounts { active: lit } = s.pickers().header_menu {
-                let scrim = opencode_ui::popover::scrim::<S>(
+                let scrim = ninecode_ui::popover::scrim::<S>(
                     s.knobs(),
                     "model-account-scrim",
                     |s: &mut S, tx: &mut Tx| {
@@ -335,8 +335,8 @@ pub(super) fn lead_header<S: PickerHost>(
                     6.0,
                 );
                 btn = btn
-                    .portal(opencode_ui::portal::POPOVERS, scrim)
-                    .portal(opencode_ui::portal::POPOVERS, placed);
+                    .portal(ninecode_ui::portal::POPOVERS, scrim)
+                    .portal(ninecode_ui::portal::POPOVERS, placed);
             }
             btn
         }
@@ -346,7 +346,7 @@ pub(super) fn lead_header<S: PickerHost>(
     let go_el = info.go_usage.as_ref().map(|go| {
         let mut trigger = go_meter::trigger::<S>(p, go, now_ms, go_open, first_row_key);
         if let HeaderMenu::GoUsage { active: lit } = s.pickers().header_menu {
-            let scrim = opencode_ui::popover::scrim::<S>(
+            let scrim = ninecode_ui::popover::scrim::<S>(
                 s.knobs(),
                 "go-meter-scrim",
                 |s: &mut S, tx: &mut Tx| {
@@ -372,8 +372,8 @@ pub(super) fn lead_header<S: PickerHost>(
                 6.0,
             );
             trigger = trigger
-                .portal(opencode_ui::portal::POPOVERS, scrim)
-                .portal(opencode_ui::portal::POPOVERS, placed);
+                .portal(ninecode_ui::portal::POPOVERS, scrim)
+                .portal(ninecode_ui::portal::POPOVERS, placed);
         }
         row()
             .key("go-meter-wrap")
@@ -389,7 +389,7 @@ fn plan_badge(p: &Pal) -> El {
     row()
         .key("plan-go-wrap")
         .px(2.0)
-        .child(pop::badge(p, opencode_i18n::t!("dialog.model.plan.go")))
+        .child(pop::badge(p, ninecode_i18n::t!("dialog.model.plan.go")))
 }
 
 #[inline(never)]
@@ -406,7 +406,7 @@ fn account_menu_body_head(p: &Pal) -> El {
                 .px(12.0)
                 .center_y()
                 .child(
-                    text(opencode_i18n::t!("settings.providers.account.group").to_owned())
+                    text(ninecode_i18n::t!("settings.providers.account.group").to_owned())
                         .font(pop::HEADER)
                         .color(p.faint),
                 ),
@@ -426,7 +426,7 @@ fn account_item_opt(
         .checked(is_active)
         .active(lit);
     if has_go && is_active {
-        opt = opt.after(pop::badge(p, opencode_i18n::t!("dialog.model.plan.go")));
+        opt = opt.after(pop::badge(p, ninecode_i18n::t!("dialog.model.plan.go")));
     }
     opt
 }
@@ -478,14 +478,14 @@ fn account_menu_surface<S: PickerHost>(
         MENU,
         pop::Opt::new(
             "account-add",
-            opencode_i18n::t!("settings.providers.account.add"),
+            ninecode_i18n::t!("settings.providers.account.add"),
         )
         .active(active == Some(count)),
         move |s: &mut S| s.pickers_mut().header_menu.hover(count),
         |s: &mut S, tx: &mut Tx| {
             tx.instant();
             s.pickers_mut().header_menu.close();
-            s.picker_connect_opencode(false, tx);
+            s.picker_connect_ninecode(false, tx);
         },
     );
     let manage_row = pop::option::<S>(
@@ -493,21 +493,21 @@ fn account_menu_surface<S: PickerHost>(
         MENU,
         pop::Opt::new(
             "account-manage",
-            opencode_i18n::t!("dialog.model.account.manage"),
+            ninecode_i18n::t!("dialog.model.account.manage"),
         )
         .active(active == Some(count + 1)),
         move |s: &mut S| s.pickers_mut().header_menu.hover(count + 1),
         |s: &mut S, tx: &mut Tx| {
             tx.instant();
             s.pickers_mut().header_menu.close();
-            s.picker_connect_opencode(true, tx);
+            s.picker_connect_ninecode(true, tx);
         },
     );
     let surface = pop::surface::<S>(
         p,
         MENU,
         "model-account-menu",
-        opencode_i18n::t!("settings.providers.account.group"),
+        ninecode_i18n::t!("settings.providers.account.group"),
     );
     finish_account_menu(p, surface, body, add_row, manage_row)
 }
@@ -530,7 +530,7 @@ fn step_header_menu_arrow(menu: &mut HeaderMenu, accounts_len: usize, step: i64)
     }
 }
 
-/// Keyboard handling while an OpenCode header menu (Account switcher or Go usage popover) is open.
+/// Keyboard handling while an NineCode header menu (Account switcher or Go usage popover) is open.
 /// Escape closes only this menu, never the model picker underneath (`data-owns-escape=""`).
 pub(super) fn header_menu_key<S: PickerHost>(s: &mut S, ev: &KeyEvent, tx: &mut Tx) -> bool {
     if !s.pickers().header_menu.is_open() {
@@ -614,7 +614,7 @@ fn activate_lit_menu_item<S: PickerHost>(s: &mut S, tx: &mut Tx) -> bool {
                 }
                 AccountMenuPick::Connect(manage) => {
                     s.pickers_mut().header_menu.close();
-                    s.picker_connect_opencode(manage, tx);
+                    s.picker_connect_ninecode(manage, tx);
                 }
                 AccountMenuPick::None => {}
             }
@@ -623,9 +623,9 @@ fn activate_lit_menu_item<S: PickerHost>(s: &mut S, tx: &mut Tx) -> bool {
     }
 }
 
-/// Reorders provider groups so the OpenCode integration's providers sit together at the first
-/// one's position, ordered `opencode`, `opencode-go`, then the workspace's other providers, and
-/// tags `workspace` (`Lead` / `Sub`) (`picker-sections.ts`, `opencode#66848`). Headings stay
+/// Reorders provider groups so the NineCode integration's providers sit together at the first
+/// one's position, ordered `ninecode`, `ninecode-go`, then the workspace's other providers, and
+/// tags `workspace` (`Lead` / `Sub`) (`picker-sections.ts`, `ninecode#66848`). Headings stay
 /// each provider's name as sent, as the TUI's (`packages/tui/src/component/dialog-model.tsx`).
 pub(super) fn apply_workspace_grouping(pk: &Pickers, items: Vec<Item>) -> Vec<Item> {
     let Some(group) = console_provider_group(pk) else {

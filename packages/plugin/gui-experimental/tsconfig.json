@@ -17,10 +17,10 @@
     ],
     "types": [],
     "paths": {
-      "@opencode/plugin": [
+      "@ninecode/plugin": [
         "./types/plugin.d.ts"
       ],
-      "@opencode/ui": [
+      "@ninecode/ui": [
         "./types/ui.d.ts"
       ],
       "@rune/ui": [
@@ -29,7 +29,7 @@
     }
   },
   "files": [
-    "./opencode.d.ts"
+    "./ninecode.d.ts"
   ],
   "include": [
     "${configDir}/**/*.js",

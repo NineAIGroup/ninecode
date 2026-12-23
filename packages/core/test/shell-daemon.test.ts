@@ -4,18 +4,18 @@ import { appendFile, mkdir, rm, utimes, writeFile } from "node:fs/promises"
 import path from "node:path"
 import { Context, Effect, Fiber, Layer } from "effect"
 import { TestClock } from "effect/testing"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { PersistentPty } from "@opencode/core/persistent-pty"
-import { Config } from "@opencode/core/config"
-import { Environment } from "@opencode/core/environment/index"
-import { Location } from "@opencode/core/location"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Shell } from "@opencode/core/shell"
-import { Bus } from "@opencode/core/bus"
-import { Global } from "@opencode/util/global"
-import { FSUtil } from "@opencode/util/fs-util"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { AppProcess } from "@opencode/util/process"
+import { AppNodeBuilder } from "@ninecode/core/effect/app-node-builder"
+import { PersistentPty } from "@ninecode/core/persistent-pty"
+import { Config } from "@ninecode/core/config"
+import { Environment } from "@ninecode/core/environment/index"
+import { Location } from "@ninecode/core/location"
+import { AbsolutePath } from "@ninecode/core/schema"
+import { Shell } from "@ninecode/core/shell"
+import { Bus } from "@ninecode/core/bus"
+import { Global } from "@ninecode/util/global"
+import { FSUtil } from "@ninecode/util/fs-util"
+import { LayerNode } from "@ninecode/util/effect/layer-node"
+import { AppProcess } from "@ninecode/util/process"
 import { hostEnvironmentLayer } from "./fixture/environment"
 import { tempGlobalLayer } from "./fixture/global"
 import { location, tempLocationLayer } from "./fixture/location"
@@ -34,8 +34,8 @@ describe("Shell on the process daemon", () => {
     Effect.gen(function* () {
       const env = yield* daemonShells()
       yield* Effect.promise(() => mkdir(path.join(env.directory, "sub")))
-      process.env.OPENCODE_TEST_REMOVED = "1"
-      yield* Effect.addFinalizer(() => Effect.sync(() => delete process.env.OPENCODE_TEST_REMOVED))
+      process.env.NINECODE_TEST_REMOVED = "1"
+      yield* Effect.addFinalizer(() => Effect.sync(() => delete process.env.NINECODE_TEST_REMOVED))
       yield* env.withShell(env.directory, (shell) =>
         Effect.gen(function* () {
           const info = yield* shell.create(
@@ -48,8 +48,8 @@ describe("Shell on the process daemon", () => {
             },
             (invocation) =>
               Effect.sync(() => {
-                delete invocation.env.OPENCODE_TEST_REMOVED
-                invocation.env.OPENCODE_TEST_UNSET = undefined
+                delete invocation.env.NINECODE_TEST_REMOVED
+                invocation.env.NINECODE_TEST_UNSET = undefined
               }),
           )
           const [request] = env.created()
@@ -67,9 +67,9 @@ describe("Shell on the process daemon", () => {
               timeoutDeadline: expect.any(Number),
             },
           })
-          expect(request?.env).toMatchObject({ TERM: "dumb", OPENCODE_TERMINAL: "1" })
-          expect(request?.env).not.toHaveProperty("OPENCODE_TEST_REMOVED")
-          expect(request?.env).not.toHaveProperty("OPENCODE_TEST_UNSET")
+          expect(request?.env).toMatchObject({ TERM: "dumb", NINECODE_TERMINAL: "1" })
+          expect(request?.env).not.toHaveProperty("NINECODE_TEST_REMOVED")
+          expect(request?.env).not.toHaveProperty("NINECODE_TEST_UNSET")
           expect(info).toMatchObject({ status: "running", pid: 1001, cwd: path.join(env.directory, "sub") })
           expect(env.spawned()).toBe(0)
 
@@ -604,8 +604,8 @@ it.live("the spawner recreates the output directory removed while the Location i
   ),
 )
 
-// Against the real opencode-pty, like server/test/persistent-pty.test.ts.
-const binary = process.env.OPENCODE_PTY_BIN ?? binaryPath
+// Against the real ninecode-pty, like server/test/persistent-pty.test.ts.
+const binary = process.env.NINECODE_PTY_BIN ?? binaryPath
 const real = binary !== undefined && existsSync(binary) ? it.live : it.live.skip
 
 describe("Shell on a real process daemon", () => {
@@ -618,8 +618,8 @@ describe("Shell on a real process daemon", () => {
         const state = path.join(data, "state")
         const global = Global.layerWith({ data, state })
         const started = () => existsSync(path.join(state, "pty")) && readdirSync(path.join(state, "pty")).length > 0
-        process.env.OPENCODE_TEST_REMOVED = "1"
-        yield* Effect.addFinalizer(() => Effect.sync(() => delete process.env.OPENCODE_TEST_REMOVED))
+        process.env.NINECODE_TEST_REMOVED = "1"
+        yield* Effect.addFinalizer(() => Effect.sync(() => delete process.env.NINECODE_TEST_REMOVED))
         yield* Effect.gen(function* () {
           const shell = yield* Shell.Service
           const pty = yield* PersistentPty.Service
@@ -629,12 +629,12 @@ describe("Shell on a real process daemon", () => {
             {
               shell: windows ? (Bun.which("pwsh") ?? "powershell.exe") : "/bin/sh",
               command: windows
-                ? "if ($env:OPENCODE_TEST_REMOVED) { exit 1 }; [Console]::Out.Write('unset|' + $env:TERM + '|' + $PWD.Path + [char]10 + 'tail')"
-                : 'printf "%s|%s|%s\\n" "${OPENCODE_TEST_REMOVED:-unset}" "$TERM" "$(pwd)"; printf tail',
+                ? "if ($env:NINECODE_TEST_REMOVED) { exit 1 }; [Console]::Out.Write('unset|' + $env:TERM + '|' + $PWD.Path + [char]10 + 'tail')"
+                : 'printf "%s|%s|%s\\n" "${NINECODE_TEST_REMOVED:-unset}" "$TERM" "$(pwd)"; printf tail',
             },
             (invocation) =>
               Effect.sync(() => {
-                delete invocation.env.OPENCODE_TEST_REMOVED
+                delete invocation.env.NINECODE_TEST_REMOVED
               }),
           )
           expect(started()).toBe(true)

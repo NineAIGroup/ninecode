@@ -1,12 +1,12 @@
 {
   "name": "@opencode/pty",
   "version": "0.6.1",
-  "description": "Persistent PTY service for OpenCode",
+  "description": "Persistent PTY service for NineCode",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/anomalyco/opencode.git",
+    "url": "git+https://github.com/anomalyco/ninecode.git",
     "directory": "packages/process-daemon/npm"
   },
   "exports": {
@@ -17,7 +17,7 @@
     "./package.json": "./package.json"
   },
   "bin": {
-    "opencode-pty": "./bin/opencode-pty.js"
+    "ninecode-pty": "./bin/ninecode-pty.js"
   },
   "files": [
     "bin",

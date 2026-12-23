@@ -16,7 +16,7 @@ import {
   UserMessage,
   TextPart,
   type StreamOptions,
-} from "@opencode/ai/effect"
+} from "@ninecode/ai/effect"
 import type {
   SessionCompaction,
   SessionContext,
@@ -24,13 +24,13 @@ import type {
   SessionRequest,
   SessionRequestKind,
   SessionTitle,
-} from "@opencode/plugin/effect/session"
-import type { Agent } from "@opencode/schema/agent"
-import type { Model } from "@opencode/schema/model"
-import type { Content } from "@opencode/schema/tool"
+} from "@ninecode/plugin/effect/session"
+import type { Agent } from "@ninecode/schema/agent"
+import type { Model } from "@ninecode/schema/model"
+import type { Content } from "@ninecode/schema/tool"
 import { Cause, Context, Effect, Layer, Option, Result, Stream } from "effect"
 import { HttpClientRequest, HttpClientResponse } from "effect/http"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+import { makeLocationNode } from "@ninecode/util/effect/app-node"
 import { App } from "../app.js"
 import { Flag } from "../flag.js"
 import { Instructions } from "../instructions/index.js"
@@ -454,7 +454,7 @@ export interface Interface {
   readonly title: (input: Input) => Effect.Effect<Prepared<SessionTitle>>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/SessionModelRequest") {}
+export class Service extends Context.Service<Service, Interface>()("@ninecode/SessionModelRequest") {}
 
 const replaceCodeModeParallel = (system: Array<SystemPart>): Array<SystemPart> => {
   const first = system[0]
@@ -534,15 +534,15 @@ export const layer = Layer.effect(
         model: model.model,
         http: {
           headers: {
-            "x-opencode-session-id": session.id,
-            ...(session.parentID ? { "x-opencode-parent-session-id": session.parentID } : {}),
+            "x-ninecode-session-id": session.id,
+            ...(session.parentID ? { "x-ninecode-parent-session-id": session.parentID } : {}),
             "x-session-affinity": affinity,
             "X-Session-Id": affinity,
             ...(session.parentID ? { "x-parent-session-id": session.parentID } : {}),
             "User-Agent": App.useragent(app),
-            "x-opencode-project": session.projectID,
-            "x-opencode-session": affinity,
-            "x-opencode-client": app.name,
+            "x-ninecode-project": session.projectID,
+            "x-ninecode-session": affinity,
+            "x-ninecode-client": app.name,
           },
           fetch: model.fetch,
         },

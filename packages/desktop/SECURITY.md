@@ -10,25 +10,25 @@ submit one that will be an automatic ban from the project.
 
 ### Overview
 
-OpenCode (Rune) is the native desktop (`apps/desktop`) and WebGPU browser
-(`apps/web`) client for OpenCode, an AI-powered coding assistant that runs
-locally or on a server you choose. OpenCode provides an agent system with
+NineCode (Rune) is the native desktop (`apps/desktop`) and WebGPU browser
+(`apps/web`) client for NineCode, an AI-powered coding assistant that runs
+locally or on a server you choose. NineCode provides an agent system with
 access to powerful tools including shell execution, file operations, and web
 access.
 
 ### No Sandbox
 
-OpenCode does **not** sandbox the agent. The permission system exists as a UX
+NineCode does **not** sandbox the agent. The permission system exists as a UX
 feature to help users stay aware of what actions the agent is taking - it
 prompts for confirmation before executing commands, writing files, etc.
 However, it is not designed to provide security isolation.
 
-If you need true isolation, run OpenCode inside a Docker container or VM.
+If you need true isolation, run NineCode inside a Docker container or VM.
 
 ### Server Mode
 
-OpenCode (Rune) connects to an OpenCode server and never starts a server on its
-own. Server mode is opt-in only. When enabled, set `OPENCODE_SERVER_PASSWORD`
+NineCode (Rune) connects to an NineCode server and never starts a server on its
+own. Server mode is opt-in only. When enabled, set `NINECODE_SERVER_PASSWORD`
 to require HTTP Basic Auth. Without this, the server runs unauthenticated (with
 a warning). It is the end user's responsibility to secure the server (including
 any CORS origins configured for `apps/web`) - any functionality it provides is
@@ -51,10 +51,10 @@ not a vulnerability.
 We appreciate your efforts to responsibly disclose your findings, and will make
 every effort to acknowledge your contributions.
 
-To report a security issue in OpenCode (including OpenCode (Rune) in
+To report a security issue in NineCode (including NineCode (Rune) in
 `packages/desktop`, the server, or the CLI), please use the GitHub Security
-Advisory ["Report a Vulnerability"](https://github.com/anomalyco/opencode/security/advisories/new)
-tab on `anomalyco/opencode` (see also [`../../SECURITY.md`](../../SECURITY.md)).
+Advisory ["Report a Vulnerability"](https://github.com/anomalyco/ninecode/security/advisories/new)
+tab on `anomalyco/ninecode` (see also [`../../SECURITY.md`](../../SECURITY.md)).
 
 The team will send a response indicating the next steps in handling your
 report. After the initial reply to your report, the security team will keep you

@@ -96,9 +96,9 @@ fn electron_root(app_id: &str, fallback_base: &Path) -> PathBuf {
 
 fn push_electron_defs(out: &mut Vec<Definition>, fallback_base: &Path) {
     let specs: &[(&'static str, &'static str, &'static str, ElectronChannel)] = &[
-        ("opencode", "OpenCode", "ai.opencode.desktop", ElectronChannel::Stable),
-        ("opencode-beta", "OpenCode Beta", "ai.opencode.desktop.beta", ElectronChannel::Beta),
-        ("opencode-dev", "OpenCode Dev", "ai.opencode.desktop.dev", ElectronChannel::Dev),
+        ("ninecode", "NineCode", "ai.ninecode.desktop", ElectronChannel::Stable),
+        ("ninecode-beta", "NineCode Beta", "ai.ninecode.desktop.beta", ElectronChannel::Beta),
+        ("ninecode-dev", "NineCode Dev", "ai.ninecode.desktop.dev", ElectronChannel::Dev),
     ];
     for &(id, name, app_id, channel) in specs {
         #[cfg(windows)]

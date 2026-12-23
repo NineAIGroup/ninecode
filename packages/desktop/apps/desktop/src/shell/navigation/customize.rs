@@ -1,15 +1,15 @@
 //! List options menu for New navigation's Sessions sidebar
-//! (`packages/app/src/shell/navigation/view-menu.tsx`, `opencode#68927`): Sort first, then Group by,
+//! (`packages/app/src/shell/navigation/view-menu.tsx`, `ninecode#68927`): Sort first, then Group by,
 //! Show on row and Actions (sorted by Manual, its own Group by).
 
-use opencode_feature_settings::new_navigation::{GroupBy, HideAction, ManualGroupBy, RowAction, SidebarSort, toggle_row_action};
-use opencode_i18n::t;
-use opencode_kit::servers::ServerKey;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::Pal;
-use opencode_ui::popup::{self, Item, Menu, MenuButton as _};
+use ninecode_feature_settings::new_navigation::{GroupBy, HideAction, ManualGroupBy, RowAction, SidebarSort, toggle_row_action};
+use ninecode_i18n::t;
+use ninecode_kit::servers::ServerKey;
+use ninecode_ui::focus::FocusExt;
+use ninecode_ui::palette::Pal;
+use ninecode_ui::popup::{self, Item, Menu, MenuButton as _};
 use rune::{Align, Color, El, Tx, el, icon};
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 
 use crate::App;
 
@@ -22,13 +22,13 @@ fn closed_projects(s: &App, targets: &mut Vec<(ServerKey, String)>) -> Menu {
     let (input, _) = super::cached_view(s);
     let mut items = Vec::new();
     for server in &input.servers {
-        let mut collect = |projects: &[opencode_kit::model::Project], closed: &[String]| {
+        let mut collect = |projects: &[ninecode_kit::model::Project], closed: &[String]| {
             if closed.is_empty() {
                 return;
             }
             let mut seen = rustc_hash::FxHashSet::default();
             for p in projects.iter().filter(|p| closed.contains(&p.id)) {
-                if !seen.insert(opencode_servers::home::same_directory_key(&p.directory)) {
+                if !seen.insert(ninecode_servers::home::same_directory_key(&p.directory)) {
                     continue;
                 }
                 let mut item = Item::new(format!("navv:open:{}", targets.len()), p.name.clone());

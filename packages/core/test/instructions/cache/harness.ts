@@ -1,62 +1,62 @@
 // The app the prompt-cache model drives: the real session runner, instruction sources and state over one
 // database that outlives each simulated process. See README.md next to this file.
-import { type LLMRequest } from "@opencode/ai/effect"
-import { ChatCompletions } from "@opencode/ai/apis"
-import { TestLLM, compileRequest } from "@opencode/ai/testing"
-import { Database } from "@opencode/core/database/database"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNodePlatform } from "@opencode/core/effect/app-node-platform"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { Bus } from "@opencode/core/bus"
-import { Permission } from "@opencode/core/permission"
-import { Project } from "@opencode/core/project"
-import { ProjectTable } from "@opencode/core/project/sql"
-import { Form } from "@opencode/core/form"
-import { Job } from "@opencode/core/job"
-import { AbsolutePath } from "@opencode/core/schema"
-import { Session } from "@opencode/core/session"
-import { Snapshot } from "@opencode/core/snapshot"
-import { SessionCompaction } from "@opencode/core/session/compaction"
-import { SessionContext } from "@opencode/core/session/context"
-import { SessionInbox } from "@opencode/core/session/inbox"
-import { SessionModelTransport } from "@opencode/core/session/model-transport"
-import { SessionProjector } from "@opencode/core/session/projector"
-import { SessionExecution } from "@opencode/core/session/execution"
-import { SessionRunCoordinator } from "@opencode/core/session/run-coordinator"
-import { SessionRunner } from "@opencode/core/session/runner/index"
-import { SessionRunnerLLM } from "@opencode/core/session/runner/llm"
-import { SessionRunnerModel } from "@opencode/core/session/runner/model"
-import { PluginSupervisor } from "@opencode/core/plugin/supervisor"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHooks } from "@opencode/core/plugin/hooks"
-import { OptimizePlugin } from "@opencode/core/plugin/optimize"
-import { IdentityPlugin } from "@opencode/core/plugin/identity"
-import { PlanPlugin } from "@opencode/core/plugin/plan"
-import { OpenAIPersistentRemindersPlugin } from "@opencode/core/plugin/provider/openai"
-import { Agent } from "@opencode/core/agent"
-import { Config } from "@opencode/core/config"
-import { Tool } from "@opencode/core/tool"
+import { type LLMRequest } from "@ninecode/ai/effect"
+import { ChatCompletions } from "@ninecode/ai/apis"
+import { TestLLM, compileRequest } from "@ninecode/ai/testing"
+import { Database } from "@ninecode/core/database/database"
+import { makeLocationNode } from "@ninecode/util/effect/app-node"
+import { AppNodeBuilder } from "@ninecode/core/effect/app-node-builder"
+import { LayerNodePlatform } from "@ninecode/core/effect/app-node-platform"
+import { LayerNode } from "@ninecode/util/effect/layer-node"
+import { Bus } from "@ninecode/core/bus"
+import { Permission } from "@ninecode/core/permission"
+import { Project } from "@ninecode/core/project"
+import { ProjectTable } from "@ninecode/core/project/sql"
+import { Form } from "@ninecode/core/form"
+import { Job } from "@ninecode/core/job"
+import { AbsolutePath } from "@ninecode/core/schema"
+import { Session } from "@ninecode/core/session"
+import { Snapshot } from "@ninecode/core/snapshot"
+import { SessionCompaction } from "@ninecode/core/session/compaction"
+import { SessionContext } from "@ninecode/core/session/context"
+import { SessionInbox } from "@ninecode/core/session/inbox"
+import { SessionModelTransport } from "@ninecode/core/session/model-transport"
+import { SessionProjector } from "@ninecode/core/session/projector"
+import { SessionExecution } from "@ninecode/core/session/execution"
+import { SessionRunCoordinator } from "@ninecode/core/session/run-coordinator"
+import { SessionRunner } from "@ninecode/core/session/runner/index"
+import { SessionRunnerLLM } from "@ninecode/core/session/runner/llm"
+import { SessionRunnerModel } from "@ninecode/core/session/runner/model"
+import { PluginSupervisor } from "@ninecode/core/plugin/supervisor"
+import { Plugin } from "@ninecode/core/plugin"
+import { PluginHooks } from "@ninecode/core/plugin/hooks"
+import { OptimizePlugin } from "@ninecode/core/plugin/optimize"
+import { IdentityPlugin } from "@ninecode/core/plugin/identity"
+import { PlanPlugin } from "@ninecode/core/plugin/plan"
+import { OpenAIPersistentRemindersPlugin } from "@ninecode/core/plugin/provider/openai"
+import { Agent } from "@ninecode/core/agent"
+import { Config } from "@ninecode/core/config"
+import { Tool } from "@ninecode/core/tool"
 import {
   InstructionBlobTable,
   InstructionStateTable,
   SessionMessageTable,
   SessionTable,
-} from "@opencode/core/session/sql"
-import { InstructionState } from "@opencode/core/session/instruction-state"
-import { InstructionEntry } from "@opencode/core/session/instruction-entry"
-import { SessionStore } from "@opencode/core/session/store"
-import { Instructions } from "@opencode/core/instructions/index"
-import { InstructionBuiltIns } from "@opencode/core/instructions/builtins"
-import { InstructionDiscovery } from "@opencode/core/instruction-discovery"
-import { SkillInstructions } from "@opencode/core/skill/instructions"
-import { ReferenceInstructions } from "@opencode/core/reference/instructions"
-import { Mcp } from "@opencode/core/mcp/index"
-import { Model } from "@opencode/core/model"
-import { Provider } from "@opencode/core/provider"
-import { Location } from "@opencode/core/location"
-import { LocationServiceMap } from "@opencode/core/location-service-map"
-import { Global } from "@opencode/util/global"
+} from "@ninecode/core/session/sql"
+import { InstructionState } from "@ninecode/core/session/instruction-state"
+import { InstructionEntry } from "@ninecode/core/session/instruction-entry"
+import { SessionStore } from "@ninecode/core/session/store"
+import { Instructions } from "@ninecode/core/instructions/index"
+import { InstructionBuiltIns } from "@ninecode/core/instructions/builtins"
+import { InstructionDiscovery } from "@ninecode/core/instruction-discovery"
+import { SkillInstructions } from "@ninecode/core/skill/instructions"
+import { ReferenceInstructions } from "@ninecode/core/reference/instructions"
+import { Mcp } from "@ninecode/core/mcp/index"
+import { Model } from "@ninecode/core/model"
+import { Provider } from "@ninecode/core/provider"
+import { Location } from "@ninecode/core/location"
+import { LocationServiceMap } from "@ninecode/core/location-service-map"
+import { Global } from "@ninecode/util/global"
 import { Clock, Context, Effect, Exit, Layer, ManagedRuntime, Schema, Scope } from "effect"
 import { FetchHttpClient } from "effect/http"
 import { and, asc, eq, gte } from "drizzle-orm"
@@ -127,14 +127,14 @@ const directory = AbsolutePath.make("/project")
 const projectFile = "/project/AGENTS.md"
 const fixedGlobal = Global.make({
   home: "/home/tear",
-  data: "/home/tear/.local/share/opencode",
-  cache: "/home/tear/.cache/opencode",
-  config: "/home/tear/.config/opencode",
-  state: "/home/tear/.local/state/opencode",
-  tmp: "/tmp/opencode-tear",
-  bin: "/home/tear/.cache/opencode/bin",
-  log: "/home/tear/.local/share/opencode/log",
-  repos: "/home/tear/.local/share/opencode/repos",
+  data: "/home/tear/.local/share/ninecode",
+  cache: "/home/tear/.cache/ninecode",
+  config: "/home/tear/.config/ninecode",
+  state: "/home/tear/.local/state/ninecode",
+  tmp: "/tmp/ninecode-tear",
+  bin: "/home/tear/.cache/ninecode/bin",
+  log: "/home/tear/.local/share/ninecode/log",
+  repos: "/home/tear/.local/share/ninecode/repos",
 })
 
 const reviewer = Agent.ID.make("reviewer")

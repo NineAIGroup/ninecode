@@ -12,10 +12,10 @@ use std::cell::RefCell;
 use std::rc::Rc;
 use std::sync::Arc;
 
-use opencode_kernel::Slot;
-use opencode_plugin_runtime::bindings::services as svc_bindings;
-use opencode_plugin_runtime::sources::Origin;
-use opencode_plugin_spec as spec;
+use ninecode_kernel::Slot;
+use ninecode_plugin_runtime::bindings::services as svc_bindings;
+use ninecode_plugin_runtime::sources::Origin;
+use ninecode_plugin_spec as spec;
 use rune::{
     ColorMatrix, El, ElementShader, Live, MAX_SHADER_TEXTURES, MAX_SHADER_UNIFORM_FLOATS,
     ShaderPending, ShaderSpec, ShaderStatus, ShaderUniforms,

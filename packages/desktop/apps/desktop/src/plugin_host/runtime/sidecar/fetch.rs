@@ -7,10 +7,10 @@ use std::path::Path;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, OnceLock};
 
-use opencode_kit::client::PluginEndpoint;
-use opencode_kit::model::{PluginInfo, PluginSource, PluginState};
-use opencode_plugin_runtime::sidecar_gui::{SidecarGuiContent, SidecarGuiEntry};
-use opencode_plugin_spec::Manifest;
+use ninecode_kit::client::PluginEndpoint;
+use ninecode_kit::model::{PluginInfo, PluginSource, PluginState};
+use ninecode_plugin_runtime::sidecar_gui::{SidecarGuiContent, SidecarGuiEntry};
+use ninecode_plugin_spec::Manifest;
 use rune_psychoscript::LogLevel;
 
 use super::super::sources;
@@ -131,7 +131,7 @@ pub(super) fn take_outcomes() -> Vec<FetchOutcome> {
 
 /// Resolves a required absolute user home directory for global-only sidecar discovery.
 /// Returns `None` if unavailable so discovery never falls back to an unscoped `dir: None`
-/// request that could leak an adopted daemon's working-directory `.opencode/opencode.json`.
+/// request that could leak an adopted daemon's working-directory `.ninecode/ninecode.json`.
 pub(super) fn require_home_dir() -> Option<String> {
     let home = crate::dirs::home();
     let trimmed = home.trim();
@@ -142,7 +142,7 @@ pub(super) fn require_home_dir() -> Option<String> {
 }
 
 pub(super) fn spawn_fetch(
-    server: opencode_kit::client::Server,
+    server: ninecode_kit::client::Server,
     home_dir: String,
     project_dirs: Vec<String>,
     attempt: u64,
@@ -156,7 +156,7 @@ pub(super) fn spawn_fetch(
 }
 
 async fn fetch_on_worker(
-    server: &opencode_kit::client::Server,
+    server: &ninecode_kit::client::Server,
     home_dir: &str,
     project_dirs: &[String],
     attempt: u64,
@@ -310,7 +310,7 @@ fn read_package_folder(
     dir: &Path,
     options: &serde_json::Value,
 ) -> sources::Found {
-    if let Some(mut found) = opencode_plugin_runtime::sources::read(Tier::Package, dir) {
+    if let Some(mut found) = ninecode_plugin_runtime::sources::read(Tier::Package, dir) {
         if found.error.is_none() && found.tier.needs_trust() {
             found.hash = Some(found.origin.content_hash());
         }
@@ -319,7 +319,7 @@ fn read_package_folder(
         return found;
     }
     sources::Found {
-        manifest: opencode_plugin_runtime::sources::placeholder_manifest(
+        manifest: ninecode_plugin_runtime::sources::placeholder_manifest(
             &sanitize_id(server_id),
             server_id,
         ),
@@ -376,7 +376,7 @@ fn alloc_refusal_id(
     let is_free = |cand: &str, real: &BTreeMap<String, String>, refused: &BTreeSet<String>| {
         !real.contains_key(cand)
             && !refused.contains(cand)
-            && cand != "opencode"
+            && cand != "ninecode"
             && !sources::builtin_ids().any(|b| b == cand)
     };
     if is_free(&base, claimed_real, reserved_refusals) {
@@ -419,7 +419,7 @@ pub(super) fn resolve_packages(
             continue;
         }
         let raw_id = pkg.found.manifest.id.as_str();
-        if raw_id == "opencode" || sources::builtin_ids().any(|b| b == raw_id) {
+        if raw_id == "ninecode" || sources::builtin_ids().any(|b| b == raw_id) {
             continue;
         }
         claimed_real
@@ -435,7 +435,7 @@ pub(super) fn resolve_packages(
         let found = &pkg.found;
         let entry = &pkg.entry;
         let raw_id = found.manifest.id.as_str();
-        let is_builtin = raw_id == "opencode" || sources::builtin_ids().any(|b| b == raw_id);
+        let is_builtin = raw_id == "ninecode" || sources::builtin_ids().any(|b| b == raw_id);
 
         let (plugin_id, manifest, error, hash) = if let Some(ref read_err) = found.error {
             let cid = alloc_refusal_id(server_id, &claimed_real, &mut reserved_refusals);

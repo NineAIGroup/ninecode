@@ -7,7 +7,7 @@ use super::*;
 use crate::popup::{self, Item, Menu};
 use crate::session_menu::{self, Line};
 use crate::tabs::sections as sec;
-use opencode_i18n::{plural, t};
+use ninecode_i18n::{plural, t};
 use rune::{PointerPress, PopupAnchor};
 
 /// `Bind::GroupTabs` (⌘G by default), as the menus show it.

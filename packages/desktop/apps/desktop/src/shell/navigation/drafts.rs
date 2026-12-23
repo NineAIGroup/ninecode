@@ -47,7 +47,7 @@ pub(crate) fn draft_text_untracked<'a>(s: &'a App, id: &str) -> Option<&'a str> 
 
 fn hash_draft_title(raw: Option<&str>, h: &mut std::hash::DefaultHasher) {
     use std::hash::Hash;
-    let first = raw.and_then(|text| text.split(opencode_ui::style::is_line_break).map(str::trim).find(|l| !l.is_empty()));
+    let first = raw.and_then(|text| text.split(ninecode_ui::style::is_line_break).map(str::trim).find(|l| !l.is_empty()));
     first.is_some().hash(h);
     if let Some(line) = first {
         for word in line.split_whitespace() { word.hash(h); }
@@ -107,7 +107,7 @@ pub(crate) fn drafts_restore_stamp(s: &App) -> u64 {
 }
 
 /// The Sidebar lists sessions, not tabs, so drafts get their own section (`inbox.tsx` `drafts`,
-/// opencode#65525): the open draft and every other draft tab still holding words, newest first.
+/// ninecode#65525): the open draft and every other draft tab still holding words, newest first.
 pub(crate) fn draft_ids(s: &App) -> Vec<String> {
     s.tabs
         .iter()

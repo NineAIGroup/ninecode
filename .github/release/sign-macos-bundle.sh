@@ -15,7 +15,7 @@ fi
 if [ "${1:-}" = --sign-engines ]; then
   arch=${2:?} in=${3:?} out=${4:?}
   mkdir -p "$out"
-  cef_zip="$out/OpenCode-Browser-CEF-$CEF_VERSION-macos-$arch.zip"
+  cef_zip="$out/NineCode-Browser-CEF-$CEF_VERSION-macos-$arch.zip"
   if [ "${BROWSER_CEF:-false}" = true ]; then
     bash "$0" --input "$in/unsigned-browser-cef-macos-$arch.zip" --bundle "Chromium Embedded Framework.framework" \
       --arch "$arch" --out "$cef_zip" --macho-allowlist "$(printf '%s\n' 'Chromium Embedded Framework' 'Libraries/libcef_sandbox.dylib')"
@@ -25,22 +25,22 @@ if [ "${1:-}" = --sign-engines ]; then
       cef_zip="$RUNNER_TEMP/live-cef-$arch.zip"
       bash "$release_dir/engine-feed.sh" --resolve-cef "macos-$arch-cef" --cef-version "$CEF_VERSION" --download "$cef_zip" > /dev/null
     fi
-    bash "$0" --input "$in/unsigned-browser-wrapper-macos-$arch.zip" --bundle "OpenCode Browser Engine.app" \
-      --arch "$arch" --bundle-id co.anomaly.opencode.browser-engine --version "$BROWSER_VERSION" \
+    bash "$0" --input "$in/unsigned-browser-wrapper-macos-$arch.zip" --bundle "NineCode Browser Engine.app" \
+      --arch "$arch" --bundle-id co.anomaly.ninecode.browser-engine --version "$BROWSER_VERSION" \
       --entitlements "$release_dir/entitlements/browser-engine.plist" --embed-framework "$cef_zip" \
-      --out "$out/OpenCode-Browser-Engine-$BROWSER_VERSION-macos-$arch.zip" \
-      --split-wrapper-out "$out/OpenCode-Browser-Engine-Wrapper-$BROWSER_VERSION-macos-$arch.zip" \
-      --macho-allowlist "$(printf '%s\n' 'Contents/MacOS/opencode-browser-engine' \
-        'Contents/Frameworks/opencode-browser-engine Helper.app/Contents/MacOS/opencode-browser-engine Helper' \
-        'Contents/Frameworks/opencode-browser-engine Helper (GPU).app/Contents/MacOS/opencode-browser-engine Helper (GPU)' \
-        'Contents/Frameworks/opencode-browser-engine Helper (Renderer).app/Contents/MacOS/opencode-browser-engine Helper (Renderer)' \
-        'Contents/Frameworks/opencode-browser-engine Helper (Plugin).app/Contents/MacOS/opencode-browser-engine Helper (Plugin)' \
-        'Contents/Frameworks/opencode-browser-engine Helper (Alerts).app/Contents/MacOS/opencode-browser-engine Helper (Alerts)')"
+      --out "$out/NineCode-Browser-Engine-$BROWSER_VERSION-macos-$arch.zip" \
+      --split-wrapper-out "$out/NineCode-Browser-Engine-Wrapper-$BROWSER_VERSION-macos-$arch.zip" \
+      --macho-allowlist "$(printf '%s\n' 'Contents/MacOS/ninecode-browser-engine' \
+        'Contents/Frameworks/ninecode-browser-engine Helper.app/Contents/MacOS/ninecode-browser-engine Helper' \
+        'Contents/Frameworks/ninecode-browser-engine Helper (GPU).app/Contents/MacOS/ninecode-browser-engine Helper (GPU)' \
+        'Contents/Frameworks/ninecode-browser-engine Helper (Renderer).app/Contents/MacOS/ninecode-browser-engine Helper (Renderer)' \
+        'Contents/Frameworks/ninecode-browser-engine Helper (Plugin).app/Contents/MacOS/ninecode-browser-engine Helper (Plugin)' \
+        'Contents/Frameworks/ninecode-browser-engine Helper (Alerts).app/Contents/MacOS/ninecode-browser-engine Helper (Alerts)')"
   fi
   if [ "${OFFICE_ENGINE:-false}" = true ]; then
-    bash "$0" --input "$in/unsigned-office-macos-$arch.zip" --bundle "OpenCode Office Engine.app" \
-      --arch "$arch" --bundle-id co.anomaly.opencode.office-engine --version "$OFFICE_VERSION" \
-      --out "$out/OpenCode-Office-Engine-$OFFICE_VERSION-macos-$arch.zip" --macho-allowlist "Contents/MacOS/opencode-office-engine"
+    bash "$0" --input "$in/unsigned-office-macos-$arch.zip" --bundle "NineCode Office Engine.app" \
+      --arch "$arch" --bundle-id co.anomaly.ninecode.office-engine --version "$OFFICE_VERSION" \
+      --out "$out/NineCode-Office-Engine-$OFFICE_VERSION-macos-$arch.zip" --macho-allowlist "Contents/MacOS/ninecode-office-engine"
   fi
   exit 0
 fi
@@ -48,9 +48,9 @@ fi
 if [ "${1:-}" = --sign-desktop-all ]; then
   in_root=${2:?} out_arm64=${3:?} out_x64=${4:?} cli_dir=${5:?}
   command -v zstd > /dev/null || die "zstd is required on PATH"
-  bash "$0" --sign-desktop arm64 "$in_root/build-desktop-macos-arm64" "$out_arm64" "$cli_dir/opencode-cli-darwin-arm64-$OPENCODE_VERSION.tgz" &
+  bash "$0" --sign-desktop arm64 "$in_root/build-desktop-macos-arm64" "$out_arm64" "$cli_dir/ninecode-cli-darwin-arm64-$NINECODE_VERSION.tgz" &
   pid_arm64=$!
-  bash "$0" --sign-desktop x64 "$in_root/build-desktop-macos-x64" "$out_x64" "$cli_dir/opencode-cli-darwin-x64-baseline-$OPENCODE_VERSION.tgz" &
+  bash "$0" --sign-desktop x64 "$in_root/build-desktop-macos-x64" "$out_x64" "$cli_dir/ninecode-cli-darwin-x64-baseline-$NINECODE_VERSION.tgz" &
   pid_x64=$!
   rc=0; wait "$pid_arm64" || rc=$?; wait "$pid_x64" || rc=$?; exit "$rc"
 fi
@@ -58,32 +58,32 @@ fi
 if [ "${1:-}" = --sign-desktop ]; then
   arch=${2:?} in=${3:?} out=${4:?} cli_tgz=${5:?}
   mkdir -p "$out"
-  if [ "${OPENCODE_CHANNEL:-dev}" = latest ]; then
-    app_name="OpenCode" bundle_id="ai.opencode.desktop"
+  if [ "${NINECODE_CHANNEL:-dev}" = latest ]; then
+    app_name="NineCode" bundle_id="ai.ninecode.desktop"
     desktop_macho_allowlist=$(printf '%s\n' \
       "Contents/MacOS/$app_name" \
-      'Contents/Resources/opencode-cli' \
+      'Contents/Resources/ninecode-cli' \
       'Contents/Frameworks/Squirrel.framework/Versions/A/Squirrel' \
       'Contents/Frameworks/Squirrel.framework/Versions/A/Resources/ShipIt')
   else
-    app_name="OpenCode Dev" bundle_id="ai.opencode.desktop.dev"
+    app_name="NineCode Dev" bundle_id="ai.ninecode.desktop.dev"
     desktop_macho_allowlist=$(printf '%s\n' \
       "Contents/MacOS/$app_name" \
-      'Contents/MacOS/opencode-desktop' \
-      'Contents/Resources/opencode-cli' \
+      'Contents/MacOS/ninecode-desktop' \
+      'Contents/Resources/ninecode-cli' \
       'Contents/Frameworks/Squirrel.framework/Versions/A/Squirrel' \
       'Contents/Frameworks/Squirrel.framework/Versions/A/Resources/ShipIt')
   fi
   command -v zstd > /dev/null || die "zstd is required on PATH"
   bash "$0" --input "$in/unsigned-desktop-macos-$arch.zip" --bundle "$app_name.app" \
-    --arch "$arch" --bundle-id "$bundle_id" --executable "$app_name" --version "$OPENCODE_VERSION" \
+    --arch "$arch" --bundle-id "$bundle_id" --executable "$app_name" --version "$NINECODE_VERSION" \
     --entitlements "$release_dir/entitlements/desktop.plist" \
     --cli-entitlements "$release_dir/entitlements/desktop-cli.plist" \
     --macho-allowlist "$desktop_macho_allowlist" \
     --inject-cli "$cli_tgz" \
-    --out "$out/opencode-desktop-mac-$arch.zip" \
-    --tar-zst-out "$out/opencode-desktop-mac-$arch.tar.zst" \
-    --dmg-out "$out/opencode-desktop-mac-$arch.dmg"
+    --out "$out/ninecode-desktop-mac-$arch.zip" \
+    --tar-zst-out "$out/ninecode-desktop-mac-$arch.tar.zst" \
+    --dmg-out "$out/ninecode-desktop-mac-$arch.dmg"
   exit 0
 fi
 
@@ -208,40 +208,40 @@ check_tree_safety "$target"
 
 if [ -n "$inject_cli_tgz" ]; then
   [ -f "$inject_cli_tgz" ] || die "Missing --inject-cli archive: $inject_cli_tgz"
-  [ ! -e "$target/Contents/Resources/opencode-cli" ] || die "Bundle already contains Contents/Resources/opencode-cli"
+  [ ! -e "$target/Contents/Resources/ninecode-cli" ] || die "Bundle already contains Contents/Resources/ninecode-cli"
   mkdir -p "$target/Contents/Resources"
-  cli_dest="$target/Contents/Resources/opencode-cli"
-  /usr/bin/tar -xzqOf "$inject_cli_tgz" package/bin/opencode > "$cli_dest"
-  [ -s "$cli_dest" ] || die "Empty opencode binary in $inject_cli_tgz"
+  cli_dest="$target/Contents/Resources/ninecode-cli"
+  /usr/bin/tar -xzqOf "$inject_cli_tgz" package/bin/ninecode > "$cli_dest"
+  [ -s "$cli_dest" ] || die "Empty ninecode binary in $inject_cli_tgz"
   chmod 755 "$cli_dest"
   file -b "$cli_dest" | grep -q 'Mach-O' || die "Injected CLI is not a Mach-O binary"
   [ "$(lipo -archs "$cli_dest")" = "$expected_cpu" ] || die "Injected CLI arch mismatch (expected $expected_cpu)"
-  printf '%s\n' "$OPENCODE_VERSION" > "$target/Contents/Resources/opencode-cli.version"
+  printf '%s\n' "$NINECODE_VERSION" > "$target/Contents/Resources/ninecode-cli.version"
 fi
 
-if [ "$bundle" = "OpenCode Browser Engine.app" ]; then
-  check_plist "$target/Contents/Info.plist" "${bundle_id:-co.anomaly.opencode.browser-engine}" "opencode-browser-engine" "$version" "$version"
+if [ "$bundle" = "NineCode Browser Engine.app" ]; then
+  check_plist "$target/Contents/Info.plist" "${bundle_id:-co.anomaly.ninecode.browser-engine}" "ninecode-browser-engine" "$version" "$version"
   expected_helpers=$(printf '%s\n' \
-    'Contents/Frameworks/opencode-browser-engine Helper (Alerts).app' \
-    'Contents/Frameworks/opencode-browser-engine Helper (GPU).app' \
-    'Contents/Frameworks/opencode-browser-engine Helper (Plugin).app' \
-    'Contents/Frameworks/opencode-browser-engine Helper (Renderer).app' \
-    'Contents/Frameworks/opencode-browser-engine Helper.app' | LC_ALL=C sort)
+    'Contents/Frameworks/ninecode-browser-engine Helper (Alerts).app' \
+    'Contents/Frameworks/ninecode-browser-engine Helper (GPU).app' \
+    'Contents/Frameworks/ninecode-browser-engine Helper (Plugin).app' \
+    'Contents/Frameworks/ninecode-browser-engine Helper (Renderer).app' \
+    'Contents/Frameworks/ninecode-browser-engine Helper.app' | LC_ALL=C sort)
   found_helpers=$(cd "$target" && find . -mindepth 1 -name '*.app' -print | sed 's|^\./||' | LC_ALL=C sort)
   [ "$found_helpers" = "$expected_helpers" ] || die "Helper .app mismatch: $found_helpers"
   for pair in "Helper:helper" "Helper (GPU):helper-gpu" "Helper (Renderer):helper-renderer" "Helper (Plugin):helper-plugin" "Helper (Alerts):helper-alerts"; do
-    hsuf=${pair%%:*} hid=${pair#*:} hname="opencode-browser-engine $hsuf"
+    hsuf=${pair%%:*} hid=${pair#*:} hname="ninecode-browser-engine $hsuf"
     happ="$target/Contents/Frameworks/$hname.app"
-    check_plist "$happ/Contents/Info.plist" "co.anomaly.opencode.browser-engine.$hid" "$hname" "$version" "$version"
+    check_plist "$happ/Contents/Info.plist" "co.anomaly.ninecode.browser-engine.$hid" "$hname" "$version" "$version"
     [ -f "$happ/Contents/MacOS/$hname" ] && [ ! -L "$happ/Contents/MacOS/$hname" ] || die "Missing helper binary: $hname"
   done
   [ -z "$embed_framework" ] || [ ! -e "$target/Contents/Frameworks/Chromium Embedded Framework.framework" ] ||
     die "Wrapper bundle must not already contain Chromium Embedded Framework.framework"
-elif [ "$bundle" = "OpenCode Office Engine.app" ]; then
-  check_plist "$target/Contents/Info.plist" "${bundle_id:-co.anomaly.opencode.office-engine}" "opencode-office-engine" "$version" "$version"
+elif [ "$bundle" = "NineCode Office Engine.app" ]; then
+  check_plist "$target/Contents/Info.plist" "${bundle_id:-co.anomaly.ninecode.office-engine}" "ninecode-office-engine" "$version" "$version"
   [ -z "$(find "$target" ! -type d ! -type f)" ] || die "Office engine bundle must not contain symlinks"
   found_files=$(cd "$target" && find . -type f -print | sed 's|^\./||' | LC_ALL=C sort)
-  [ "$found_files" = "$(printf 'Contents/Info.plist\nContents/MacOS/opencode-office-engine')" ] || die "Unexpected files in Office Engine: $found_files"
+  [ "$found_files" = "$(printf 'Contents/Info.plist\nContents/MacOS/ninecode-office-engine')" ] || die "Unexpected files in Office Engine: $found_files"
 elif [ -n "$bundle_id" ] || [ -n "$executable" ] || [ -n "$version" ]; then
   check_plist "$target/Contents/Info.plist" "$bundle_id" "$executable" "$version"
   if [ -d "$target/Contents/Frameworks/Squirrel.framework" ]; then
@@ -345,7 +345,7 @@ list_sign_items() {
 }
 while IFS= read -r item; do
   [ -n "$item" ] || continue
-  if [ "$item" = "$target/Contents/Resources/opencode-cli" ] && [ -n "$cli_entitlements" ]; then
+  if [ "$item" = "$target/Contents/Resources/ninecode-cli" ] && [ -n "$cli_entitlements" ]; then
     do_sign "$item" "$cli_entitlements"
   elif [[ "$item" == *.app ]]; then
     do_sign "$item" "$entitlements"
@@ -369,7 +369,7 @@ mkdir -p "$(dirname "$out")"; rm -f "$out"
 
 if [ -n "$tar_zst_out" ]; then
   mkdir -p "$(dirname "$tar_zst_out")"; rm -f "$tar_zst_out"
-  zstd_level=$([ "${OPENCODE_CHANNEL:-dev}" = latest ] && echo 19 || echo 3)
+  zstd_level=$([ "${NINECODE_CHANNEL:-dev}" = latest ] && echo 19 || echo 3)
   COPYFILE_DISABLE=1 /usr/bin/tar --format paxr --no-xattrs --no-mac-metadata -C "$work/in" -cf - "$bundle" | zstd -T0 -"$zstd_level" -q -o "$tar_zst_out"
 fi
 

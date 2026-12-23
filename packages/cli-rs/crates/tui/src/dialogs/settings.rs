@@ -3,12 +3,12 @@
 use std::cell::Ref;
 use std::collections::VecDeque;
 
-use opencode_api::js::number_to_string;
-use opencode_local::cli_config::{CliConfig, Info, Permissions, Resolved, merge};
-use opencode_local::serial::Serial;
-use opencode_local::watch::Watch;
-use opencode_tui_ui::select::{Choice, Detail, select};
-use opencode_tui_ui::theme::ModeSetting;
+use ninecode_api::js::number_to_string;
+use ninecode_local::cli_config::{CliConfig, Info, Permissions, Resolved, merge};
+use ninecode_local::serial::Serial;
+use ninecode_local::watch::Watch;
+use ninecode_tui_ui::select::{Choice, Detail, select};
+use ninecode_tui_ui::theme::ModeSetting;
 use serde_json::Map;
 
 use super::scroll_config;
@@ -141,7 +141,7 @@ pub const SETTINGS: &[Setting] = &[
         "Appearance",
         &["theme", "name"],
         "Color theme used across the interface",
-        S("opencode"),
+        S("ninecode"),
         &[],
         &[],
         &["color scheme", "colors"],
@@ -641,7 +641,7 @@ fn apply(tui: &Tui, info: Info) {
     {
         let mut state = tui.theme.borrow_mut();
         if new.name != old.name {
-            state.config_name(new.name.as_deref().unwrap_or("opencode"));
+            state.config_name(new.name.as_deref().unwrap_or("ninecode"));
             changed = true;
         }
         if new.mode != old.mode
@@ -654,16 +654,16 @@ fn apply(tui: &Tui, info: Info) {
     if changed {
         tui.theme_changed();
     }
-    opencode_tui_ui::motion::set_running(&tui.app, opencode_tui_ui::motion::enabled(info.animations));
+    ninecode_tui_ui::motion::set_running(&tui.app, ninecode_tui_ui::motion::enabled(info.animations));
     tui.dialogs.set_scroll(scroll_config(&info));
     let leader = tui.settings.config().leader_timeout;
     tui.keymap.set_leader_timeout(leader);
     let keybinds = tui.settings.config().keybinds();
     if keybinds != before.keybinds() {
-        tui.keymap.set_keybinds(opencode_tui_ui::keymap::Keybinds::resolve(&keybinds, !cfg!(windows)).unwrap_or_else(
+        tui.keymap.set_keybinds(ninecode_tui_ui::keymap::Keybinds::resolve(&keybinds, !cfg!(windows)).unwrap_or_else(
             |error| {
                 log::warn!("invalid keybinds config: {error}");
-                opencode_tui_ui::keymap::Keybinds::defaults()
+                ninecode_tui_ui::keymap::Keybinds::defaults()
             },
         ));
     }
@@ -831,7 +831,7 @@ pub fn show(tui: &Tui, current: Option<&str>) {
 /// Calls `refresh` after each config change while the dialog of `cx` is open.
 pub(crate) fn refresh_on_change(
     tui: &Tui,
-    cx: Weak<opencode_tui_ui::dialog::DialogCx>,
+    cx: Weak<ninecode_tui_ui::dialog::DialogCx>,
     refresh: impl Fn(&Tui) + 'static,
 ) {
     if let Some(cx) = cx.upgrade() {
@@ -849,9 +849,9 @@ pub fn install(tui: &Rc<Tui>) {
             .slash(slash)
     };
     let layer = KeymapLayer::global(vec![
-        command("opencode.settings", "Open settings", "settings", |tui| show(tui, None))
+        command("ninecode.settings", "Open settings", "settings", |tui| show(tui, None))
             .suggested(opentui::keymap::Condition::Always),
-        command("opencode.debug", "View debug info", "debug", super::debug::show),
+        command("ninecode.debug", "View debug info", "debug", super::debug::show),
     ]);
     match tui.keymap.layer(layer) {
         Ok(disposer) => tui.settings.layers.borrow_mut().push(disposer),

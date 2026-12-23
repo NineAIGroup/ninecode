@@ -91,7 +91,7 @@ pub(crate) fn mac_titlebar(layout: TabLayout, zoom: f32, bottom: bool) -> Titleb
 }
 
 /// The titlebar macOS declares for the dedicated popped-out Settings window (`shell.tsx`,
-/// `opencode#67759`): 42 pt band with traffic lights at `(14, 14)`.
+/// `ninecode#67759`): 42 pt band with traffic lights at `(14, 14)`.
 pub(crate) fn settings_mac_titlebar() -> Titlebar {
     Titlebar::new(42.0).traffic_lights(14.0, 14.0)
 }

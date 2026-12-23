@@ -5,12 +5,12 @@ use crate::support;
 use std::sync::Arc;
 use std::time::Duration;
 
-use opencode_api::generated::SessionID;
-use opencode_api::memory::{Memory, Route as MemoryRoute};
-use opencode_store::SessionStatus;
-use opencode_tui::Deps;
-use opencode_tui::dialogs::settings;
-use opencode_tui_ui::motion::{SPINNER_FRAMES, SPINNER_INTERVAL};
+use ninecode_api::generated::SessionID;
+use ninecode_api::memory::{Memory, Route as MemoryRoute};
+use ninecode_store::SessionStatus;
+use ninecode_tui::Deps;
+use ninecode_tui::dialogs::settings;
+use ninecode_tui_ui::motion::{SPINNER_FRAMES, SPINNER_INTERVAL};
 use opentui::prelude::Color;
 use serde_json::{Value, json};
 

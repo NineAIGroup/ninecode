@@ -4,19 +4,19 @@ import { tmpdir } from "node:os"
 import path from "path"
 import { Clock, Deferred, Effect, Fiber, Logger, Stream } from "effect"
 import { TestClock } from "effect/testing"
-import { Command } from "@opencode/core/command"
-import { Bus } from "@opencode/core/bus"
-import { Credential } from "@opencode/core/credential"
-import { Integration } from "@opencode/core/integration"
-import { Plugin } from "@opencode/core/plugin"
-import { PluginHost } from "@opencode/core/plugin/host"
-import { Rpc } from "@opencode/core/rpc"
-import { Event } from "@opencode/schema/config"
-import { PluginModule } from "@opencode/core/plugin/module"
-import { Session } from "@opencode/core/session"
-import { SessionSchema } from "@opencode/core/session/schema"
-import { Watcher } from "@opencode/core/filesystem/watcher"
-import { fromPromise } from "@opencode/plugin/promise/adapter"
+import { Command } from "@ninecode/core/command"
+import { Bus } from "@ninecode/core/bus"
+import { Credential } from "@ninecode/core/credential"
+import { Integration } from "@ninecode/core/integration"
+import { Plugin } from "@ninecode/core/plugin"
+import { PluginHost } from "@ninecode/core/plugin/host"
+import { Rpc } from "@ninecode/core/rpc"
+import { Event } from "@ninecode/schema/config"
+import { PluginModule } from "@ninecode/core/plugin/module"
+import { Session } from "@ninecode/core/session"
+import { SessionSchema } from "@ninecode/core/session/schema"
+import { Watcher } from "@ninecode/core/filesystem/watcher"
+import { fromPromise } from "@ninecode/plugin/promise/adapter"
 import { testEffect } from "./lib/effect"
 import { PluginTestLayer } from "./plugin/fixture"
 
@@ -116,7 +116,7 @@ it.live("serves a local plugin's Psychoscript GUI manifest, and reloads it alone
     const bus = yield* Bus.Service
     yield* plugins.awaitActivation
     const directory = yield* Effect.acquireRelease(
-      Effect.promise(() => mkdtemp(path.join(tmpdir(), "opencode-plugin-gui-"))),
+      Effect.promise(() => mkdtemp(path.join(tmpdir(), "ninecode-plugin-gui-"))),
       (directory) => Effect.promise(() => rm(directory, { recursive: true, force: true })),
     )
     const starts = path.join(directory, "starts")
@@ -176,7 +176,7 @@ it.live("warns and drops GUI on a legacy .cjs bundle without failing server plug
     const plugins = yield* Plugin.Service
     yield* plugins.awaitActivation
     const directory = yield* Effect.acquireRelease(
-      Effect.promise(() => mkdtemp(path.join(tmpdir(), "opencode-plugin-legacy-gui-"))),
+      Effect.promise(() => mkdtemp(path.join(tmpdir(), "ninecode-plugin-legacy-gui-"))),
       (directory) => Effect.promise(() => rm(directory, { recursive: true, force: true })),
     )
     yield* Effect.promise(async () => {

@@ -1,6 +1,6 @@
 //! Parsing, validation, and indexed texture resolution helpers split from `services/shaders.rs`.
 
-use opencode_plugin_spec as spec;
+use ninecode_plugin_spec as spec;
 use rune::{
     ColorMatrix, MAX_SHADER_TEXTURES, MAX_SHADER_UNIFORM_FLOATS, Pixels, ShaderPending, SurfaceFit,
 };

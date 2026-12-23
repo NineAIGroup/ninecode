@@ -11,7 +11,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::{Receiver, Sender, TryRecvError, channel};
 use std::time::Duration;
 
-use opencode_kit::client::Server;
+use ninecode_kit::client::Server;
 use rune::Tx;
 use rune::time::Instant;
 
@@ -219,7 +219,7 @@ impl App {
             Arc::clone(&self.jobs.server.has_mail),
             (*self.waker).clone(),
         );
-        rune::task::spawn_after("opencode-job", delay, move || {
+        rune::task::spawn_after("ninecode-job", delay, move || {
             if out.send(work(&server)).is_ok() {
                 has_mail.store(true, Ordering::SeqCst);
             }
@@ -260,7 +260,7 @@ impl App {
         let Source::Live { server, .. } = &*self.source else { return };
         if crate::headless() && !crate::harness_writes() {
             if delay.is_zero()
-                && self.jobs.server.tx.send(opencode_kit::async_task::block_on_fast(work(server.clone()))).is_ok()
+                && self.jobs.server.tx.send(ninecode_kit::async_task::block_on_fast(work(server.clone()))).is_ok()
             {
                 self.jobs.server.has_mail.store(true, Ordering::SeqCst);
             }
@@ -281,9 +281,9 @@ impl App {
             }
         };
         if delay.is_zero() {
-            opencode_kit::async_task::spawn_async("opencode-job", fut).ok();
+            ninecode_kit::async_task::spawn_async("ninecode-job", fut).ok();
         } else {
-            opencode_kit::async_task::spawn_async_after("opencode-job", delay, fut).ok();
+            ninecode_kit::async_task::spawn_async_after("ninecode-job", delay, fut).ok();
         }
     }
 
@@ -310,9 +310,9 @@ impl App {
             }
         };
         if delay.is_zero() {
-            opencode_kit::async_task::spawn_async("opencode-job", fut).ok();
+            ninecode_kit::async_task::spawn_async("ninecode-job", fut).ok();
         } else {
-            opencode_kit::async_task::spawn_async_after("opencode-job", delay, fut).ok();
+            ninecode_kit::async_task::spawn_async_after("ninecode-job", delay, fut).ok();
         }
     }
 
@@ -518,7 +518,7 @@ impl App {
         (ran, more)
     }
 
-    fn picker_sync_stamp(&self, active_srv: &opencode_kit::servers::ServerKey) -> crate::connect::SyncActiveStamp {
+    fn picker_sync_stamp(&self, active_srv: &ninecode_kit::servers::ServerKey) -> crate::connect::SyncActiveStamp {
         let checkout_ver = self.checkout.version();
         let source_id = rune::Tracked::id(&self.source);
         let active_server_hash = match self.jobs.active_server_hash.get() {

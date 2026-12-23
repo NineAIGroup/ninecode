@@ -1,10 +1,10 @@
 export * as SessionUsage from "./usage.js"
 
-import { Usage } from "@opencode/ai/effect"
-import { Money } from "@opencode/schema/money"
-import type { TokenUsage } from "@opencode/schema/token-usage"
-import type { Model } from "@opencode/schema/model"
-import { isRecord } from "@opencode/util/record"
+import { Usage } from "@ninecode/ai/effect"
+import { Money } from "@ninecode/schema/money"
+import type { TokenUsage } from "@ninecode/schema/token-usage"
+import type { Model } from "@ninecode/schema/model"
+import { isRecord } from "@ninecode/util/record"
 
 /** Providers report the lifetime of new cache writes, not an absolute expiry or the TTL of reads. */
 export function cacheTTL(usage: Usage | undefined, key: string) {

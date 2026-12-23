@@ -8,19 +8,19 @@ use std::cell::Cell;
 use std::rc::Rc;
 
 use browser_pane::PickedElement;
-use opencode_feature_annotations::quote::QuoteHost as _;
-use opencode_feature_annotations::quote::comment::{Field, FieldEvent};
-use opencode_feature_annotations::quote::editor::{
+use ninecode_feature_annotations::quote::QuoteHost as _;
+use ninecode_feature_annotations::quote::comment::{Field, FieldEvent};
+use ninecode_feature_annotations::quote::editor::{
     self, CompactAction, FollowUp, compact_action_shell, compact_field_scroller, compact_input_field,
     mention_rows, preview_bar,
 };
-use opencode_ui::palette::Elevate as _;
+use ninecode_ui::palette::Elevate as _;
 use rune::machine::{Attempt, Seq};
 use rune::{
     Cursor, El, Spring, TextEdit, TextStyle, Transition, Tx, Waker, col, el,
     icon, row, text,
 };
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 
 use crate::App;
 use crate::palette::{Pal, kit};
@@ -69,7 +69,7 @@ pub struct BrowserOverlay {
     pub state: Overlay,
     pub(super) describe: super::comment_describe::PendingDescribe,
     seq: Seq,
-    mention_fetch: opencode_kit::async_task::AsyncLatest<(Attempt, Option<Vec<String>>)>,
+    mention_fetch: ninecode_kit::async_task::AsyncLatest<(Attempt, Option<Vec<String>>)>,
     spare: TextEdit,
     pane_size: Cell<[f32; 2]>,
 }
@@ -174,14 +174,14 @@ fn delivery_label(app: &App) -> &'static str {
     // Matches official `host-apis.ts:690-693` (`UP-137` `#65264`): browser comments follow Enter's
     // delivery (`send` when idle, user's follow-up setting `steer` or `queue` when working).
     match (app.quote_session_busy(), app.quote_follow_up()) {
-        (false, _) => opencode_i18n::t!("rune.browser.comment.send"),
-        (true, FollowUp::Steer) => opencode_i18n::t!("rune.browser.comment.steer"),
-        (true, FollowUp::Queue) => opencode_i18n::t!("rune.browser.comment.queue"),
+        (false, _) => ninecode_i18n::t!("rune.browser.comment.send"),
+        (true, FollowUp::Steer) => ninecode_i18n::t!("rune.browser.comment.steer"),
+        (true, FollowUp::Queue) => ninecode_i18n::t!("rune.browser.comment.queue"),
     }
 }
 
 fn mod_enter_keys() -> [String; 2] {
-    let mod_key = if cfg!(target_os = "macos") { "⌘".to_owned() } else { opencode_i18n::t!("common.key.ctrl").to_owned() };
+    let mod_key = if cfg!(target_os = "macos") { "⌘".to_owned() } else { ninecode_i18n::t!("common.key.ctrl").to_owned() };
     [mod_key, "⏎".to_owned()]
 }
 
@@ -268,8 +268,8 @@ pub fn view(s: &App, p: &Pal, tab_id: u64) -> Option<El> {
                     .help(selector).help_above(),
             );
             let input_field = compact_input_field(
-                draft, FIELD, "browser-comment-field", opencode_i18n::t!("rune.browser.comment.label"),
-                opencode_i18n::t!("plugin.browser.comment.placeholder"), 20.0, s.settings.spellcheck, p,
+                draft, FIELD, "browser-comment-field", ninecode_i18n::t!("rune.browser.comment.label"),
+                ninecode_i18n::t!("plugin.browser.comment.placeholder"), 20.0, s.settings.spellcheck, p,
             )
             .on_edit(on_edit_draft)
             .on_input_change(on_input_change)
@@ -278,7 +278,7 @@ pub fn view(s: &App, p: &Pal, tab_id: u64) -> Option<El> {
             let field_col = col().grow(1.0).shrink().min_w(0.0).gap(8.0).child(input).children(mention_rows::<App>(p, &field.mention, act));
 
             let empty = draft.text.trim().is_empty();
-            let primary_label = if empty { opencode_i18n::t!("rune.browser.comment.attach") } else { opencode_i18n::t!("rune.browser.comment.submit") };
+            let primary_label = if empty { ninecode_i18n::t!("rune.browser.comment.attach") } else { ninecode_i18n::t!("rune.browser.comment.submit") };
             let (action_el, enabled) = compact_action_shell(p, CompactAction {
                 key: "browser-comment-submit", empty, alternate: field.alternate, sending: false,
                 available: s.can_send_comment(), primary_label, alt_label: delivery_label(s), alt_keys: mod_enter_keys(),
@@ -321,8 +321,8 @@ pub fn view(s: &App, p: &Pal, tab_id: u64) -> Option<El> {
                 .child(text(heading).font(META).color(p.faint).truncate().grow(1.0).shrink().min_w(0.0));
 
             let input_field = compact_input_field(
-                draft, NOTE_FIELD, "browser-note-field", opencode_i18n::t!("plugin.browser.page.add"),
-                opencode_i18n::t!("rune.browser.page.placeholder"), 64.0, s.settings.spellcheck, p,
+                draft, NOTE_FIELD, "browser-note-field", ninecode_i18n::t!("plugin.browser.page.add"),
+                ninecode_i18n::t!("rune.browser.page.placeholder"), 64.0, s.settings.spellcheck, p,
             )
             .on_edit(on_edit_draft)
             .on_input_change(on_input_change)
@@ -333,12 +333,12 @@ pub fn view(s: &App, p: &Pal, tab_id: u64) -> Option<El> {
             let k = &kit(p);
             let empty = draft.text.trim().is_empty();
             let alternate = field.alternate;
-            let primary_label = opencode_i18n::t!("ui.lineComment.submit");
+            let primary_label = ninecode_i18n::t!("ui.lineComment.submit");
             let alt_label = delivery_label(s);
             let submit_label = if alternate { alt_label } else { primary_label };
             let submit_disabled = empty || (alternate && !s.can_send_comment());
             #[allow(deprecated)]
-            let cancel_btn = crate::widgets::button(opencode_i18n::t!("ui.lineComment.cancel"), rune_kit::ButtonVariant::Ghost)
+            let cancel_btn = crate::widgets::button(ninecode_i18n::t!("ui.lineComment.cancel"), rune_kit::ButtonVariant::Ghost)
                 .size(rune_kit::ButtonSize::Small)
                 .on_press(|app: &mut App| app.close_browser_overlay())
                 .build(k)

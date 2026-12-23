@@ -1,13 +1,13 @@
 //! Subagent environment secret request dock (`packages/app/src/session/requests/session-secret-dock.tsx`,
-//! `opencode#68325`) and shared per-form draft state + masked form builder for both the dock
+//! `ninecode#68325`) and shared per-form draft state + masked form builder for both the dock
 //! fallback and inline timeline `request_secret` cards (`crate::tools::secret`, `form.session != active_session`).
 
 use std::collections::HashMap;
 
-use opencode_kit::model::{EnvSecretScope, Pending};
+use ninecode_kit::model::{EnvSecretScope, Pending};
 use rune::{El, Key, TextEdit, TextStyle, Tx, col, icon, row, spacer, text};
 use rune_kit::TextInput;
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 
 use super::{DockHost, Variant, button, face_transition, morph};
 use crate::focus::FocusExt;
@@ -352,9 +352,9 @@ pub fn face<S: DockHost>(s: &S, p: &Pal) -> Option<Vec<El>> {
     let scope = draft.map_or(req.default_scope, |d| d.scope);
     let busy = draft.is_some_and(|d| d.busy) || s.dock_busy(&req.form_id);
     let (scope_lbl, scope_tip) = if scope == EnvSecretScope::Project {
-        (opencode_i18n::t!("settings.secrets.scope.project"), opencode_i18n::t!("settings.secrets.scope.projectDescription"))
+        (ninecode_i18n::t!("settings.secrets.scope.project"), ninecode_i18n::t!("settings.secrets.scope.projectDescription"))
     } else {
-        (opencode_i18n::t!("settings.secrets.scope.global"), opencode_i18n::t!("settings.secrets.scope.globalDescription"))
+        (ninecode_i18n::t!("settings.secrets.scope.global"), ninecode_i18n::t!("settings.secrets.scope.globalDescription"))
     };
     let (header, input_row) = render_secret_form_parts::<S>(
         p,
@@ -369,12 +369,12 @@ pub fn face<S: DockHost>(s: &S, p: &Pal) -> Option<Vec<El>> {
             labels: SecretLabels {
                 scope: scope_lbl,
                 scope_tip: Some(scope_tip),
-                placeholder: opencode_i18n::t!("settings.secrets.field.value.placeholder"),
-                show: opencode_i18n::t!("settings.secrets.action.showValue"),
-                hide: opencode_i18n::t!("settings.secrets.action.hideValue"),
-                dismiss: opencode_i18n::t!("ui.common.dismiss"),
-                save: opencode_i18n::t!("common.save"),
-                empty_err: opencode_i18n::t!("settings.secrets.error.emptyValue"),
+                placeholder: ninecode_i18n::t!("settings.secrets.field.value.placeholder"),
+                show: ninecode_i18n::t!("settings.secrets.action.showValue"),
+                hide: ninecode_i18n::t!("settings.secrets.action.hideValue"),
+                dismiss: ninecode_i18n::t!("ui.common.dismiss"),
+                save: ninecode_i18n::t!("common.save"),
+                empty_err: ninecode_i18n::t!("settings.secrets.error.emptyValue"),
             },
             is_busy: S::dock_busy,
             mut_draft: dock_draft_mut::<S>,

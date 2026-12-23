@@ -13,13 +13,13 @@ use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicU64, Ordering};
 
-use opencode_kit::async_task::AsyncLatest;
+use ninecode_kit::async_task::AsyncLatest;
 #[cfg(not(target_arch = "wasm32"))]
-use opencode_kit::async_task::block_on_fast;
-use opencode_kit::client::Server;
-use opencode_kit::model::{OptTimestamp, Project, SessionInfo, SharedStr};
-use opencode_kit::servers::ServerKey;
-use opencode_search::query::upsert_latest;
+use ninecode_kit::async_task::block_on_fast;
+use ninecode_kit::client::Server;
+use ninecode_kit::model::{OptTimestamp, Project, SessionInfo, SharedStr};
+use ninecode_kit::servers::ServerKey;
+use ninecode_search::query::upsert_latest;
 use rune::Tx;
 
 use crate::entries::{Action, Entry, Listed, MATCHES, RECENT_SESSIONS, asks_sessions};
@@ -279,7 +279,7 @@ pub(crate) fn own_tag(host: &dyn SwitcherHost) -> Option<String> {
 /// "<project> · <server>".
 pub(crate) fn located(project: &str, tag: Option<&str>) -> String {
     match tag {
-        Some(server) => opencode_i18n::t!("palette.session.location", project = project, server = server),
+        Some(server) => ninecode_i18n::t!("palette.session.location", project = project, server = server),
         None => project.to_owned(),
     }
 }
@@ -311,7 +311,7 @@ pub(crate) fn remote_matches(host: &dyn SwitcherHost, q: &str, group: &'static s
         for ses in rows {
             let (project_id, project) = project_of(r, ses);
             let title = title_of(ses);
-            // Match title or session ID (`shell/commands/palette.ts:412-416`, `opencode#67779`).
+            // Match title or session ID (`shell/commands/palette.ts:412-416`, `ninecode#67779`).
             let exact = exact_id == Some(ses.id.as_str());
             if !needle.is_empty()
                 && !exact

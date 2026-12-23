@@ -4,15 +4,15 @@
 use std::rc::Rc;
 
 use browser_pane::{BrowserHost, ENGINE_DOWNLOAD_MB, EngineStatus};
-use opencode_i18n::t;
-use opencode_kit::model::ToolStatus;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::{Pal, kit};
+use ninecode_i18n::t;
+use ninecode_kit::model::ToolStatus;
+use ninecode_ui::focus::FocusExt;
+use ninecode_ui::palette::{Pal, kit};
 use rune::{Align, El, Icon, Tx, col, icon, row, text};
 #[allow(deprecated)]
 use rune_kit::ButtonSize;
 use rune_kit::{ButtonVariant, Loader};
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 
 use super::machine::{Placement, ReadyView, ViewPhase};
 use super::panel;

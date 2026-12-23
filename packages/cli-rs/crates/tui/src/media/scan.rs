@@ -6,11 +6,11 @@
 use std::collections::HashSet;
 
 use futures_util::StreamExt;
-use opencode_api::client::Client;
-use opencode_api::error::Error;
-use opencode_api::generated::LocationRef;
-use opencode_store::State;
-use opencode_tui_ui::prompt_input::attach::data_uri;
+use ninecode_api::client::Client;
+use ninecode_api::error::Error;
+use ninecode_api::generated::LocationRef;
+use ninecode_store::State;
+use ninecode_tui_ui::prompt_input::attach::data_uri;
 use opentui::app::TaskHandle;
 
 use super::model::{self, MediaItem};

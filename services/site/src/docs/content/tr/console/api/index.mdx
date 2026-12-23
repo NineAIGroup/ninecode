@@ -1,28 +1,28 @@
 ---
 title: "API'ye genel bakış"
-description: "Kişisel API anahtarları veya hizmet hesabı anahtarlarıyla OpenCode Console API'sinde kimlik doğrulayın ve her anahtarın neler yapabileceğini belirleyin."
+description: "Kişisel API anahtarları veya hizmet hesabı anahtarlarıyla NineCode Console API'sinde kimlik doğrulayın ve her anahtarın neler yapabileceğini belirleyin."
 ---
 
 Console API, betiklerinizin ve entegrasyonlarınızın modelleri çağırmasına, kullanımı dışa aktarmasına ve çalışma alanı üyelerini, etiketleri, rolleri ve davetleri yönetmesine olanak tanır. Her istek bir API anahtarıyla kimlik doğrular.
 
 ```bash
-curl --fail-with-body "https://opencode.ai/inference/v1/models" \
+curl --fail-with-body "https://ninecode.ai/inference/v1/models" \
   --header "Authorization: Bearer oc_sk_..."
 ```
 
 | API | Endpoint'ler |
 | --- | --- |
-| [Modeller](/console/api/models) | `https://opencode.ai/console/api/v1/models` |
-| [Inference](/console/api/inference) | `https://opencode.ai/inference/...` |
-| [Responses WebSocket](/console/api/responses-websocket) | OpenCode Models `wss://opencode.ai/inference/openai/v1/responses`<br />Go `wss://opencode.ai/inference/go/openai/v1/responses` |
+| [Modeller](/console/api/models) | `https://ninecode.ai/console/api/v1/models` |
+| [Inference](/console/api/inference) | `https://ninecode.ai/inference/...` |
+| [Responses WebSocket](/console/api/responses-websocket) | NineCode Models `wss://ninecode.ai/inference/openai/v1/responses`<br />Go `wss://ninecode.ai/inference/go/openai/v1/responses` |
 | [Görseller](/console/api/images) | Sağlayıcıya özgü yerel API'ler |
 | [Videolar](/console/api/videos) | Sağlayıcıya özgü yerel API'ler |
-| [Batch API](/console/api/batches) | `https://opencode.ai/inference/v1/batches` |
-| [AI SDK](/console/api/ai-sdk) | `@opencode/ai-sdk-provider` |
-| [Sağlayıcılar](/console/api/providers) | `https://opencode.ai/inference/custom/...` |
-| [Kullanım dışa aktarma](/console/api/usage-export) | `https://opencode.ai/console/api/v2/usage/export` |
-| [Bütçe politikaları](/console/api/budget-policies) | `https://opencode.ai/console/api/v2/budget-policies` |
-| [Yönetim](/console/api/management) | `https://opencode.ai/console/api/v2/...` |
+| [Batch API](/console/api/batches) | `https://ninecode.ai/inference/v1/batches` |
+| [AI SDK](/console/api/ai-sdk) | `@ninecode/ai-sdk-provider` |
+| [Sağlayıcılar](/console/api/providers) | `https://ninecode.ai/inference/custom/...` |
+| [Kullanım dışa aktarma](/console/api/usage-export) | `https://ninecode.ai/console/api/v2/usage/export` |
+| [Bütçe politikaları](/console/api/budget-policies) | `https://ninecode.ai/console/api/v2/budget-policies` |
+| [Yönetim](/console/api/management) | `https://ninecode.ai/console/api/v2/...` |
 
 ## Keşif
 
@@ -30,9 +30,9 @@ API'yi üç genel URL tanımlar ve hiçbiri anahtar gerektirmez.
 
 | URL | Döndürdüğü |
 | --- | --- |
-| `https://opencode.ai/console/api/v2` | Bir anahtarın erişebildiği her endpoint'in `access` ve `conditional_access` değerleriyle ve dağıtımın `links` değeriyle birlikte JSON dizini. |
-| `https://opencode.ai/console/api/v2/llms.txt` | Markdown biçimindeki agent başvurusu; `https://opencode.ai/console/llms.txt` adresinde de sunulur. |
-| `https://opencode.ai/console/api/v2/openapi.json` | OpenAPI 3.1 belgesi. |
+| `https://ninecode.ai/console/api/v2` | Bir anahtarın erişebildiği her endpoint'in `access` ve `conditional_access` değerleriyle ve dağıtımın `links` değeriyle birlikte JSON dizini. |
+| `https://ninecode.ai/console/api/v2/llms.txt` | Markdown biçimindeki agent başvurusu; `https://ninecode.ai/console/llms.txt` adresinde de sunulur. |
+| `https://ninecode.ai/console/api/v2/openapi.json` | OpenAPI 3.1 belgesi. |
 
 Dizin ve OpenAPI belgesi, her işlem için bir anahtarın ne taşıması gerektiğini belirtir; dizinde `access`, belgede `x-required-access` olarak. Bir işlemin yalnızca bazı isteklerde gerektirdiği kapsam, dizinde `conditional_access` ve belgede `x-conditional-access` taşır; ikisi de `{ when, requires }` kurallarından oluşan bir listedir. Kümesi büyüyebilen bir yanıt değeri, örneğin bir hatanın `code` değeri, bu sürümün değerlerini `x-known-values` içinde taşıyan açık bir dizedir.
 

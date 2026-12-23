@@ -1,11 +1,11 @@
 //! In-pane notices for blocked actions, pop-ups, and site permission requests.
 
 use browser_pane::{PermissionDecision, PermissionKind};
-use opencode_i18n::t;
-use opencode_ui::focus::FocusExt;
+use ninecode_i18n::t;
+use ninecode_ui::focus::FocusExt;
 use rune::{Anim, El, Tx, col, el, icon, row, text};
 use rune_kit::ButtonVariant;
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 
 use super::super::pane_modal_key;
 use super::{short_host, starts_with_ascii_icase, waiting_badge};
@@ -206,7 +206,7 @@ pub fn view_bars(s: &App, p: &Pal, tab_id: u64) -> Vec<El> {
             && !starts_with_ascii_icase(&queued.request.origin, "oc-preview:");
         // Official `site-permissions.ts:116-120` & `prompts.tsx:522-555`:
         // - `Default` profile (non-agent, non-preview, trustworthy): persistent "Never allow" / "Always allow"
-        // - `RemoteServer` (non-agent, non-preview, trustworthy): RAM-only "Block" / "Allow until you quit OpenCode"
+        // - `RemoteServer` (non-agent, non-preview, trustworthy): RAM-only "Block" / "Allow until you quit NineCode"
         // - Agent, Preview, Artifact, Private, untrustworthy: visit-only "Block" / "Allow this time"
         let keep_profile = !agent && tab.preview.is_none() && tab.context.is_default() && trustworthy;
         let keep_session = !agent

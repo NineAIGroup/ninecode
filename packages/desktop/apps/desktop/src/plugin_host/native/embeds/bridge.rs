@@ -10,9 +10,9 @@ use std::time::Duration;
 #[cfg(not(target_arch = "wasm32"))]
 use base64::Engine as _;
 #[cfg(not(target_arch = "wasm32"))]
-use opencode_plugin_runtime::js::json_to_data;
-use opencode_plugin_runtime::js::{Completer, Data, HostCtx, JsResult, Val, arg_i64};
-use opencode_plugin_spec::ColorSpec;
+use ninecode_plugin_runtime::js::json_to_data;
+use ninecode_plugin_runtime::js::{Completer, Data, HostCtx, JsResult, Val, arg_i64};
+use ninecode_plugin_spec::ColorSpec;
 #[cfg(not(target_arch = "wasm32"))]
 use rune::time::Instant;
 #[cfg(not(target_arch = "wasm32"))]
@@ -55,7 +55,7 @@ const MAX_CAPTURE_SIDE: u32 = 8192;
 /// Maximum decoded RGBA byte footprint for a captured screenshot (64 MiB).
 #[cfg(not(target_arch = "wasm32"))]
 const MAX_CAPTURE_PIXEL_BYTES: usize = 64 * 1024 * 1024;
-/// Polling cadence for draining `window.opencode.postMessage` when a plugin listens to `Embeds.Message`.
+/// Polling cadence for draining `window.ninecode.postMessage` when a plugin listens to `Embeds.Message`.
 #[cfg(not(target_arch = "wasm32"))]
 const MSG_POLL_INTERVAL: Duration = Duration::from_millis(100);
 
@@ -65,7 +65,7 @@ pub fn resolve_bg_color(spec: ColorSpec, dark: bool) -> rune::Color {
         ColorSpec::Token(tok) => {
             crate::plugin_host::vm::palette(tok.as_str(), dark).unwrap_or_else(|| crate::palette::pal(dark).bg_base)
         }
-        ColorSpec::Rgba(rgba) => opencode_plugin_runtime::theme::srgb_rgba8(rgba),
+        ColorSpec::Rgba(rgba) => ninecode_plugin_runtime::theme::srgb_rgba8(rgba),
     }
 }
 
@@ -78,12 +78,12 @@ fn eval_fire_and_forget(app: &mut App, tab_id: u64, expr: String) {
     app.workspace_panes.browser.host.send_cdp(tab_id, "Runtime.evaluate".to_owned(), params, None).ok();
 }
 
-/// Injects or updates a scoped `<style data-opencode-embed-css="...">` tag inside embed tab `tab_id`.
+/// Injects or updates a scoped `<style data-ninecode-embed-css="...">` tag inside embed tab `tab_id`.
 #[cfg(not(target_arch = "wasm32"))]
 pub fn dispatch_insert_css(app: &mut App, tab_id: u64, css_key: &str, css: &str) {
     const PREFIX: &[u8] = b"(() => {            const k = ";
     const MID: &[u8] = b";            const css = ";
-    const SUFFIX: &[u8] = b";            let el = null;            for (const n of document.querySelectorAll('style[data-opencode-embed-css]')) {                if (n.getAttribute('data-opencode-embed-css') === k) { el = n; break; }            }            if (!el) {                el = document.createElement('style');                el.setAttribute('data-opencode-embed-css', k);                (document.head || document.documentElement).appendChild(el);            }            el.textContent = css;            return true;        })()";
+    const SUFFIX: &[u8] = b";            let el = null;            for (const n of document.querySelectorAll('style[data-ninecode-embed-css]')) {                if (n.getAttribute('data-ninecode-embed-css') === k) { el = n; break; }            }            if (!el) {                el = document.createElement('style');                el.setAttribute('data-ninecode-embed-css', k);                (document.head || document.documentElement).appendChild(el);            }            el.textContent = css;            return true;        })()";
     let mut buf = Vec::with_capacity(
         PREFIX.len() + MID.len() + SUFFIX.len() + css_key.len() + css.len() + 16,
     );
@@ -100,11 +100,11 @@ pub fn dispatch_insert_css(app: &mut App, tab_id: u64, css_key: &str, css: &str)
     eval_fire_and_forget(app, tab_id, expr);
 }
 
-/// Removes a previously injected `<style data-opencode-embed-css="...">` tag from embed tab `tab_id`.
+/// Removes a previously injected `<style data-ninecode-embed-css="...">` tag from embed tab `tab_id`.
 #[cfg(not(target_arch = "wasm32"))]
 pub fn dispatch_remove_css(app: &mut App, tab_id: u64, css_key: &str) {
     const PREFIX: &[u8] = b"(() => {            const k = ";
-    const SUFFIX: &[u8] = b";            for (const n of document.querySelectorAll('style[data-opencode-embed-css]')) {                if (n.getAttribute('data-opencode-embed-css') === k) n.remove();            }            return true;        })()";
+    const SUFFIX: &[u8] = b";            for (const n of document.querySelectorAll('style[data-ninecode-embed-css]')) {                if (n.getAttribute('data-ninecode-embed-css') === k) n.remove();            }            return true;        })()";
     let mut buf = Vec::with_capacity(PREFIX.len() + SUFFIX.len() + css_key.len() + 8);
     buf.extend_from_slice(PREFIX);
     if serde_json::to_writer(&mut buf, css_key).is_err() {
@@ -132,11 +132,11 @@ pub fn dispatch_background_color(app: &mut App, tab_id: u64, color: ColorSpec) {
     eval_fire_and_forget(app, tab_id, expr);
 }
 
-/// Dispatches an `opencode:message` CustomEvent with JSON `detail` into embed tab `tab_id`.
+/// Dispatches an `ninecode:message` CustomEvent with JSON `detail` into embed tab `tab_id`.
 #[cfg(not(target_arch = "wasm32"))]
 pub fn dispatch_post_message(app: &mut App, tab_id: u64, payload_json: &str) {
     let expr = format!(
-        "(() => {{            const detail = {payload_json};            window.dispatchEvent(new CustomEvent('opencode:message', {{ detail }}));            return true;        }})()"
+        "(() => {{            const detail = {payload_json};            window.dispatchEvent(new CustomEvent('ninecode:message', {{ detail }}));            return true;        }})()"
     );
     eval_fire_and_forget(app, tab_id, expr);
 }
@@ -177,10 +177,10 @@ pub fn sync_ready_embed(app: &mut App, embed_id: &str) {
 }
 
 #[cfg(not(target_arch = "wasm32"))]
-const BRIDGE_INSTALL_JS: &str = "(() => {    if (!window.__opencodeBridge) {        const q = [];        let bytes = 0;        const MAX_TOTAL = 1048576;        const post = (p) => {            try {                const s = JSON.stringify(p);                if (typeof s !== 'string' || s.length > MAX_TOTAL) return;                while ((q.length >= 64 || bytes + s.length > MAX_TOTAL) && q.length > 0) {                    bytes -= q.shift().length;                }                q.push(s);                bytes += s.length;            } catch (_) {}        };        const drain = () => {            const out = q.splice(0, 64);            bytes = 0;            for (const s of q) bytes += s.length;            return out;        };        window.__opencodeBridge = { q, post, drain };        window.opencode = Object.assign(window.opencode || {}, { postMessage: post });        window.addEventListener('opencode:send', (e) => post(e.detail));    }    return true;})()";
+const BRIDGE_INSTALL_JS: &str = "(() => {    if (!window.__ninecodeBridge) {        const q = [];        let bytes = 0;        const MAX_TOTAL = 1048576;        const post = (p) => {            try {                const s = JSON.stringify(p);                if (typeof s !== 'string' || s.length > MAX_TOTAL) return;                while ((q.length >= 64 || bytes + s.length > MAX_TOTAL) && q.length > 0) {                    bytes -= q.shift().length;                }                q.push(s);                bytes += s.length;            } catch (_) {}        };        const drain = () => {            const out = q.splice(0, 64);            bytes = 0;            for (const s of q) bytes += s.length;            return out;        };        window.__ninecodeBridge = { q, post, drain };        window.ninecode = Object.assign(window.ninecode || {}, { postMessage: post });        window.addEventListener('ninecode:send', (e) => post(e.detail));    }    return true;})()";
 
 #[cfg(not(target_arch = "wasm32"))]
-const BRIDGE_DRAIN_JS: &str = "(() => {    if (!window.__opencodeBridge) {        const q = [];        let bytes = 0;        const MAX_TOTAL = 1048576;        const post = (p) => {            try {                const s = JSON.stringify(p);                if (typeof s !== 'string' || s.length > MAX_TOTAL) return;                while ((q.length >= 64 || bytes + s.length > MAX_TOTAL) && q.length > 0) {                    bytes -= q.shift().length;                }                q.push(s);                bytes += s.length;            } catch (_) {}        };        const drain = () => {            const out = q.splice(0, 64);            bytes = 0;            for (const s of q) bytes += s.length;            return out;        };        window.__opencodeBridge = { q, post, drain };        window.opencode = Object.assign(window.opencode || {}, { postMessage: post });        window.addEventListener('opencode:send', (e) => post(e.detail));        return [];    }    return window.__opencodeBridge.drain ? window.__opencodeBridge.drain() : window.__opencodeBridge.q.splice(0, 64);})()";
+const BRIDGE_DRAIN_JS: &str = "(() => {    if (!window.__ninecodeBridge) {        const q = [];        let bytes = 0;        const MAX_TOTAL = 1048576;        const post = (p) => {            try {                const s = JSON.stringify(p);                if (typeof s !== 'string' || s.length > MAX_TOTAL) return;                while ((q.length >= 64 || bytes + s.length > MAX_TOTAL) && q.length > 0) {                    bytes -= q.shift().length;                }                q.push(s);                bytes += s.length;            } catch (_) {}        };        const drain = () => {            const out = q.splice(0, 64);            bytes = 0;            for (const s of q) bytes += s.length;            return out;        };        window.__ninecodeBridge = { q, post, drain };        window.ninecode = Object.assign(window.ninecode || {}, { postMessage: post });        window.addEventListener('ninecode:send', (e) => post(e.detail));        return [];    }    return window.__ninecodeBridge.drain ? window.__ninecodeBridge.drain() : window.__ninecodeBridge.q.splice(0, 64);})()";
 
 /// Polls the in-page message bridge ONLY for mounted `Ready` embeds whose owning plugin VM has
 /// subscribed to `Embeds.Message`. Zero timers or CDP traffic when unused.
@@ -373,7 +373,7 @@ pub fn build_message_signal(
         Ok(Val::UNDEFINED)
     });
     let raw_msg_sig = crate::plugin_host::services::signal(ctx, vmx, "Embeds.Message")?;
-    opencode_plugin_runtime::chunk::eval_call(
+    ninecode_plugin_runtime::chunk::eval_call(
         ctx,
         "=Embeds.Message",
         EMBED_MESSAGE_PROXY_JS,

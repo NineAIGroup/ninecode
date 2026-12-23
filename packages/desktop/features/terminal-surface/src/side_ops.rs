@@ -3,11 +3,11 @@
 //! between them; key and IME dispatch to the terminal that has the keyboard, and the server's
 //! `pty.*` events.
 
-use opencode_kit::persistent_pty::parse_persistent_pty_info;
-use opencode_ui::keymap::{Bind, sequence};
+use ninecode_kit::persistent_pty::parse_persistent_pty_info;
+use ninecode_ui::keymap::{Bind, sequence};
 use rune::{Drag, El, Ime, Key, KeyEvent, KeyPlatform, PointerPress, Tx, icon, row, text};
 use serde_json::Value;
-use opencode_ui::palette::Pal;
+use ninecode_ui::palette::Pal;
 use terminal::ScrollOp;
 
 use crate::{

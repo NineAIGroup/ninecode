@@ -1,11 +1,11 @@
 //! A sent prompt's quotes and comments inline in its bubble, after its words
 //! (`packages/session-ui/src/message/user-message-quotes.tsx`, `message-part.css`'s
-//! `user-message-quotes`; opencode#65897): each quote behind a bar, at most three lines until a
+//! `user-message-quotes`; ninecode#65897): each quote behind a bar, at most three lines until a
 //! press opens it, with its comment under it; a file or a note as one line behind the bar.
 //! Desktop ships this to local and dev builds first (`inline-quotes.ts`); the others keep the
 //! comment cards (`user_parts::quotes_on_message`).
 
-use opencode_kit::model::{FileComment, NoteComment, PromptComment, Quote};
+use ninecode_kit::model::{FileComment, NoteComment, PromptComment, Quote};
 use rune::{El, Span, Tx, col, el, icon, rich, row, text};
 
 use crate::TimelineHost;
@@ -96,7 +96,7 @@ fn quote_tier<S: TimelineHost>(s: &S, session: &str, quoted: &str, icon: bool, f
         crate::style::sides().to_bits(),
         crate::style::bubble_max().to_bits(),
     ];
-    let key = (h.finish(), quoted.len(), icon, geom, opencode_ui::readability::stamp(), rune::text::font_epoch());
+    let key = (h.finish(), quoted.len(), icon, geom, ninecode_ui::readability::stamp(), rune::text::font_epoch());
     ensure_rest_hook();
     let (t_def, clamp_hi, single_hi) = QUOTE_BRACKETS.with_borrow_mut(|cache| {
         *cache
@@ -137,7 +137,7 @@ fn quote_tier<S: TimelineHost>(s: &S, session: &str, quoted: &str, icon: bool, f
 /// Prompt `id`'s quotes and comments as the bubble holds them, when it has any. `pending`: a
 /// steer the server hasn't delivered, which reads fainter.
 pub fn view<S: TimelineHost>(s: &S, p: &Pal, session: &str, id: &str, pending: bool) -> Option<El> {
-    let comments = opencode_kit::model::user_comments(id);
+    let comments = ninecode_kit::model::user_comments(id);
     if comments.is_empty() {
         return None;
     }
@@ -156,7 +156,7 @@ pub fn view<S: TimelineHost>(s: &S, p: &Pal, session: &str, id: &str, pending: b
 
 /// `user-message-quote`: `inner` behind the 2 pt `border-strong` bar (`border-base` while pending).
 /// A quote of one line (`single`) has its bar run 1 past the line (`[data-single-line]`:
-/// `padding-bottom: 1px`, opencode#66149): Inter centres capitals on the line, so lowercase
+/// `padding-bottom: 1px`, ninecode#66149): Inter centres capitals on the line, so lowercase
 /// reads about 1 low against the bar, and this puts the text half a point above the bar's
 /// middle, between the two. A wrapped quote sits evenly between the bar's ends already.
 fn behind_bar(p: &Pal, pending: bool, inner: El, single: bool) -> El {
@@ -295,16 +295,16 @@ fn file(p: &Pal, f: &FileComment) -> El {
         .center_y()
         .min_w(0.0)
         .shrink()
-        .child(icon(rune_theme_opencode::file_icons::file(&f.path), 14.0))
+        .child(icon(rune_theme_ninecode::file_icons::file(&f.path), 14.0))
         .child(label)
 }
 
-/// `user-message-quote-reference` for a note (`user-message-quotes.tsx:96-101`, `opencode#67505`):
+/// `user-message-quote-reference` for a note (`user-message-quotes.tsx:96-101`, `ninecode#67505`):
 /// its icon and its title (selector) or fallback label, without repeating its subtitle.
 fn note(p: &Pal, n: &NoteComment) -> El {
     let glyph = match n.icon.as_deref() {
-        Some("select-element") => &rune_theme_opencode::icons::SELECT_ELEMENT,
-        _ => &rune_theme_opencode::icons::GLOBE,
+        Some("select-element") => &rune_theme_ninecode::icons::SELECT_ELEMENT,
+        _ => &rune_theme_ninecode::icons::GLOBE,
     };
     let title = n.title.as_deref().map(str::trim).filter(|t| !t.is_empty()).unwrap_or(&n.label);
     row()

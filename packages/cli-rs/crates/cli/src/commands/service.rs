@@ -3,23 +3,23 @@
 use std::path::PathBuf;
 use std::sync::Arc;
 
-use opencode_api::client::Client;
-use opencode_api::generated::{
+use ninecode_api::client::Client;
+use ninecode_api::generated::{
     ConfigEntry, ConfigEntryDocumentInfoPoliciesItemAction, ConfigEntryDocumentInfoPoliciesItemEffect, ConfigGetInput,
     LocationQueryInput,
 };
-use opencode_api::transport::{Reqwest, Transport};
-use opencode_local::channel::Channels;
-use opencode_local::paths::Paths;
-use opencode_local::registration;
-use opencode_local::service_config::{Edit, ServiceConfig};
-use opencode_service::connect::{self, Env};
-use opencode_service::delegate;
-use opencode_service::discover::{self, Found};
-use opencode_service::probe::{self, Decision};
-use opencode_service::stop::{self, Poll, Pty};
-use opencode_service::ts_command::TsCommand;
-use opencode_util::{bail, error};
+use ninecode_api::transport::{Reqwest, Transport};
+use ninecode_local::channel::Channels;
+use ninecode_local::paths::Paths;
+use ninecode_local::registration;
+use ninecode_local::service_config::{Edit, ServiceConfig};
+use ninecode_service::connect::{self, Env};
+use ninecode_service::delegate;
+use ninecode_service::discover::{self, Found};
+use ninecode_service::probe::{self, Decision};
+use ninecode_service::stop::{self, Poll, Pty};
+use ninecode_service::ts_command::TsCommand;
+use ninecode_util::{bail, error};
 
 use super::Context;
 use super::client::block_on;
@@ -79,7 +79,7 @@ impl Local {
 
     pub fn new(paths: Paths, env: Env) -> Self {
         let channel = Channels::from_vars(|name| match name {
-            "OPENCODE_CHANNEL" => env.channel.clone().map(Into::into),
+            "NINECODE_CHANNEL" => env.channel.clone().map(Into::into),
             _ => None,
         })
         .channel;

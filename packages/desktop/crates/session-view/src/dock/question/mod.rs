@@ -6,7 +6,7 @@
 use std::cell::RefCell;
 use std::collections::{HashMap, HashSet};
 
-use opencode_kit::model::{Field, FieldKind, Pending};
+use ninecode_kit::model::{Field, FieldKind, Pending};
 use rune::{Key, KeyEvent, KeyPlatform, TextEdit, Tx};
 use serde_json::Value;
 
@@ -78,7 +78,7 @@ impl ArrivalGuard {
     }
 }
 
-/// The question's face, composer-integrated (`opencode#66825`).
+/// The question's face, composer-integrated (`ninecode#66825`).
 pub fn face<S: DockHost>(s: &S, p: &crate::palette::Pal) -> Option<Vec<rune::El>> {
     let Some(f) = asking(s) else {
         s.dock()
@@ -245,8 +245,8 @@ pub(super) fn submit_keys() -> Vec<String> {
 pub fn rows(f: &Field) -> Vec<(String, String, String)> {
     if f.kind == FieldKind::Boolean {
         return vec![
-            ("true".into(), opencode_i18n::t!("provider.connect.form.yes").into(), String::new()),
-            ("false".into(), opencode_i18n::t!("provider.connect.form.no").into(), String::new()),
+            ("true".into(), ninecode_i18n::t!("provider.connect.form.yes").into(), String::new()),
+            ("false".into(), ninecode_i18n::t!("provider.connect.form.no").into(), String::new()),
         ];
     }
     f.options.iter().map(|o| (o.value.clone(), if o.label.is_empty() { o.value.clone() } else { o.label.clone() }, o.description.clone())).collect()
@@ -268,7 +268,7 @@ pub(super) fn field_prompt(f: &Field) -> &str {
     if f.description.is_empty() { &f.title } else { &f.description }
 }
 
-/// `questionProblem` (`packages/app/src/session/requests/question-machine.ts:21-25`, `opencode#67999`).
+/// `questionProblem` (`packages/app/src/session/requests/question-machine.ts:21-25`, `ninecode#67999`).
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) enum Problem {
     Required,
@@ -655,7 +655,7 @@ pub(super) fn start_typing<S: DockHost>(s: &mut S, f: &Form, tab: usize) {
     }
 }
 
-/// Switches questions on `docks.morph` (`session-question-dock-classic.tsx`, `opencode#68559`).
+/// Switches questions on `docks.morph` (`session-question-dock-classic.tsx`, `ninecode#68559`).
 pub(super) fn jump<S: DockHost>(s: &mut S, f: &Form, tab: usize, tx: &mut Tx) {
     let (from, _) = place(s, f);
     if tab == from || tab >= f.fields.len() || busy(s, f) {
@@ -701,7 +701,7 @@ fn decide_next_in(d: &mut Dock, f: &Form) -> NextStep {
     NextStep::Submit
 }
 
-/// Advances or validates/submits (`session-question-dock-classic.tsx:677-700`, `opencode#67999`).
+/// Advances or validates/submits (`session-question-dock-classic.tsx:677-700`, `ninecode#67999`).
 pub(super) fn next<S: DockHost>(s: &mut S, f: &Form, tx: &mut Tx) {
     match decide_next_in(s.dock_mut(), f) {
         NextStep::Done { instant } => if instant { tx.instant(); },

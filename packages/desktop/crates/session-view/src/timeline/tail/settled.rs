@@ -1,6 +1,6 @@
 //! Settled turn footers (`settled_tail`) and shared footer widgets for `TurnTail` / `TurnFooter`.
 
-use opencode_kit::model::{Message, Part, Transcript};
+use ninecode_kit::model::{Message, Part, Transcript};
 use rune::{El, Tx, row, text};
 
 use super::super::parts::{META, reply_meta, settled_hover, sources_of};
@@ -97,13 +97,13 @@ pub(in crate::timeline) fn sealed_row<S: TimelineHost>(
 /// its fade stays bound on the active lane.
 pub(super) fn copy_button<S: TimelineHost>(s: &S, p: &Pal, session: &str, id: &str, enabled: bool) -> El {
     let copy_key = format!("copy-{id}");
-    let button = row().key("copy").role("button").label_static(opencode_i18n::t!("ui.message.copyResponse"))
+    let button = row().key("copy").role("button").label_static(ninecode_i18n::t!("ui.message.copyResponse"))
         .size(COPY, COPY).center().radius(4.0)
         .child(crate::copied::glyph(s, &copy_key, COPY_GLYPH, p.icon_muted));
     if enabled { copy_press(s, p, button, session, id, copy_key) } else { button.inert().a11y_hidden() }
 }
 
-/// The footer's "Model · 1s", faint, with optional sent-time tooltip on duration (`opencode#67995`).
+/// The footer's "Model · 1s", faint, with optional sent-time tooltip on duration (`ninecode#67995`).
 pub(super) fn meta_row(p: &Pal, items: Vec<(String, bool, Option<String>)>) -> El {
     let mut r = row().key("meta").h(COPY).gap(4.0).center_y().a11y_hidden();
     for (k, (label, variant, tooltip)) in items.into_iter().enumerate() {
@@ -124,7 +124,7 @@ pub(super) fn meta_row(p: &Pal, items: Vec<(String, bool, Option<String>)>) -> E
 /// Input can be dispatched against the previous frame as a late delta arrives.
 fn copy_press<S: TimelineHost>(s: &S, p: &Pal, button: El, session: &str, id: &str, copy_key: String) -> El {
     let done = crate::copied::is_copied(s, &copy_key);
-    let label = if done { opencode_i18n::t!("ui.message.copied") } else { opencode_i18n::t!("ui.message.copyResponse") };
+    let label = if done { ninecode_i18n::t!("ui.message.copied") } else { ninecode_i18n::t!("ui.message.copyResponse") };
     let (session, id) = (session.to_owned(), id.to_owned());
     button.label_static(label).help(label).help_above().help_open(done)
         .focus_inset(p).hover(p.hover).press(p.pressed).hover_motion(INSTANT, INSTANT)

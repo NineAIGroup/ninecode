@@ -23,13 +23,13 @@ test("preserves permission roots and self-contained metadata", () => {
   expect(
     permissionPresentation({
       action: "artifact_publish",
-      resources: ["console:opencode.ai:org_1:private"],
+      resources: ["console:ninecode.ai:org_1:private"],
       metadata: {
         title: "Report",
         provider: "console",
-        destination: "console:opencode.ai:org_1",
+        destination: "console:ninecode.ai:org_1",
         visibility: "private",
       },
     }),
-  ).toMatchObject({ title: 'Publish "Report" to console:opencode.ai:org_1 (private)', lines: [] })
+  ).toMatchObject({ title: 'Publish "Report" to console:ninecode.ai:org_1 (private)', lines: [] })
 })

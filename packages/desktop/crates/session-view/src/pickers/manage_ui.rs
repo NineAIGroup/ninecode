@@ -4,15 +4,15 @@ use std::any::TypeId;
 use std::collections::HashSet;
 use std::hash::{Hash, Hasher};
 
-use opencode_ui::model_paint::Event as PaintEvent;
-use opencode_ui::palette::{Elevate as _, Pal};
-use opencode_ui::popover::{self as pop, MENU};
-use opencode_ui::style::{UI, UI_MED};
+use ninecode_ui::model_paint::Event as PaintEvent;
+use ninecode_ui::palette::{Elevate as _, Pal};
+use ninecode_ui::popover::{self as pop, MENU};
+use ninecode_ui::style::{UI, UI_MED};
 use rune::{
     Align, Color, Drag, El, EscapeBand, Key, KeyEvent, Phase, PointerButton, Side, TextEdit,
     TextStyle, Transition, Tx, col, el, icon, row, text,
 };
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 use rustc_hash::FxHasher;
 
 use super::super::{Pickers, mark};
@@ -224,14 +224,14 @@ fn activate_menu_item(
 
 #[inline(never)]
 pub(super) fn search_field_face(p: &Pal, search: &TextEdit) -> El {
-    opencode_ui::style::field(search, UI)
+    ninecode_ui::style::field(search, UI)
         .key("manage-models-input")
         .single_line()
         .grow(1.0)
         .shrink()
         .min_w(0.0)
         .color(p.text)
-        .placeholder(opencode_i18n::t!("common.search.placeholder"), p.faint)
+        .placeholder(ninecode_i18n::t!("common.search.placeholder"), p.faint)
         .caret(p.text, p.selection)
         .selection_style(p.field_selection)
 }
@@ -285,7 +285,7 @@ pub(super) fn viewport_window(
         }
         h
     };
-    let max_vp_h = opencode_ui::dialog::DialogSize::Large.height(f32::INFINITY);
+    let max_vp_h = ninecode_ui::dialog::DialogSize::Large.height(f32::INFINITY);
     pop::ViewportWindow::read("manage-models-scroll", "manage-models-list", max_vp_h)
         .clamped(total_h, max_vp_h)
 }
@@ -299,7 +299,7 @@ pub(super) fn empty_state(p: &Pal, searching: bool, query: &str) -> El {
         .gap(4.0)
         .center()
         .child(
-            text(opencode_i18n::t!("dialog.model.empty"))
+            text(ninecode_i18n::t!("dialog.model.empty"))
                 .font(UI)
                 .color(p.muted),
         );
@@ -345,12 +345,12 @@ pub(super) fn dialog_shell(p: &Pal, search_el: El, body: El, connect_btn: Option
         .elevate(p.overlay)
         .key("manage-models")
         .role("dialog")
-        .label_static(opencode_i18n::t!("dialog.model.manage"))
+        .label_static(ninecode_i18n::t!("dialog.model.manage"))
         // `<Dialog size="large">` (`providers/models/manage.tsx`), clamped to the window by the
         // modal layer's padding (32 across, 96 down).
         .w_full()
-        .max_w(opencode_ui::dialog::DialogSize::Large.width(f32::INFINITY))
-        .h(opencode_ui::dialog::DialogSize::Large.height(f32::INFINITY))
+        .max_w(ninecode_ui::dialog::DialogSize::Large.width(f32::INFINITY))
+        .h(ninecode_ui::dialog::DialogSize::Large.height(f32::INFINITY))
         .shrink()
         .min_h(0.0)
         .radius(12.0)
@@ -380,12 +380,12 @@ pub(super) fn dialog_shell(p: &Pal, search_el: El, body: El, connect_btn: Option
                                 .shrink()
                                 .gap(2.0)
                                 .child(
-                                    text(opencode_i18n::t!("dialog.model.manage"))
+                                    text(ninecode_i18n::t!("dialog.model.manage"))
                                         .font(TITLE)
                                         .color(p.text),
                                 )
                                 .child(
-                                    text(opencode_i18n::t!("dialog.model.manage.description"))
+                                    text(ninecode_i18n::t!("dialog.model.manage.description"))
                                         .font(DESCRIPTION)
                                         .color(p.muted),
                                 ),
@@ -396,7 +396,7 @@ pub(super) fn dialog_shell(p: &Pal, search_el: El, body: El, connect_btn: Option
                 // `settings-panel`: no bar, as Desktop hides it (`manage.tsx:134-135`, `settings.css:593-607`).
                 // `on_scroll_offset` opts out of GPU pose-only scroll so `window_layout_with` wakes on band crossings.
                 .child(
-                    opencode_ui::scroller::scroller("manage-models-scroll").hidden(
+                    ninecode_ui::scroller::scroller("manage-models-scroll").hidden(
                         col()
                             .w_full()
                             .grow(1.0)
@@ -435,7 +435,7 @@ pub(super) fn modal_layers(p: &Pal, dialog: El) -> Vec<El> {
 #[inline(never)]
 pub(super) fn header_trigger_face(p: &Pal, sec: &ManageSection<'_>, open: bool) -> El {
     let name: &str = if sec.free {
-        opencode_i18n::t!("provider.connect.opencode.freeName")
+        ninecode_i18n::t!("provider.connect.ninecode.freeName")
     } else {
         sec.models
             .first()
@@ -470,7 +470,7 @@ pub(super) fn header_trigger_face(p: &Pal, sec: &ManageSection<'_>, open: bool) 
                         .min_w(0.0),
                 )
                 .child(
-                    opencode_ui::style::turn_icon(
+                    ninecode_ui::style::turn_icon(
                         icon(&ic::CHEVRON_DOWN, 14.0)
                             .key("chevron")
                             .color(p.icon_muted)
@@ -490,7 +490,7 @@ pub(super) fn header_trigger_face(p: &Pal, sec: &ManageSection<'_>, open: bool) 
 pub(super) fn more_button_face(p: &Pal, category: &str, menu_open: bool) -> El {
     el().key(more_key(category))
         .role("button")
-        .label_static(opencode_i18n::t!("common.moreOptions"))
+        .label_static(ninecode_i18n::t!("common.moreOptions"))
         .expanded(menu_open)
         // `<IconButton size="small">` (`provider-group.tsx:269`, `icon-button.css:29-33`): 20 × 20, radius 4.
         .size(20.0, 20.0)
@@ -586,8 +586,8 @@ pub(super) fn row_hash(host_type: TypeId, p: &Pal, key: &str, name: &str, shown:
     )
         .hash(&mut h);
     (
-        opencode_i18n::locale().id(),
-        opencode_i18n::direction() as u8,
+        ninecode_i18n::locale().id(),
+        ninecode_i18n::direction() as u8,
         key,
         name,
         shown,

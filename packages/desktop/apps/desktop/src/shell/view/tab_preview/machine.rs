@@ -5,7 +5,7 @@
 
 use std::sync::Arc;
 
-use opencode_ui::palette::{Elevate as _, Pal};
+use ninecode_ui::palette::{Elevate as _, Pal};
 use rune::popup::PopupPlacement;
 use rune::{Cx, Direction, El, Spring, Transition, col};
 

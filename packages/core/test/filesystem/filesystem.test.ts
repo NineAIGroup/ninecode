@@ -1,8 +1,8 @@
 import { describe, test, expect } from "bun:test"
 import { Effect, FileSystem, Layer } from "effect"
-import { LayerNodePlatform } from "@opencode/util/effect/app-node-platform"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { FSUtil } from "@opencode/util/fs-util"
+import { LayerNodePlatform } from "@ninecode/util/effect/app-node-platform"
+import { LayerNode } from "@ninecode/util/effect/layer-node"
+import { FSUtil } from "@ninecode/util/fs-util"
 import { testEffect } from "../lib/effect"
 import path from "path"
 

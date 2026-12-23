@@ -1,23 +1,23 @@
 //! Settings > Roles (`packages/app/src/settings/roles/agent-models.ts`, `roles.tsx`,
-//! `opencode#69420`): reads and writes global config `agents.<id>.model` via `GET /api/config`
+//! `ninecode#69420`): reads and writes global config `agents.<id>.model` via `GET /api/config`
 //! and `PATCH /api/experimental/config` for subagents (`general`, `explore`, and custom
 //! subagents) and background tasks (`title`), plus the fallback Title generation model card on
 //! Settings > Models while the Model roles experiment is switched off.
 
 use std::collections::HashMap;
 
-use opencode_i18n::t;
-use opencode_kit::json::__serde::de::{self, Deserialize, Deserializer, MapAccess, SeqAccess, Visitor};
-use opencode_kit::json::lenient::{
+use ninecode_i18n::t;
+use ninecode_kit::json::__serde::de::{self, Deserialize, Deserializer, MapAccess, SeqAccess, Visitor};
+use ninecode_kit::json::lenient::{
     KeyStr, StrictIgnored, StrictLenientBool, StrictLenientStr, StrictLenientString, lenient_arms,
     strict_drain_map, strict_drain_seq, strict_map,
 };
-use opencode_kit::servers::ServerKey;
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::Pal;
-use opencode_ui::popup::{self, Item, Menu, MenuButton as _, PopupHost};
+use ninecode_kit::servers::ServerKey;
+use ninecode_ui::focus::FocusExt;
+use ninecode_ui::palette::Pal;
+use ninecode_ui::popup::{self, Item, Menu, MenuButton as _, PopupHost};
 use rune::{Align, Color, El, TextStyle, Tx, col, icon, row, text};
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 
 use super::{header_with, page_with, revealable, section};
 use crate::host::SettingsHost;
@@ -313,7 +313,7 @@ impl<'de> Deserialize<'de> for WireGlobalAgentModels {
 /// Streams `GET /api/config` JSON bytes directly into a global agent models [`Snapshot`] without
 /// building a `serde_json::Value` DOM (returning `None` for non-array roots).
 pub fn parse_global_agent_models_bytes(bytes: &[u8]) -> Result<Option<Snapshot>, String> {
-    opencode_kit::json::from_slice::<WireGlobalAgentModels>(bytes)
+    ninecode_kit::json::from_slice::<WireGlobalAgentModels>(bytes)
         .map(|r| r.0)
         .map_err(|e| e.to_string())
 }

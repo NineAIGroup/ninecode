@@ -1,7 +1,7 @@
-import { Job } from "@opencode/core/job"
-import { Session } from "@opencode/core/session"
-import { SessionBackground } from "@opencode/core/session/background"
-import type { CancelQuery, ListQuery } from "@opencode/protocol/groups/job"
+import { Job } from "@ninecode/core/job"
+import { Session } from "@ninecode/core/session"
+import { SessionBackground } from "@ninecode/core/session/background"
+import type { CancelQuery, ListQuery } from "@ninecode/protocol/groups/job"
 import { Effect, Option } from "effect"
 import { missingSession } from "./session-error"
 

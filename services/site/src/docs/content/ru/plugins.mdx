@@ -1,25 +1,25 @@
 ---
 title: "Плагины"
-description: "Добавляйте в OpenCode пакеты npm или локальные каталоги плагинов в opencode.json и включайте или отключайте плагины по ID или шаблону."
+description: "Добавляйте в NineCode пакеты npm или локальные каталоги плагинов в ninecode.json и включайте или отключайте плагины по ID или шаблону."
 ---
 
-В `opencode.json(c)` можно указать опубликованный пакет, пакет с версией или с префиксом области видимости npm, либо локальный каталог плагина.
+В `ninecode.json(c)` можно указать опубликованный пакет, пакет с версией или с префиксом области видимости npm, либо локальный каталог плагина.
 
 ## Настройка
 
-```jsonc title="opencode.jsonc"
+```jsonc title="ninecode.jsonc"
 {
-  "$schema": "https://opencode.ai/config.json",
+  "$schema": "https://ninecode.ai/config.json",
   "plugins": [
-    "opencode-acme-plugin",
-    "opencode-acme-plugin@1.2.0",
-    "@acme/opencode-plugin",
+    "ninecode-acme-plugin",
+    "ninecode-acme-plugin@1.2.0",
+    "@acme/ninecode-plugin",
     "./plugins/local",
     "../shared/plugin",
     "/absolute/path/plugin",
     "file:///home/me/plugins/local",
     {
-      "package": "@acme/opencode-plugin",
+      "package": "@acme/ninecode-plugin",
       "options": {
         "agent": "reviewer",
         "strict": true,
@@ -31,37 +31,37 @@ description: "Добавляйте в OpenCode пакеты npm или лока�
 
 Относительные пути разрешаются от файла конфигурации, содержащего запись.
 
-Настроенные локальные пути должны быть каталогами. Путь к отдельному файлу пропускается. О том, как OpenCode находит каждую часть в каталоге, см. [Загрузка](/build/plugins#load).
+Настроенные локальные пути должны быть каталогами. Путь к отдельному файлу пропускается. О том, как NineCode находит каждую часть в каталоге, см. [Загрузка](/build/plugins#load).
 
 Массивы плагинов из применимых файлов конфигурации применяются от низшего приоритета к высшему, а не заменяют друг друга.
 
 ```text
-~/.config/opencode/opencode.jsonc
-./opencode.jsonc
-./.opencode/opencode.jsonc
+~/.config/ninecode/ninecode.jsonc
+./ninecode.jsonc
+./.ninecode/ninecode.jsonc
 ```
 
 ## Обнаружение
 
-OpenCode также загружает непосредственные файлы `.ts` и `.js` и каталоги пакетов плагинов первого уровня из каждого обнаруженного каталога `.opencode/plugins/`.
+NineCode также загружает непосредственные файлы `.ts` и `.js` и каталоги пакетов плагинов первого уровня из каждого обнаруженного каталога `.ninecode/plugins/`.
 
 ```text
-.opencode/
+.ninecode/
 └── plugins/
     ├── concise.ts
     ├── reviewer.js
     └── acme-package/
 ```
 
-Глобальные плагины используют ту же схему обнаружения в каталоге конфигурации OpenCode.
+Глобальные плагины используют ту же схему обнаружения в каталоге конфигурации NineCode.
 
 ```text
-~/.config/opencode/plugins/
+~/.config/ninecode/plugins/
 ```
 
-Каталог `plugins/` рядом с `opencode.json(c)` в корне проекта не обнаруживается автоматически; настройте его каталоги плагинов явно или перенесите его в `.opencode/`.
+Каталог `plugins/` рядом с `ninecode.json(c)` в корне проекта не обнаруживается автоматически; настройте его каталоги плагинов явно или перенесите его в `.ninecode/`.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="ninecode.jsonc"
 {
   "plugins": ["./plugins/local"]
 }
@@ -71,63 +71,63 @@ OpenCode также загружает непосредственные файл
 
 Записи плагинов обрабатываются по порядку. Поставьте `-` перед ID или шаблоном, чтобы отключить его, используйте `*` для всех плагинов и `.*` для совпадения с префиксом ID. Более поздний ID снова включает плагин.
 
-```jsonc title="opencode.jsonc"
+```jsonc title="ninecode.jsonc"
 {
-  "plugins": ["*", "-opencode.provider.*", "opencode.provider.openai", "-acme.reviewer"]
+  "plugins": ["*", "-ninecode.provider.*", "ninecode.provider.openai", "-acme.reviewer"]
 }
 ```
 
-Чтобы отключить уведомление, добавляемое в новые форки, добавьте `"-opencode.fork-notice"` в `plugins`.
+Чтобы отключить уведомление, добавляемое в новые форки, добавьте `"-ninecode.fork-notice"` в `plugins`.
 
-Два встроенных плагина игнорируют удаление, чтобы репозиторий не мог отключить применение [политик](/policies): `opencode.config.policy` и `opencode.provider.opencode` — подключение Console, доставляющее политики организации.
+Два встроенных плагина игнорируют удаление, чтобы репозиторий не мог отключить применение [политик](/policies): `ninecode.config.policy` и `ninecode.provider.ninecode` — подключение Console, доставляющее политики организации.
 
 ## Команды CLI
 
 Устанавливайте, перечисляйте, проверяйте, обновляйте и удаляйте глобальные пакетные плагины через CLI.
 
 ```sh
-opencode plugin add opencode-acme-plugin@1.2.0
-opencode plugin list
-opencode plugin list --builtin
-opencode plugin check
-opencode plugin update
-opencode plugin update opencode-acme-plugin
-opencode plugin remove opencode-acme-plugin@1.2.0
+ninecode plugin add ninecode-acme-plugin@1.2.0
+ninecode plugin list
+ninecode plugin list --builtin
+ninecode plugin check
+ninecode plugin update
+ninecode plugin update ninecode-acme-plugin
+ninecode plugin remove ninecode-acme-plugin@1.2.0
 ```
 
 `plugin check` проверяет обновления пакетных плагинов для сервера, только GUI и только TUI. `plugin update` обновляет все устаревшие пакеты; передайте настроенную цель пакета, чтобы проверить или обновить только его. Локальные плагины и точные ревизии пакетов пропускаются.
 
-Пакет обновляет себя, если указывает, за чем следовать: `name@latest`, диапазон версий вроде `name@^1.2.0`, `name@~1.2.0`, `name@1.x` или `name@>=1.2.0 <2`, ветку Git вроде `github:acme/plugin#main` или диапазон Git `semver:`. OpenCode проверяет его при запуске и каждые 24 часа, устанавливает более новую версию и перезагружает её. Диапазон переходит только на версии внутри него. Если новая версия не загружается, предыдущая продолжает работать и остаётся установленной.
+Пакет обновляет себя, если указывает, за чем следовать: `name@latest`, диапазон версий вроде `name@^1.2.0`, `name@~1.2.0`, `name@1.x` или `name@>=1.2.0 <2`, ветку Git вроде `github:acme/plugin#main` или диапазон Git `semver:`. NineCode проверяет его при запуске и каждые 24 часа, устанавливает более новую версию и перезагружает её. Диапазон переходит только на версии внутри него. Если новая версия не загружается, предыдущая продолжает работать и остаётся установленной.
 
 Если указать только имя (`name`) или репозиторий (`github:acme/plugin`), пакет останется на установленной версии. То же касается других тегов npm вроде `name@next` и тегов Git. `plugin check` всё равно сообщает о доступных обновлениях, а `plugin update` устанавливает их. Если указать точную версию или хеш коммита, пакет закрепляется на этой версии.
 
 Установка пакетов принимает имена npm с версиями, тегами или диапазонами, а также совместимые с npm спецификации Git-пакетов. Git-репозитории могут использовать хостинговые сокращения, HTTPS или SSH, включая приватные репозитории, доступные через ваши существующие учётные данные Git.
 
 ```sh
-opencode plugin add @acme/opencode-plugin@latest
-opencode plugin add github:acme/opencode-plugin
-opencode plugin add git+ssh://git@github.com/acme/opencode-plugin.git#main
-opencode plugin add 'github:acme/plugins#main::path:packages/opencode-plugin'
+ninecode plugin add @acme/ninecode-plugin@latest
+ninecode plugin add github:acme/ninecode-plugin
+ninecode plugin add git+ssh://git@github.com/acme/ninecode-plugin.git#main
+ninecode plugin add 'github:acme/plugins#main::path:packages/ninecode-plugin'
 ```
 
 Поддерживаются ветки, теги, полные хеши коммитов и селекторы подкаталога репозитория npm `::path:`. Локальные пути настраивайте напрямую; tarball и цели-псевдонимы npm не принимаются `plugin add`.
 
 ## Перезагрузка
 
-Изменения в отслеживаемых каталогах конфигурации перезагружаются автоматически. При запуске сервер сразу загружает кэшированные пакетные плагины, устанавливает отсутствующие пакеты в фоне и проверяет обновления незакреплённых плагинов npm и Git. Точные версии npm и полные хеши коммитов Git остаются закреплёнными. Изменения в неотслеживаемых локальных зависимостях всё ещё могут требовать перезапуска OpenCode.
+Изменения в отслеживаемых каталогах конфигурации перезагружаются автоматически. При запуске сервер сразу загружает кэшированные пакетные плагины, устанавливает отсутствующие пакеты в фоне и проверяет обновления незакреплённых плагинов npm и Git. Точные версии npm и полные хеши коммитов Git остаются закреплёнными. Изменения в неотслеживаемых локальных зависимостях всё ещё могут требовать перезапуска NineCode.
 
 ```sh
-touch .opencode/plugins/concise/index.ts
-opencode service restart
+touch .ninecode/plugins/concise/index.ts
+ninecode service restart
 ```
 
 ## Desktop
 
-Плагин, экспортирующий `./gui-experimental`, также добавляет панели, команды или настройки в OpenCode Desktop. Приложение загружает плагины с сервера, который запускает, поэтому настройте плагин в глобальном `opencode.json(c)`, чтобы использовать его в каждом окне.
+Плагин, экспортирующий `./gui-experimental`, также добавляет панели, команды или настройки в NineCode Desktop. Приложение загружает плагины с сервера, который запускает, поэтому настройте плагин в глобальном `ninecode.json(c)`, чтобы использовать его в каждом окне.
 
-```jsonc title="~/.config/opencode/opencode.jsonc"
+```jsonc title="~/.config/ninecode/ninecode.jsonc"
 {
-  "plugins": ["opencode-acme-plugin"],
+  "plugins": ["ninecode-acme-plugin"],
 }
 ```
 
@@ -139,7 +139,7 @@ opencode service restart
 
 ```json title="cli.json"
 {
-  "plugins": ["opencode-acme-cli"]
+  "plugins": ["ninecode-acme-cli"]
 }
 ```
 

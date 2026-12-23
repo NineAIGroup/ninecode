@@ -1,5 +1,5 @@
 import { NodeFileSystem } from "@effect/platform-node"
-import { compile, emitEffectImported, emitEffectShape, emitPromise, write } from "@opencode/httpapi-codegen"
+import { compile, emitEffectImported, emitEffectShape, emitPromise, write } from "@ninecode/httpapi-codegen"
 import {
   ClientApi,
   clientNamespace,
@@ -7,55 +7,55 @@ import {
   effectOmitEndpoints,
   groupNames,
   promiseOmitEndpoints,
-} from "@opencode/protocol/client"
-import { Agent } from "@opencode/schema/agent"
-import { Artifact } from "@opencode/schema/artifact"
-import { Automation } from "@opencode/schema/automation"
-import { BlobStore } from "@opencode/schema/blob-store"
-import { Command } from "@opencode/schema/command"
-import { Config } from "@opencode/schema/config"
-import { Credential } from "@opencode/schema/credential"
-import { EnvSecret } from "@opencode/schema/env-secret"
-import { Event } from "@opencode/schema/event"
-import { EventLog } from "@opencode/schema/event-log"
-import { FileDiff } from "@opencode/schema/file-diff"
-import { FileSystem } from "@opencode/schema/filesystem"
-import { Form } from "@opencode/schema/form"
-import { Generate } from "@opencode/schema/generate"
-import { Instruction } from "@opencode/schema/instruction"
-import { InstructionEntry } from "@opencode/schema/instruction-entry"
-import { Integration } from "@opencode/schema/integration"
-import { Job } from "@opencode/schema/job"
-import { Location } from "@opencode/schema/location"
-import { Mcp } from "@opencode/schema/mcp"
-import { Model } from "@opencode/schema/model"
-import { Money } from "@opencode/schema/money"
-import { Permission } from "@opencode/schema/permission"
-import { PermissionSaved } from "@opencode/schema/permission-saved"
-import { Plugin } from "@opencode/schema/plugin"
-import { Project } from "@opencode/schema/project"
-import { Worktree } from "@opencode/schema/worktree"
-import { AgentAttachment, FileAttachment, Prompt, PromptMention } from "@opencode/schema/prompt"
-import { PromptInput } from "@opencode/schema/prompt-input"
-import { Provider } from "@opencode/schema/provider"
-import { Pty } from "@opencode/schema/pty"
-import { Push } from "@opencode/schema/push"
-import { PtyTicket } from "@opencode/schema/pty-ticket"
-import { Question } from "@opencode/schema/question"
-import { Reference } from "@opencode/schema/reference"
-import { AbsolutePath, RelativePath } from "@opencode/schema/schema"
-import { Session } from "@opencode/schema/session"
-import { SessionAsset } from "@opencode/schema/session-asset"
-import { SessionContextUsage } from "@opencode/schema/session-context-usage"
-import { SessionMessage } from "@opencode/schema/session-message"
-import { SessionInbox } from "@opencode/schema/session-inbox"
-import { Shell } from "@opencode/schema/shell"
-import { Skill } from "@opencode/schema/skill"
-import { Snapshot } from "@opencode/schema/snapshot"
-import { UsageLimits } from "@opencode/schema/usage-limits"
-import { Vcs } from "@opencode/schema/vcs"
-import { WebSearch } from "@opencode/schema/websearch"
-import { Workspace } from "@opencode/schema/workspace"
+} from "@ninecode/protocol/client"
+import { Agent } from "@ninecode/schema/agent"
+import { Artifact } from "@ninecode/schema/artifact"
+import { Automation } from "@ninecode/schema/automation"
+import { BlobStore } from "@ninecode/schema/blob-store"
+import { Command } from "@ninecode/schema/command"
+import { Config } from "@ninecode/schema/config"
+import { Credential } from "@ninecode/schema/credential"
+import { EnvSecret } from "@ninecode/schema/env-secret"
+import { Event } from "@ninecode/schema/event"
+import { EventLog } from "@ninecode/schema/event-log"
+import { FileDiff } from "@ninecode/schema/file-diff"
+import { FileSystem } from "@ninecode/schema/filesystem"
+import { Form } from "@ninecode/schema/form"
+import { Generate } from "@ninecode/schema/generate"
+import { Instruction } from "@ninecode/schema/instruction"
+import { InstructionEntry } from "@ninecode/schema/instruction-entry"
+import { Integration } from "@ninecode/schema/integration"
+import { Job } from "@ninecode/schema/job"
+import { Location } from "@ninecode/schema/location"
+import { Mcp } from "@ninecode/schema/mcp"
+import { Model } from "@ninecode/schema/model"
+import { Money } from "@ninecode/schema/money"
+import { Permission } from "@ninecode/schema/permission"
+import { PermissionSaved } from "@ninecode/schema/permission-saved"
+import { Plugin } from "@ninecode/schema/plugin"
+import { Project } from "@ninecode/schema/project"
+import { Worktree } from "@ninecode/schema/worktree"
+import { AgentAttachment, FileAttachment, Prompt, PromptMention } from "@ninecode/schema/prompt"
+import { PromptInput } from "@ninecode/schema/prompt-input"
+import { Provider } from "@ninecode/schema/provider"
+import { Pty } from "@ninecode/schema/pty"
+import { Push } from "@ninecode/schema/push"
+import { PtyTicket } from "@ninecode/schema/pty-ticket"
+import { Question } from "@ninecode/schema/question"
+import { Reference } from "@ninecode/schema/reference"
+import { AbsolutePath, RelativePath } from "@ninecode/schema/schema"
+import { Session } from "@ninecode/schema/session"
+import { SessionAsset } from "@ninecode/schema/session-asset"
+import { SessionContextUsage } from "@ninecode/schema/session-context-usage"
+import { SessionMessage } from "@ninecode/schema/session-message"
+import { SessionInbox } from "@ninecode/schema/session-inbox"
+import { Shell } from "@ninecode/schema/shell"
+import { Skill } from "@ninecode/schema/skill"
+import { Snapshot } from "@ninecode/schema/snapshot"
+import { UsageLimits } from "@ninecode/schema/usage-limits"
+import { Vcs } from "@ninecode/schema/vcs"
+import { WebSearch } from "@ninecode/schema/websearch"
+import { Workspace } from "@ninecode/schema/workspace"
 import { Effect, Schema } from "effect"
 import { fileURLToPath } from "url"
 
@@ -72,59 +72,59 @@ const effectContract = compile(ClientApi, {
   aliases: deprecatedClientPaths,
 })
 const effectTypeReferences = [
-  ...namespaceTypes("Agent", "@opencode/schema/agent", Agent),
-  ...namespaceTypes("Artifact", "@opencode/schema/artifact", Artifact),
-  ...namespaceTypes("BlobStore", "@opencode/schema/blob-store", BlobStore),
-  ...namespaceTypes("Automation", "@opencode/schema/automation", Automation),
-  ...namespaceTypes("Command", "@opencode/schema/command", Command),
-  ...namespaceTypes("Config", "@opencode/schema/config", Config),
-  ...namespaceTypes("Credential", "@opencode/schema/credential", Credential),
-  ...namespaceTypes("EnvSecret", "@opencode/schema/env-secret", EnvSecret),
-  ...namespaceTypes("Event", "@opencode/schema/event", Event),
-  ...namespaceTypes("EventLog", "@opencode/schema/event-log", EventLog),
-  ...namespaceTypes("FileDiff", "@opencode/schema/file-diff", FileDiff),
-  ...namespaceTypes("FileSystem", "@opencode/schema/filesystem", FileSystem),
-  ...namespaceTypes("Form", "@opencode/schema/form", Form),
-  ...namespaceTypes("Generate", "@opencode/schema/generate", Generate),
-  ...namespaceTypes("Instruction", "@opencode/schema/instruction", Instruction),
-  ...namespaceTypes("InstructionEntry", "@opencode/schema/instruction-entry", InstructionEntry),
-  ...namespaceTypes("Integration", "@opencode/schema/integration", Integration),
-  ...namespaceTypes("Job", "@opencode/schema/job", Job),
-  typeReference("Location.PublicRef", "@opencode/schema/location", Location.PublicRef),
-  typeReference("Location.PublicInfo", "@opencode/schema/location", Location.PublicInfo),
-  ...namespaceTypes("Mcp", "@opencode/schema/mcp", Mcp),
-  ...namespaceTypes("Model", "@opencode/schema/model", Model),
-  ...namespaceTypes("Money", "@opencode/schema/money", Money),
-  ...namespaceTypes("Permission", "@opencode/schema/permission", Permission),
-  ...namespaceTypes("PermissionSaved", "@opencode/schema/permission-saved", PermissionSaved),
-  ...namespaceTypes("Plugin", "@opencode/schema/plugin", Plugin),
-  ...namespaceTypes("Project", "@opencode/schema/project", Project),
-  ...namespaceTypes("Worktree", "@opencode/schema/worktree", Worktree),
-  ...namespaceTypes("PromptInput", "@opencode/schema/prompt-input", PromptInput),
-  ...namespaceTypes("Provider", "@opencode/schema/provider", Provider),
-  ...namespaceTypes("Pty", "@opencode/schema/pty", Pty),
-  ...namespaceTypes("Push", "@opencode/schema/push", Push),
-  ...namespaceTypes("PtyTicket", "@opencode/schema/pty-ticket", PtyTicket),
-  ...namespaceTypes("Question", "@opencode/schema/question", Question),
-  ...namespaceTypes("Reference", "@opencode/schema/reference", Reference),
-  ...namespaceTypes("Session", "@opencode/schema/session", Session),
-  ...namespaceTypes("SessionAsset", "@opencode/schema/session-asset", SessionAsset),
-  ...namespaceTypes("SessionContextUsage", "@opencode/schema/session-context-usage", SessionContextUsage),
-  ...namespaceTypes("SessionMessage", "@opencode/schema/session-message", SessionMessage),
-  ...namespaceTypes("SessionInbox", "@opencode/schema/session-inbox", SessionInbox),
-  ...namespaceTypes("Shell", "@opencode/schema/shell", Shell),
-  ...namespaceTypes("Skill", "@opencode/schema/skill", Skill),
-  ...namespaceTypes("Snapshot", "@opencode/schema/snapshot", Snapshot),
-  ...namespaceTypes("UsageLimits", "@opencode/schema/usage-limits", UsageLimits),
-  ...namespaceTypes("Vcs", "@opencode/schema/vcs", Vcs),
-  ...namespaceTypes("WebSearch", "@opencode/schema/websearch", WebSearch),
-  ...namespaceTypes("Workspace", "@opencode/schema/workspace", Workspace),
-  typeReference("Prompt", "@opencode/schema/prompt", Prompt),
-  typeReference("PromptMention", "@opencode/schema/prompt", PromptMention),
-  typeReference("FileAttachment", "@opencode/schema/prompt", FileAttachment),
-  typeReference("AgentAttachment", "@opencode/schema/prompt", AgentAttachment),
-  typeReference("AbsolutePath", "@opencode/schema/schema", AbsolutePath),
-  typeReference("RelativePath", "@opencode/schema/schema", RelativePath),
+  ...namespaceTypes("Agent", "@ninecode/schema/agent", Agent),
+  ...namespaceTypes("Artifact", "@ninecode/schema/artifact", Artifact),
+  ...namespaceTypes("BlobStore", "@ninecode/schema/blob-store", BlobStore),
+  ...namespaceTypes("Automation", "@ninecode/schema/automation", Automation),
+  ...namespaceTypes("Command", "@ninecode/schema/command", Command),
+  ...namespaceTypes("Config", "@ninecode/schema/config", Config),
+  ...namespaceTypes("Credential", "@ninecode/schema/credential", Credential),
+  ...namespaceTypes("EnvSecret", "@ninecode/schema/env-secret", EnvSecret),
+  ...namespaceTypes("Event", "@ninecode/schema/event", Event),
+  ...namespaceTypes("EventLog", "@ninecode/schema/event-log", EventLog),
+  ...namespaceTypes("FileDiff", "@ninecode/schema/file-diff", FileDiff),
+  ...namespaceTypes("FileSystem", "@ninecode/schema/filesystem", FileSystem),
+  ...namespaceTypes("Form", "@ninecode/schema/form", Form),
+  ...namespaceTypes("Generate", "@ninecode/schema/generate", Generate),
+  ...namespaceTypes("Instruction", "@ninecode/schema/instruction", Instruction),
+  ...namespaceTypes("InstructionEntry", "@ninecode/schema/instruction-entry", InstructionEntry),
+  ...namespaceTypes("Integration", "@ninecode/schema/integration", Integration),
+  ...namespaceTypes("Job", "@ninecode/schema/job", Job),
+  typeReference("Location.PublicRef", "@ninecode/schema/location", Location.PublicRef),
+  typeReference("Location.PublicInfo", "@ninecode/schema/location", Location.PublicInfo),
+  ...namespaceTypes("Mcp", "@ninecode/schema/mcp", Mcp),
+  ...namespaceTypes("Model", "@ninecode/schema/model", Model),
+  ...namespaceTypes("Money", "@ninecode/schema/money", Money),
+  ...namespaceTypes("Permission", "@ninecode/schema/permission", Permission),
+  ...namespaceTypes("PermissionSaved", "@ninecode/schema/permission-saved", PermissionSaved),
+  ...namespaceTypes("Plugin", "@ninecode/schema/plugin", Plugin),
+  ...namespaceTypes("Project", "@ninecode/schema/project", Project),
+  ...namespaceTypes("Worktree", "@ninecode/schema/worktree", Worktree),
+  ...namespaceTypes("PromptInput", "@ninecode/schema/prompt-input", PromptInput),
+  ...namespaceTypes("Provider", "@ninecode/schema/provider", Provider),
+  ...namespaceTypes("Pty", "@ninecode/schema/pty", Pty),
+  ...namespaceTypes("Push", "@ninecode/schema/push", Push),
+  ...namespaceTypes("PtyTicket", "@ninecode/schema/pty-ticket", PtyTicket),
+  ...namespaceTypes("Question", "@ninecode/schema/question", Question),
+  ...namespaceTypes("Reference", "@ninecode/schema/reference", Reference),
+  ...namespaceTypes("Session", "@ninecode/schema/session", Session),
+  ...namespaceTypes("SessionAsset", "@ninecode/schema/session-asset", SessionAsset),
+  ...namespaceTypes("SessionContextUsage", "@ninecode/schema/session-context-usage", SessionContextUsage),
+  ...namespaceTypes("SessionMessage", "@ninecode/schema/session-message", SessionMessage),
+  ...namespaceTypes("SessionInbox", "@ninecode/schema/session-inbox", SessionInbox),
+  ...namespaceTypes("Shell", "@ninecode/schema/shell", Shell),
+  ...namespaceTypes("Skill", "@ninecode/schema/skill", Skill),
+  ...namespaceTypes("Snapshot", "@ninecode/schema/snapshot", Snapshot),
+  ...namespaceTypes("UsageLimits", "@ninecode/schema/usage-limits", UsageLimits),
+  ...namespaceTypes("Vcs", "@ninecode/schema/vcs", Vcs),
+  ...namespaceTypes("WebSearch", "@ninecode/schema/websearch", WebSearch),
+  ...namespaceTypes("Workspace", "@ninecode/schema/workspace", Workspace),
+  typeReference("Prompt", "@ninecode/schema/prompt", Prompt),
+  typeReference("PromptMention", "@ninecode/schema/prompt", PromptMention),
+  typeReference("FileAttachment", "@ninecode/schema/prompt", FileAttachment),
+  typeReference("AgentAttachment", "@ninecode/schema/prompt", AgentAttachment),
+  typeReference("AbsolutePath", "@ninecode/schema/schema", AbsolutePath),
+  typeReference("RelativePath", "@ninecode/schema/schema", RelativePath),
 ]
 
 await Effect.runPromise(
@@ -149,8 +149,8 @@ await Effect.runPromise(
           typeReferences: effectTypeReferences,
           outputTypes: {
             "event.subscribe": {
-              name: "OpenCodeEvent",
-              import: 'import type { OpenCodeEvent } from "@opencode/protocol/groups/event"',
+              name: "NineCodeEvent",
+              import: 'import type { NineCodeEvent } from "@ninecode/protocol/groups/event"',
             },
           },
         }),

@@ -2,9 +2,9 @@
 
 export * as CodeModeAgentsPlugin from "./codemode-agents.js"
 
-import { ToolFailure } from "@opencode/ai/effect"
-import type { Context } from "@opencode/plugin/effect/plugin"
-import type { SessionHooks } from "@opencode/plugin/effect/session"
+import { ToolFailure } from "@ninecode/ai/effect"
+import type { Context } from "@ninecode/plugin/effect/plugin"
+import type { SessionHooks } from "@ninecode/plugin/effect/session"
 import { Cause, Deferred, Effect, Exit, Option, Result, type Schema, Scope } from "effect"
 import { and, eq } from "drizzle-orm"
 import { Agent } from "../../agent.js"
@@ -58,7 +58,7 @@ const SkillDescription =
   "Read before writing a Code Mode script that calls agent(), agent.start() or llm(): the full API, schemas, and patterns for fanning work out, verifying it and combining the results."
 
 export const Plugin = {
-  id: "opencode.tool.codemode-agents",
+  id: "ninecode.tool.codemode-agents",
   effect: Effect.fn("CodeModeAgentsPlugin")(function* (ctx: Context) {
     if (!(yield* Flag.enabled("codemode_agents"))) return
     // Only full Code Mode resumes a script as a background job that outlives its session's turn.
@@ -456,7 +456,7 @@ export const Plugin = {
       const isTaskPrompt = (text: string) => taskVariants.some((variant) => variant === text)
 
       // Resuming joins the child's active run. When something else interrupts the child (e.g.
-      // opencode.session.interrupt), that run ends interrupted, and re-raising it here would interrupt the whole Code
+      // ninecode.session.interrupt), that run ends interrupted, and re-raising it here would interrupt the whole Code
       // Mode run and every sibling agent() with it. Fail only this call instead.
       const resume = () => resumeSession(childID)
 
@@ -506,7 +506,7 @@ export const Plugin = {
           return yield* attempt()
         })
 
-      // An aborted turn was stopped on purpose (e.g. opencode.session.interrupt): retrying it would start the child
+      // An aborted turn was stopped on purpose (e.g. ninecode.session.interrupt): retrying it would start the child
       // again right after it was told to stop, so reject this call instead.
       const failedTurn = (error: { readonly message: string; readonly type: string }) =>
         error.type === "aborted"

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "@opencode/data-app",
+  "name": "@ninecode/data-app",
   "version": "2.6.3",
   "private": true,
   "type": "module",
@@ -22,10 +22,10 @@
   },
   "dependencies": {
     "@kobalte/core": "catalog:",
-    "@opencode/nav-menus": "workspace:*",
-    "@opencode/locale": "workspace:*",
-    "@opencode/data-core": "workspace:*",
-    "@opencode/ui": "workspace:*",
+    "@ninecode/nav-menus": "workspace:*",
+    "@ninecode/locale": "workspace:*",
+    "@ninecode/data-core": "workspace:*",
+    "@ninecode/ui": "workspace:*",
     "@resvg/resvg-wasm": "2.6.2",
     "@solidjs/meta": "catalog:",
     "@solidjs/router": "catalog:",

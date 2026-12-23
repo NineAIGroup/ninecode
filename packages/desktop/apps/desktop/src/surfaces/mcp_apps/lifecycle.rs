@@ -5,7 +5,7 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use browser_pane::{ContextKind, EngineStatus};
-use opencode_kit::servers::ServerKey;
+use ninecode_kit::servers::ServerKey;
 use rune::Tx;
 use rune::time::Instant;
 use rustc_hash::FxHashSet;
@@ -78,7 +78,7 @@ pub(super) fn spawn_resource_load(
     if let Err(err) = std::thread::Builder::new()
         .name("mcp-app-load".into())
         .spawn(move || {
-            let result = opencode_kit::async_task::block_on_fast(client.mcp_app_resource(&mcp_server, dir.as_deref(), &sid, &uri));
+            let result = ninecode_kit::async_task::block_on_fast(client.mcp_app_resource(&mcp_server, dir.as_deref(), &sid, &uri));
             ready.fetch_add(1, Ordering::AcqRel);
             if tx.send(LoadReply { key, attempt, result }).is_ok() {
                 if let Some(w) = waker {
@@ -118,7 +118,7 @@ pub(super) struct HostContext {
     pub(super) locale: &'static str,
 }
 
-/// Every input read by [`current_host_context`] and `opencode_ui::palette::pal` when resolving
+/// Every input read by [`current_host_context`] and `ninecode_ui::palette::pal` when resolving
 /// `bg_base` (`pal`'s OS accent selection key feeds only `Pal::field_selection`, never `bg_base`).
 #[derive(Clone, Copy, PartialEq, Eq)]
 struct HostContextKey {
@@ -153,8 +153,8 @@ pub(super) fn current_host_context(app: &App) -> HostContext {
         generation,
         srgb: rune::theme::blends_srgb(),
         raised: crate::themes::raised_contrast(),
-        readable: opencode_ui::readability::active(),
-        locale: opencode_i18n::locale().id(),
+        readable: ninecode_ui::readability::active(),
+        locale: ninecode_i18n::locale().id(),
     };
     let slot = app.kernel.slots.try_untracked(&MCP_APPS);
     if let Some(state) = slot {
@@ -212,7 +212,7 @@ pub(super) fn is_entry_wanted(
         Placement::SidePanel => {
             let pkey = panel::panel_key(&key.tab_id);
             app.panel_session_id() == Some(app.panel_root(&key.session))
-                && opencode_feature_panels::side_tab_visible(app, &pkey)
+                && ninecode_feature_panels::side_tab_visible(app, &pkey)
         }
     }
 }
@@ -306,7 +306,7 @@ pub(super) fn remove_keys(app: &mut App, keys: &[ViewKey], mut close_panel_tx: O
     }
     if let Some(tx) = close_panel_tx.as_deref_mut() {
         for (sid, pkey) in close_tabs {
-            opencode_feature_panels::close_side_tab_for_session(app, &sid, &pkey, true, tx);
+            ninecode_feature_panels::close_side_tab_for_session(app, &sid, &pkey, true, tx);
         }
     }
     for (srv, sid) in sessions {

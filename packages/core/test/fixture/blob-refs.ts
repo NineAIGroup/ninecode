@@ -1,8 +1,8 @@
 import { asc, eq } from "drizzle-orm"
 import { Effect } from "effect"
-import { BlobV2Table } from "@opencode/core/blob-store/sql"
-import { Database } from "@opencode/core/database/database"
-import { BlobRefTable } from "@opencode/core/session/sql"
+import { BlobV2Table } from "@ninecode/core/blob-store/sql"
+import { Database } from "@ninecode/core/database/database"
+import { BlobRefTable } from "@ninecode/core/session/sql"
 
 /** Each session media ref with its blob row's hash, oldest first. */
 export const refRows = Effect.gen(function* () {

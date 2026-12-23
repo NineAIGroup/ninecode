@@ -1,13 +1,13 @@
 //! UI for the model preset control and popover menu
-//! (`packages/app/src/providers/models/preset-menu.tsx` and `preset-menu.css`, `opencode#69456`).
+//! (`packages/app/src/providers/models/preset-menu.tsx` and `preset-menu.css`, `ninecode#69456`).
 
 mod rows;
 mod sections;
 
-use opencode_kit::model::{Model, effort_label};
-use opencode_ui::palette::{Elevate as _, Pal};
-use opencode_ui::popover as pop;
-use opencode_ui::style::UI;
+use ninecode_kit::model::{Model, effort_label};
+use ninecode_ui::palette::{Elevate as _, Pal};
+use ninecode_ui::popover as pop;
+use ninecode_ui::style::UI;
 use rune::{Align, Color, El, KeyPlatform, Spring, TextStyle, Transition, Tx, col, el, icon, row, text};
 
 use super::state::{SpeedEvent, SpeedMenu, active_row, current_model, current_preset, entries};
@@ -53,8 +53,8 @@ fn maker_icon(p: &Pal, pk: &crate::pickers::Pickers, model: &Model) -> El {
     // maker's "so a model looks the same whichever provider serves it".
     let glyph = maker_of(model.id(), fam)
         .or_else(|| (model.provider() == "claude-agent").then_some("anthropic"))
-        .and_then(|maker| opencode_ui::provider_mark::icon_for(maker, None, None))
-        .unwrap_or_else(|| opencode_ui::provider_mark::mark(&model.key));
+        .and_then(|maker| ninecode_ui::provider_mark::icon_for(maker, None, None))
+        .unwrap_or_else(|| ninecode_ui::provider_mark::mark(&model.key));
     el().key("preset-icon")
         .size(14.0, 14.0)
         .center()
@@ -134,11 +134,11 @@ pub fn trigger<S: PickerHost>(s: &S, p: &Pal, chevron: bool) -> El {
         .preserve_focus_on_press(true);
     if open {
         button = button.fill(p.pressed).hover(Color::TRANSPARENT);
-    } else if !opencode_ui::style::narrow() {
+    } else if !ninecode_ui::style::narrow() {
         button = button
             .help(Kind::Model.choose_label())
             .help_above()
-            .help_keys(opencode_ui::keymap::Bind::Model.keycaps());
+            .help_keys(ninecode_ui::keymap::Bind::Model.keycaps());
     }
     button.on_press(|s: &mut S, tx: &mut Tx| {
         let pointer = !tx.by_keys() && !tx.focus_visible() && tx.focused() == Some(Kind::Model.key());
@@ -223,7 +223,7 @@ pub fn layer<S: PickerHost>(s: &S, p: &Pal) -> Vec<El> {
     let surface = col()
         .key("model-presets")
         .role("menu")
-        .label_static(opencode_i18n::t!("model.presets.label"))
+        .label_static(ninecode_i18n::t!("model.presets.label"))
         .w(menu_w)
         .radius(8.0)
         .fill(p.layer1)
@@ -251,7 +251,7 @@ pub fn layer<S: PickerHost>(s: &S, p: &Pal) -> Vec<El> {
 }
 
 fn search_header<S: PickerHost>(s: &S, p: &Pal, active_desc: String) -> El {
-    let placeholder = opencode_i18n::t!("dialog.model.search.placeholder");
+    let placeholder = ninecode_i18n::t!("dialog.model.search.placeholder");
     let field = pop::search_field(p, "model-presets-search", &s.pickers().search, placeholder)
         .label_static(placeholder)
         .active_descendant(active_desc)
@@ -268,8 +268,8 @@ fn search_header<S: PickerHost>(s: &S, p: &Pal, active_desc: String) -> El {
 
     let clear = (!s.pickers().search.text.is_empty()).then(|| {
         pop::search_button::<S>(
-            p, "model-presets-clear", &rune_theme_opencode::icons::CLOSE,
-            opencode_i18n::t!("common.clear"),
+            p, "model-presets-clear", &rune_theme_ninecode::icons::CLOSE,
+            ninecode_i18n::t!("common.clear"),
             |s, tx| super::keys::clear_search(s.pickers_mut(), tx),
         )
         .tab_index(-1)

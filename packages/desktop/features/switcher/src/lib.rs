@@ -28,14 +28,14 @@ use std::cell::RefCell;
 use std::collections::HashMap;
 use std::sync::Arc;
 
-use opencode_kit::client::Server;
-use opencode_kit::model::{Project, SessionInfo};
-use opencode_kit::servers::ServerKey;
-use opencode_search::fulltext::{Kind as FullTextKind, Snippet};
-use opencode_search::query::{Highlight, HighlightEvent};
-use opencode_ui::keymap::Bind;
-use opencode_kit::async_task::AsyncLatest;
-use opencode_ui::palette::Pal;
+use ninecode_kit::client::Server;
+use ninecode_kit::model::{Project, SessionInfo};
+use ninecode_kit::servers::ServerKey;
+use ninecode_search::fulltext::{Kind as FullTextKind, Snippet};
+use ninecode_search::query::{Highlight, HighlightEvent};
+use ninecode_ui::keymap::Bind;
+use ninecode_kit::async_task::AsyncLatest;
+use ninecode_ui::palette::Pal;
 use rune::machine::Seq;
 use rune::{Chord, Cx, Direction, El, KeyEvent, RetainedRegion, TextEdit, Tx, Waker};
 
@@ -56,9 +56,9 @@ pub use session_index::parse_session_id;
 pub use unarchive::{restore_replied, restore_replied_on, unarchive};
 pub use view::{dialog, highlighted, relative_time, snippet_line, snippet_line_parts, view};
 
-/// Overlay stack identifier for the command/file/session switcher (`opencode_kernel::OverlayStack`).
+/// Overlay stack identifier for the command/file/session switcher (`ninecode_kernel::OverlayStack`).
 pub const OVERLAY_ID: &str = "dialog.switcher";
-/// Overlay stack identifier for the project/worktree/branch switcher (`opencode_kernel::OverlayStack`).
+/// Overlay stack identifier for the project/worktree/branch switcher (`ninecode_kernel::OverlayStack`).
 pub const PROJECT_OVERLAY_ID: &str = "dialog.project_switcher";
 
 /// `SESSION_RESTORE_TIMEOUT_MS`: how long the dialog waits for a restore before it gives
@@ -124,7 +124,7 @@ pub struct SessionMarks {
 }
 
 /// Object-safe host boundary for the command/file/session palette and shared session search index.
-pub trait SwitcherHost: opencode_kernel::AppEnv + opencode_kernel::AppFeedback + opencode_kernel::AppOverlays {
+pub trait SwitcherHost: ninecode_kernel::AppEnv + ninecode_kernel::AppFeedback + ninecode_kernel::AppOverlays {
     fn switcher(&self) -> &Switcher;
     fn switcher_mut(&mut self) -> &mut Switcher;
     fn session_search(&self) -> &SessionSearch;
@@ -155,7 +155,7 @@ pub trait SwitcherHost: opencode_kernel::AppEnv + opencode_kernel::AppFeedback +
     fn is_stage(&self) -> bool { false }
     fn home_search_active(&self) -> bool { false }
     fn view_runs(&self) -> u64 { 2 }
-    /// Shared peer waker for multi-window session index builds (defaults to [`opencode_kernel::AppEnv::waker`]).
+    /// Shared peer waker for multi-window session index builds (defaults to [`ninecode_kernel::AppEnv::waker`]).
     fn peer_waker(&self) -> Option<Waker> { self.waker() }
     fn narrow_width(&self) -> f32 { 0.0 }
 
@@ -261,7 +261,7 @@ pub trait SwitcherHost: opencode_kernel::AppEnv + opencode_kernel::AppFeedback +
 /// Window palette sync hook used by isolated [`RetainedRegion`] builders in [`view`].
 pub trait SwitcherPalette: SwitcherHost + Sized + 'static {
     fn with_retained_palette<R>(&self, cx: &Cx<Self>, f: impl FnOnce(&Pal) -> R) -> R {
-        let p = opencode_ui::palette::pal(cx.system_dark());
+        let p = ninecode_ui::palette::pal(cx.system_dark());
         f(&p)
     }
 }
@@ -436,32 +436,32 @@ impl Switcher {
 
 /// Percent-encodes a query parameter's value.
 pub fn encode(s: &str) -> String {
-    opencode_search::query::percent_encode(s)
+    ninecode_search::query::percent_encode(s)
 }
 
 // --- Shared pure display/path helpers ---
 
 pub(crate) fn ui_direction() -> Direction {
-    match opencode_i18n::direction() {
-        opencode_i18n::Direction::Ltr => Direction::Ltr,
-        opencode_i18n::Direction::Rtl => Direction::Rtl,
+    match ninecode_i18n::direction() {
+        ninecode_i18n::Direction::Ltr => Direction::Ltr,
+        ninecode_i18n::Direction::Rtl => Direction::Rtl,
     }
 }
 
 pub(crate) fn title_of(s: &SessionInfo) -> String {
-    opencode_ui::style::single_line_title(&s.title, opencode_i18n::t!("rune.session.untitled")).into_owned()
+    ninecode_ui::style::single_line_title(&s.title, ninecode_i18n::t!("rune.session.untitled")).into_owned()
 }
 
 pub(crate) fn project_or_dir(project: Option<&Project>, dir: &str) -> String {
-    project.map(|p| p.name.clone()).unwrap_or_else(|| opencode_kit::path::basename(dir).to_owned())
+    project.map(|p| p.name.clone()).unwrap_or_else(|| ninecode_kit::path::basename(dir).to_owned())
 }
 
 pub(crate) fn clean_dir(raw: &str) -> String {
-    opencode_kit::path::trim(raw.trim()).to_owned()
+    ninecode_kit::path::trim(raw.trim()).to_owned()
 }
 
 pub(crate) fn folder_name(dir: &str) -> String {
-    Some(opencode_kit::path::basename(dir)).filter(|n| !n.is_empty()).unwrap_or(dir).to_owned()
+    Some(ninecode_kit::path::basename(dir)).filter(|n| !n.is_empty()).unwrap_or(dir).to_owned()
 }
 
 pub(crate) fn is_automation(title: &str) -> bool {
@@ -493,7 +493,7 @@ pub(crate) fn step_list_nav<T>(
 }
 
 pub(crate) fn search_fold() -> rune_kit::search::Fold {
-    rune_kit::search::Fold::for_language(opencode_i18n::locale().tag())
+    rune_kit::search::Fold::for_language(ninecode_i18n::locale().tag())
 }
 
 fn empty_fulltext() -> Arc<[FullTextRow]> {

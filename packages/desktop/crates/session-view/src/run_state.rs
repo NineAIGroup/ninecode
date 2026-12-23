@@ -3,7 +3,7 @@
 //! keeping its own busy, stopped and blocking predicates, so they never disagree. A stopped run
 //! can't show Move to background, and a finished one can't show Working.
 
-use opencode_kit::model::{Assistant, Message, Part, Retry, ToolStatus, Transcript};
+use ninecode_kit::model::{Assistant, Message, Part, Retry, ToolStatus, Transcript};
 
 use crate::TimelineHost;
 use crate::working::Waiting;
@@ -55,15 +55,15 @@ impl LiveActivity {
     pub fn words(self) -> &'static str {
         match self {
             LiveActivity::Preparing(words) => words,
-            LiveActivity::Thinking => opencode_i18n::t!("ui.sessionTurn.status.thinking"),
-            LiveActivity::WaitingUser(Waiting::Approval) => opencode_i18n::t!("session.timeline.status.waitingApproval"),
-            LiveActivity::WaitingUser(Waiting::Answer) => opencode_i18n::t!("session.timeline.status.waitingAnswer"),
-            LiveActivity::WaitingBackground => opencode_i18n::t!("rune.session.status.waitingBackground"),
-            LiveActivity::WaitingShell => opencode_i18n::t!("session.timeline.status.waitingShell"),
-            LiveActivity::WaitingSubagents { count: 1 } => opencode_i18n::t!("rune.session.status.waitingSubagent"),
-            LiveActivity::WaitingSubagents { count: 2.. } => opencode_i18n::t!("rune.session.status.waitingSubagents"),
+            LiveActivity::Thinking => ninecode_i18n::t!("ui.sessionTurn.status.thinking"),
+            LiveActivity::WaitingUser(Waiting::Approval) => ninecode_i18n::t!("session.timeline.status.waitingApproval"),
+            LiveActivity::WaitingUser(Waiting::Answer) => ninecode_i18n::t!("session.timeline.status.waitingAnswer"),
+            LiveActivity::WaitingBackground => ninecode_i18n::t!("rune.session.status.waitingBackground"),
+            LiveActivity::WaitingShell => ninecode_i18n::t!("session.timeline.status.waitingShell"),
+            LiveActivity::WaitingSubagents { count: 1 } => ninecode_i18n::t!("rune.session.status.waitingSubagent"),
+            LiveActivity::WaitingSubagents { count: 2.. } => ninecode_i18n::t!("rune.session.status.waitingSubagents"),
             LiveActivity::Working | LiveActivity::WaitingScript | LiveActivity::WaitingSubagents { count: 0 } | LiveActivity::Retrying => {
-                opencode_i18n::t!("session.timeline.status.working")
+                ninecode_i18n::t!("session.timeline.status.working")
             }
         }
     }
@@ -128,7 +128,7 @@ pub fn current_step<'a>(t: &'a Transcript, revert: Option<&str>) -> Option<(&'a 
     let end = t.visible_len(revert);
     let start = t.prev_turn_boundary_before(end).unwrap_or(0);
     let last = t.messages[start..end].iter().rev().find(|m| {
-        !matches!(m, Message::Notice(n) if !matches!(n.kind, opencode_kit::model::NoticeKind::Idle(_)))
+        !matches!(m, Message::Notice(n) if !matches!(n.kind, ninecode_kit::model::NoticeKind::Idle(_)))
     });
     match last {
         Some(Message::Assistant(a)) if a.completed.is_none() && (!a.has_error() || a.retry().is_some()) => {
@@ -164,7 +164,7 @@ pub fn derive<S: TimelineHost>(s: &S, session: &str) -> SessionRunState {
 pub(crate) fn thought_folded_in_group<S: TimelineHost>(s: &S, session: &str, detail: &crate::detail::Detail) -> bool {
     use crate::detail::{Category, Placement, notice_placement};
     use crate::turns::{Block, Entry, Step, all_thoughts, fold_with_flags, step_halted};
-    use opencode_kit::model::NoticeKind;
+    use ninecode_kit::model::NoticeKind;
     if detail.placement(Category::Thinking) != Placement::Grouped || s.session_revert(session).is_some() {
         return false;
     }
@@ -242,7 +242,7 @@ fn step_activity<S: TimelineHost>(s: &S, session: &str, current: Option<&Assista
     // launched with `background: true` returns at once and never holds it.
     if !s.is_session_executing(session) { return LiveActivity::Working; }
     let step = current.and_then(|a| {
-        // Match `timelineStatus` (`packages/session-ui/src/timeline-next/status.ts:31-38`, `opencode#67350`):
+        // Match `timelineStatus` (`packages/session-ui/src/timeline-next/status.ts:31-38`, `ninecode#67350`):
         // report `WaitingShell` if any active tool part is a shell or a running `execute` with an active inner shell.
         if a.parts.iter().any(is_waiting_shell) {
             return Some((Call::Shell, 0));
@@ -269,7 +269,7 @@ enum Call {
     Other,
 }
 
-/// Matches `isWaitingShell` (`packages/session-ui/src/timeline-next/status.ts:10-16`, `opencode#67350`).
+/// Matches `isWaitingShell` (`packages/session-ui/src/timeline-next/status.ts:10-16`, `ninecode#67350`).
 fn is_waiting_shell(p: &Part) -> bool {
     let Part::Tool(t) = p else { return false };
     if !matches!(t.status, ToolStatus::Running | ToolStatus::Pending) {

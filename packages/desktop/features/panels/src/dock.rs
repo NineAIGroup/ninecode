@@ -3,7 +3,7 @@
 use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash, Hasher};
 
-use opencode_ui::palette::{Elevate as _, Pal};
+use ninecode_ui::palette::{Elevate as _, Pal};
 use rune::{Cursor, Cx, Drag, El, Phase, Tx, col};
 
 use crate::SessionPane;
@@ -314,9 +314,9 @@ fn bottom_dock_inner(
     }
     let body_inputs = (
         (p.theme, p.generation, p.dark),
-        opencode_i18n::locale().id(),
+        ninecode_i18n::locale().id(),
         (
-            opencode_ui::keymap::overrides::version(),
+            ninecode_ui::keymap::overrides::version(),
             pose_scroll,
             rune_kit::syntax::web_ready_generation(),
             rune_kit::mermaid::web_ready_generation(),
@@ -337,7 +337,7 @@ fn bottom_dock_inner(
             host.composer_focused_untracked(),
             host.stage_active(),
             host.narrow(),
-            opencode_ui::style::a11y_active(),
+            ninecode_ui::style::a11y_active(),
         ),
         eh.finish(),
     );
@@ -382,7 +382,7 @@ fn bottom_dock_inner(
         col()
             .key("bottom-panel")
             .role("region")
-            .label_static(opencode_i18n::t!("session.panel.bottom"))
+            .label_static(ninecode_i18n::t!("session.panel.bottom"))
             .focusable(open)
             .tab_index(-1)
             .no_focus_ring()
@@ -406,7 +406,7 @@ fn bottom_dock_inner(
         .key("bottom-dock")
         .w_full()
         .clip_soft(0.0)
-        .motion(if opencode_ui::style::settled_software() {
+        .motion(if ninecode_ui::style::settled_software() {
             rune::Spring::NONE
         } else {
             SIDE_SPRING

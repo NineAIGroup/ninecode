@@ -1,17 +1,17 @@
 //! Row layout editor modal for New navigation's `Row details -> Custom`
-//! (`packages/app/src/shell/navigation/layout-editor.tsx`, `opencode#67795`).
+//! (`packages/app/src/shell/navigation/layout-editor.tsx`, `ninecode#67795`).
 
-use opencode_feature_settings::new_navigation::RowDetails;
-use opencode_feature_settings::row_layout::{FormItem, ItemForm, Lane, RowItem, RowLayout};
-use opencode_i18n::{plural, t};
-use opencode_ui::focus::FocusExt;
-use opencode_kernel::AppOverlays as _;
-use opencode_ui::palette::{Pal, kit};
-use opencode_ui::popup::{self, Item, Menu, MenuButton as _};
-use opencode_ui::widgets::{BODY, DialogSize, Fit, button, dialog_window, sized_modal};
+use ninecode_feature_settings::new_navigation::RowDetails;
+use ninecode_feature_settings::row_layout::{FormItem, ItemForm, Lane, RowItem, RowLayout};
+use ninecode_i18n::{plural, t};
+use ninecode_ui::focus::FocusExt;
+use ninecode_kernel::AppOverlays as _;
+use ninecode_ui::palette::{Pal, kit};
+use ninecode_ui::popup::{self, Item, Menu, MenuButton as _};
+use ninecode_ui::widgets::{BODY, DialogSize, Fit, button, dialog_window, sized_modal};
 use rune::{Align, Color, Cx, El, TextStyle, Tx, col, el, icon, row, spacer, text};
 use rune_kit::ButtonVariant;
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 
 use crate::App;
 use crate::view::{UI, UI_MED, UI_SMALL};
@@ -66,18 +66,18 @@ fn icon_item(p: &Pal, layout: &RowLayout, fi: FormItem, glyph: &'static rune::Ic
 }
 
 fn sample_item_el(s: &App, p: &Pal, item: RowItem, layout: &RowLayout, sample: &SampleRow<'_>) -> Option<El> {
-    let avatar = || el().key("avatar").size(16.0, 16.0).center().child(crate::icons::badge(s, p, None, "opencode"));
+    let avatar = || el().key("avatar").size(16.0, 16.0).center().child(crate::icons::badge(s, p, None, "ninecode"));
     match item {
-        // Match `packages/app/src/shell/navigation/layout-editor.tsx` preview rows (`directory: "/opencode"`).
+        // Match `packages/app/src/shell/navigation/layout-editor.tsx` preview rows (`directory: "/ninecode"`).
         RowItem::Title => Some(text(sample.title.to_owned()).font(UI_MED).color(p.text).grow(1.0).shrink().min_w(0.0).truncate()),
         RowItem::Time => Some(text(sample.age.to_owned()).font(SUB_META).color(p.faint)),
         RowItem::ProjectName => Some(match layout.form(FormItem::ProjectName) {
             ItemForm::Icon => avatar(),
-            ItemForm::Name => row().gap(4.0).center_y().child(avatar()).child(meta(p, "opencode")),
-            ItemForm::Text => meta(p, "opencode"),
+            ItemForm::Name => row().gap(4.0).center_y().child(avatar()).child(meta(p, "ninecode")),
+            ItemForm::Text => meta(p, "ninecode"),
         }),
         RowItem::Branch => Some(icon_item(p, layout, FormItem::Branch, &ic::BRANCH, sample.branch)),
-        RowItem::Worktree => Some(icon_item(p, layout, FormItem::Worktree, &ic::OUTLINE_WORKTREE, "opencode-sidebar")),
+        RowItem::Worktree => Some(icon_item(p, layout, FormItem::Worktree, &ic::OUTLINE_WORKTREE, "ninecode-sidebar")),
         RowItem::Server => Some(icon_item(p, layout, FormItem::Server, &ic::SERVER, sample.server?)),
         RowItem::Subagents => (sample.subagents > 0).then(|| text(plural!("navigation.running", sample.subagents)).font(SUB_META).color(p.faint)),
     }
@@ -203,7 +203,7 @@ pub fn view(s: &App, p: &Pal, cx: &Cx<App>) -> Vec<El> {
         .child(text(t!("navigation.layout.title")).font(TITLE_FONT).color(p.text))
         .child(text(t!("navigation.layout.description")).font(BODY).color(p.muted));
 
-    let content = opencode_ui::scroller::scroller("nle-scroll").hidden(
+    let content = ninecode_ui::scroller::scroller("nle-scroll").hidden(
         col().w_full().grow(1.0).shrink().min_h(0.0),
         col().w_full().px(20.0).pb(16.0).gap(16.0).child(preview).child(lanes),
     );

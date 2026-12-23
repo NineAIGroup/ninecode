@@ -2,7 +2,7 @@
 //!
 //! Lifecycle invariants:
 //! - Never runs on app launch and never spawns the CEF browser engine.
-//! - Claims migration atomically in `opencode.sqlite` (`plugin.browser/rune.electronCookiesMigrated`)
+//! - Claims migration atomically in `ninecode.sqlite` (`plugin.browser/rune.electronCookiesMigrated`)
 //!   with stale-crash recovery so sibling windows opening simultaneously can never race.
 //! - Runs lazily once the CEF browser engine first reaches `Ready` with cookie support AND Rune's
 //!   live CEF profile confirms `0` non-probe cookies (engine errors defer cleanly without assuming
@@ -70,7 +70,7 @@ fn classify_marker(raw: Option<&str>, now_ms: i64, current_pid: u32) -> MarkerSt
     let pid = val.get("pid").and_then(|v| v.as_u64()).and_then(|v| u32::try_from(v).ok());
     let at = val.get("at").and_then(|v| v.as_i64()).unwrap_or(0);
     if pid == Some(current_pid) { return MarkerStatus::InProgressOther; }
-    if opencode_storage::holds_profile() == Some(true) || now_ms.saturating_sub(at) >= CLAIM_STALE_MS {
+    if ninecode_storage::holds_profile() == Some(true) || now_ms.saturating_sub(at) >= CLAIM_STALE_MS {
         MarkerStatus::Claimable
     } else {
         MarkerStatus::InProgressOther
@@ -142,7 +142,7 @@ pub(super) enum State {
     Sending(Box<SendingState>),
     /// Transiently deferred for this run (e.g. another window holds claim, engine error/lost).
     Deferred,
-    /// Permanently settled (terminal marker already existed or was persisted to `opencode.sqlite`).
+    /// Permanently settled (terminal marker already existed or was persisted to `ninecode.sqlite`).
     Settled,
 }
 
@@ -530,14 +530,14 @@ impl App {
             let event = match crate::storage::try_claim(MARKER_NAMESPACE, MARKER_KEY, claim.clone(), move |existing| {
                 classify_marker(existing, now_ms, current_pid) == MarkerStatus::Claimable
             }) {
-                opencode_storage::StateClaim::Claimed => Event::ClaimWon { claim },
-                opencode_storage::StateClaim::Rejected(existing) => {
+                ninecode_storage::StateClaim::Claimed => Event::ClaimWon { claim },
+                ninecode_storage::StateClaim::Rejected(existing) => {
                     match classify_marker(existing.as_deref(), now_ms, current_pid) {
                         MarkerStatus::Settled => Event::MarkerPresent,
                         MarkerStatus::InProgressOther | MarkerStatus::Claimable => Event::ClaimBusy,
                     }
                 }
-                opencode_storage::StateClaim::Unavailable => return false,
+                ninecode_storage::StateClaim::Unavailable => return false,
             };
             let effects = step(&mut self.workspace_panes.browser.cookies.migration, event);
             changed |= self.apply_migration_effects(effects, now);

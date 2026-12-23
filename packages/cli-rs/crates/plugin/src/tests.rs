@@ -1,8 +1,8 @@
 use std::cell::Cell;
 use std::rc::Rc;
 
-use opencode_tui_ui::keymap::{Keybinds, Options};
-use opencode_tui_ui::theme::{Catalog, ThemeMode};
+use ninecode_tui_ui::keymap::{Keybinds, Options};
+use ninecode_tui_ui::theme::{Catalog, ThemeMode};
 use opentui::testing::TestApp;
 
 use super::slot::{self, Placement};
@@ -21,7 +21,7 @@ impl Host for TestHost {
     }
 
     fn theme(&self) -> Theme {
-        Catalog::default().load("opencode", ThemeMode::Dark).unwrap().theme
+        Catalog::default().load("ninecode", ThemeMode::Dark).unwrap().theme
     }
 
     fn keymap(&self) -> &DialogKeymap {
@@ -76,12 +76,12 @@ fn claiming(id: &str, placements: Vec<Placement>) -> Definition {
 #[test]
 fn selectors_match_as_in_ts() {
     let cases = [
-        ("*", "opencode.stats", true),
-        ("opencode.stats", "opencode.stats", true),
-        ("opencode.sidebar.*", "opencode.sidebar.todo", true),
-        ("opencode.sidebar.*", "opencode.stats", false),
-        ("opencode.side*", "opencode.sidebar.todo", false),
-        ("opencode.stat", "opencode.stats", false),
+        ("*", "ninecode.stats", true),
+        ("ninecode.stats", "ninecode.stats", true),
+        ("ninecode.sidebar.*", "ninecode.sidebar.todo", true),
+        ("ninecode.sidebar.*", "ninecode.stats", false),
+        ("ninecode.side*", "ninecode.sidebar.todo", false),
+        ("ninecode.stat", "ninecode.stats", false),
     ];
     for (selector, id, expected) in cases {
         assert_eq!(matches(selector, id), expected, "{selector} {id}");

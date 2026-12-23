@@ -5,9 +5,9 @@ mod keys;
 mod models;
 mod selection;
 
-use opencode_kit::model::{ModelRef, capitalize, effort_label};
-use opencode_ui::palette::Pal;
-use opencode_ui::popover::{self as pop, cycle};
+use ninecode_kit::model::{ModelRef, capitalize, effort_label};
+use ninecode_ui::palette::Pal;
+use ninecode_ui::popover::{self as pop, cycle};
 use rune::{El, KeyEvent, Side, TextEdit, Tx};
 
 use super::hover::ModelHover;
@@ -21,17 +21,17 @@ pub(super) use models::{cmp_provider_rank, provider_rank};
 pub trait PickerHost: ComposerHost {
     /// The host's localized budget label and whether the model has reached its cap.
     fn model_budget(&self, _key: &str) -> Option<(String, bool)> { None }
-    /// Remaining budget in US dollars for `key` (`provider:id`), for the composer model trigger badge (`opencode#66845`).
+    /// Remaining budget in US dollars for `key` (`provider:id`), for the composer model trigger badge (`ninecode#66845`).
     fn model_budget_left(&self, _key: &str) -> Option<f64> { None }
-    /// OpenCode workspace header data (active sign-in accounts, Go badge, Go usage meter) for the
-    /// model picker (`opencode#66848`, `opencode#66849`).
+    /// NineCode workspace header data (active sign-in accounts, Go badge, Go usage meter) for the
+    /// model picker (`ninecode#66848`, `ninecode#66849`).
     fn picker_workspace_header(&self) -> Option<super::WorkspaceHeaderInfo> { None }
-    /// Switches the active OpenCode account from the model picker's account menu (`opencode#66848`).
+    /// Switches the active NineCode account from the model picker's account menu (`ninecode#66848`).
     fn picker_activate_account(&mut self, _account_id: &str, _label: &str, _tx: &mut Tx) {}
-    /// Opens Connect for OpenCode from the model picker (`accounts == false`: Add account;
-    /// `accounts == true`: Manage accounts, `opencode#66848`).
-    fn picker_connect_opencode(&mut self, _accounts: bool, _tx: &mut Tx) {}
-    /// Opens the Usage dialog from the Go usage meter popover (`opencode#66849`).
+    /// Opens Connect for NineCode from the model picker (`accounts == false`: Add account;
+    /// `accounts == true`: Manage accounts, `ninecode#66848`).
+    fn picker_connect_ninecode(&mut self, _accounts: bool, _tx: &mut Tx) {}
+    /// Opens the Usage dialog from the Go usage meter popover (`ninecode#66849`).
     fn picker_view_usage(&mut self, _tx: &mut Tx) {}
     /// Current wall-clock timestamp in Unix milliseconds (for formatting Go usage reset countdowns).
     fn picker_now_ms(&self) -> i64 { super::wall_ms() }
@@ -67,10 +67,10 @@ pub trait PickerHost: ComposerHost {
     }
     /// Whether `kind` opens as a bottom-sheet drawer instead of a desktop dialog or popover.
     /// Narrow viewports use drawers for all composer pickers (except projects); touch composers
-    /// also open the agent picker in a drawer on wider viewports (`opencode#62332`).
+    /// also open the agent picker in a drawer on wider viewports (`ninecode#62332`).
     fn picker_uses_drawer(&self, kind: Kind) -> bool {
         kind != Kind::Project
-            && (opencode_ui::style::narrow() || (kind == Kind::Agent && self.composer_docked_actions()))
+            && (ninecode_ui::style::narrow() || (kind == Kind::Agent && self.composer_docked_actions()))
     }
     /// A key the model search field doesn't use, for the host's own shortcuts.
     fn picker_search_key(&mut self, _ev: &KeyEvent, _tx: &mut Tx) -> bool { false }
@@ -91,10 +91,10 @@ pub trait PickerHost: ComposerHost {
     /// Opens the unpaid free-model dialog (`DialogSelectModelUnpaid`, `#64927`) when no paid
     /// provider is connected; returns `true` when the host handled the open.
     fn picker_open_unpaid(&mut self, _tx: &mut Tx) -> bool { false }
-    /// Whether the model preset menu stands in for the model dialog (`opencode#69456`).
+    /// Whether the model preset menu stands in for the model dialog (`ninecode#69456`).
     fn picker_model_presets(&self) -> bool { false }
     /// Whether the open model overlay renders the preset popover rather than `DialogSelectModel`:
-    /// provider-filtered opens (`opencode#69823`) always use the full searchable dialog.
+    /// provider-filtered opens (`ninecode#69823`) always use the full searchable dialog.
     fn picker_uses_presets(&self) -> bool {
         self.picker_model_presets() && self.pickers().provider_filter.is_none()
     }
@@ -148,7 +148,7 @@ pub trait PickerHost: ComposerHost {
         let mut pick = self.pickers().resolve_selection(pick);
         // Only the Model favorites composer turns an implicit effort into a concrete choice.
         // The classic picker (including provider-filtered opens) keeps its Default entry.
-        if opencode_kit::model::is_default_effort(&pick.model.variant)
+        if ninecode_kit::model::is_default_effort(&pick.model.variant)
             && self.picker_uses_presets()
             && let Some(level) = self.pickers().catalog.models.find_key(&pick.model.key()).and_then(|m| m.starting_effort())
         {
@@ -217,7 +217,7 @@ pub trait PickerHost: ComposerHost {
                     return PickerItems::from_vec(levels.map(|v| Item::new(v.to_owned(), effort_label(v))).collect());
                 }
                 PickerItems::from_vec(
-                    std::iter::once(Item::new("default", opencode_i18n::t!("common.default")))
+                    std::iter::once(Item::new("default", ninecode_i18n::t!("common.default")))
                         .chain(variants.into_iter().flat_map(|m| &m.variants).map(|v| Item::new(v.clone(), effort_label(v))))
                         .collect(),
                 )
@@ -226,7 +226,7 @@ pub trait PickerHost: ComposerHost {
                 super::presets::ordered_speeds(&pk.speeds_for(&selection.model.key()))
                     .into_iter()
                     .map(|sp| match sp {
-                        None => Item::new("standard", opencode_i18n::t!("composer.speed.standard")),
+                        None => Item::new("standard", ninecode_i18n::t!("composer.speed.standard")),
                         Some(id) => Item::new(id.clone(), id),
                     })
                     .collect(),
@@ -273,7 +273,7 @@ pub trait PickerHost: ComposerHost {
         // The row moves between groups; the highlight goes with it, and typing still searches.
         // From the keys the list follows the row to its new place; a press in the flyout
         // leaves the list where it is, as a row the pointer lit is not scrolled to when the
-        // list reorders (official `search-list.tsx` `setActive(key, "pointer")`, opencode#65649).
+        // list reorders (official `search-list.tsx` `setActive(key, "pointer")`, ninecode#65649).
         if by_pointer { pk.point(key.to_owned()) } else { pk.activate(key.to_owned()) }
         let focused = pk.open() == Some(Kind::Model);
         pk.search.focused = focused;
@@ -391,7 +391,7 @@ pub trait PickerHost: ComposerHost {
     fn open_picker(&mut self, kind: Kind) { self.open_picker_with(kind, menu::Gesture::Keyboard(menu::EntryFocus::First), &mut Tx::default()); }
 
     /// Opens `DialogSelectModel` filtered to `provider` (`DialogSelectModel provider="..."`,
-    /// `opencode#69823`), bypassing the unpaid free-model dialog and preset popover.
+    /// `ninecode#69823`), bypassing the unpaid free-model dialog and preset popover.
     fn open_model_picker_for_provider(&mut self, provider: &str, tx: &mut Tx) {
         self.picker_prepare_prefs();
         let pk = self.pickers_mut();

@@ -8,11 +8,11 @@ use std::collections::{HashMap, HashSet};
 use std::fmt;
 use std::sync::Arc;
 
-use opencode_kit::json::lenient::{
+use ninecode_kit::json::lenient::{
     Atom, KeyStr, StrictIgnored, lenient_arms, map_visitor, seq_visitor, strict_drain_map,
     strict_drain_seq,
 };
-use opencode_kit::model::{Model, ModelGroupName, ModelInputs, ModelPromotion, ModelRef, ModelSpeed};
+use ninecode_kit::model::{Model, ModelGroupName, ModelInputs, ModelPromotion, ModelRef, ModelSpeed};
 use serde::de::{self, Deserializer, MapAccess, SeqAccess, Visitor};
 use serde_json::Value;
 
@@ -552,7 +552,7 @@ impl<'de> de::DeserializeSeed<'de> for WireModelSeed {
 struct ListedAux { released: Option<f64>, family: Option<Arc<str>>, speed_base_id: Option<(String, String)> }
 
 /// Desktop's default model list (`models.tsx:128-140` `visible`): each provider's newest model
-/// per `(family, free, speed_tier)` released in the last six months, OpenCode's free models, and
+/// per `(family, free, speed_tier)` released in the last six months, NineCode's free models, and
 /// models with no release date (`time.released == 0`, `global-sync/utils.ts:122`). Speed variants
 /// folded onto an existing base via `experimental.speed` are skipped so they never evict their
 /// base model. Manage models controls explicit visibility; an explicit picker search also
@@ -635,7 +635,7 @@ impl<'de> Visitor<'de> for ModelsVisitor<'_> {
                         let model = Model::new(provider, id, group, name)
                             .with_variants(variants)
                             .with_default_variant(entry.default_variant.as_deref())
-                            .with_free(provider == "opencode" && entry.cost.array_input_free)
+                            .with_free(provider == "ninecode" && entry.cost.array_input_free)
                             .with_latest(latest)
                             .with_released(entry.released.map_or(0, |r| r as i64))
                             .with_inputs(entry.capabilities.inputs)

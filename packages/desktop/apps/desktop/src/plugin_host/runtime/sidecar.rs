@@ -7,7 +7,7 @@
 //!   `servers::runtime::is_local_sidecar(&ServerKey::sidecar())`, `app.live()`,
 //!   `!flag("--no-plugins")`, and a valid absolute user home directory is available so an adopted
 //!   `service.json` daemon started inside an untrusted repo never leaks project
-//!   `.opencode/opencode.json` plugins into global GUI discovery.
+//!   `.ninecode/ninecode.json` plugins into global GUI discovery.
 //! - Per-window package adoption waits until higher-priority folder scans (`Dev`, `Override`,
 //!   `Bundled`, `User`) and deferred boot entries have finished so a package plugin never races
 //!   ahead of a higher-priority owner.
@@ -22,7 +22,7 @@ mod reconcile;
 
 #[cfg(target_arch = "wasm32")]
 mod imp {
-    use opencode_kit::servers::ServerKey;
+    use ninecode_kit::servers::ServerKey;
     use rune::Tx;
 
     use crate::App;
@@ -30,8 +30,8 @@ mod imp {
     #[derive(Default)]
     pub(crate) struct WindowSidecarSync;
 
-    pub(crate) static SIDECAR_GUI_SYNC: opencode_kernel::Slot<WindowSidecarSync> =
-        opencode_kernel::Slot::new();
+    pub(crate) static SIDECAR_GUI_SYNC: ninecode_kernel::Slot<WindowSidecarSync> =
+        ninecode_kernel::Slot::new();
 
     #[inline]
     pub(crate) fn has_pending_work(_app: &App) -> bool {
@@ -64,9 +64,9 @@ mod imp {
     use std::sync::{Arc, OnceLock};
     use std::time::Duration;
 
-    use opencode_kit::servers::ServerKey;
-    use opencode_plugin_runtime::hot::DirResyncWatcher;
-    use opencode_plugin_runtime::sidecar_gui::{
+    use ninecode_kit::servers::ServerKey;
+    use ninecode_plugin_runtime::hot::DirResyncWatcher;
+    use ninecode_plugin_runtime::sidecar_gui::{
         PackageReloadRequest, SidecarGuiEffect, SidecarGuiEvent, SidecarGuiMachine,
         SidecarGuiState, UnavailableReason,
     };
@@ -84,7 +84,7 @@ mod imp {
     use crate::App;
     use crate::plugin_host::{Life, Tier, Trust, console};
 
-    /// Per-window reconciliation watermark stored in `opencode_kernel::StateSlots` (zero fields
+    /// Per-window reconciliation watermark stored in `ninecode_kernel::StateSlots` (zero fields
     /// added to `struct App`).
     #[derive(Default)]
     pub(crate) struct WindowSidecarSync {
@@ -93,8 +93,8 @@ mod imp {
     }
 
     /// Registered in `PluginHostFeature::register`.
-    pub(crate) static SIDECAR_GUI_SYNC: opencode_kernel::Slot<WindowSidecarSync> =
-        opencode_kernel::Slot::new();
+    pub(crate) static SIDECAR_GUI_SYNC: ninecode_kernel::Slot<WindowSidecarSync> =
+        ninecode_kernel::Slot::new();
 
     struct ActivePackage {
         snapshot: PackageSnapshot,
@@ -139,7 +139,7 @@ mod imp {
 
     enum SidecarTarget {
         Eligible {
-            server: opencode_kit::client::Server,
+            server: ninecode_kit::client::Server,
             home_dir: String,
             stamp: u64,
         },
@@ -373,11 +373,11 @@ mod imp {
         if first {
             let msg = format!(
                 "{} (server: {})",
-                opencode_i18n::t!("rune.plugins.refused.remoteUnsupported"),
+                ninecode_i18n::t!("rune.plugins.refused.remoteUnsupported"),
                 server.as_str()
             );
             eprintln!("plugins: {msg}");
-            console::push("opencode", LogLevel::Warn, &msg);
+            console::push("ninecode", LogLevel::Warn, &msg);
         }
     }
 

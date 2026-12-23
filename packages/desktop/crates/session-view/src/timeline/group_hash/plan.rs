@@ -6,7 +6,7 @@ use std::hash::{DefaultHasher, Hash, Hasher};
 use std::num::NonZeroU64;
 use std::rc::Rc;
 
-use opencode_kit::model::{Message, Transcript};
+use ninecode_kit::model::{Message, Transcript};
 
 use super::{CACHE, SessionLru, extra_after_for, ids_disclosure_stamp, steps_from_locs, with_entry};
 use crate::TimelineHost;
@@ -309,8 +309,8 @@ pub(crate) fn resolve<'a, S: TimelineHost>(
     let edits = scripts && detail.placement(crate::detail::Category::Edit) != crate::detail::Placement::Hidden;
     let version = s.transcript_version(session);
     let mut h = DefaultHasher::new();
-    (key, start, live, after, detail, opencode_i18n::locale().id(),
-        opencode_ui::readability::stamp(), rune::text::font_epoch(), s.wrap_code_blocks(), s.session_directory(session)).hash(&mut h);
+    (key, start, live, after, detail, ninecode_i18n::locale().id(),
+        ninecode_ui::readability::stamp(), rune::text::font_epoch(), s.wrap_code_blocks(), s.session_directory(session)).hash(&mut h);
     let id = h.finish();
     let mut prefix = None;
     if let Some(version) = version {

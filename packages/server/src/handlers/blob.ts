@@ -1,13 +1,13 @@
-import { BlobStore } from "@opencode/core/blob-store"
-import { Session } from "@opencode/core/session"
+import { BlobStore } from "@ninecode/core/blob-store"
+import { Session } from "@ninecode/core/session"
 import {
   BlobNotFoundError,
   ConflictError,
   InvalidCursorError,
   InvalidRequestError,
   ServiceUnavailableError,
-} from "@opencode/protocol/errors"
-import type { CreateQuery, ListQuery, UpdatePayload } from "@opencode/protocol/groups/blob"
+} from "@ninecode/protocol/errors"
+import type { CreateQuery, ListQuery, UpdatePayload } from "@ninecode/protocol/groups/blob"
 import { Effect } from "effect"
 import { type HttpServerRequest, HttpServerResponse } from "effect/http"
 import { ContentHeaders } from "../content-headers"

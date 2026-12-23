@@ -1,5 +1,5 @@
-import { AI } from "@opencode/ai"
-import { assemblyai, openai, xai } from "@opencode/ai/providers"
+import { AI } from "@ninecode/ai"
+import { assemblyai, openai, xai } from "@ninecode/ai/providers"
 
 // Each media namespace has a `request` that normalizes input into the request its calls take, without sending it.
 export async function main(fetch?: typeof globalThis.fetch) {

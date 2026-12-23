@@ -1,6 +1,6 @@
-//! Prototypes/Timeline (real): realistic full-width OpenCode timeline simulator & transition showcase.
+//! Prototypes/Timeline (real): realistic full-width NineCode timeline simulator & transition showcase.
 //!
-//! Plays real multi-block agent turns through the shipping OpenCode timeline, scroll view,
+//! Plays real multi-block agent turns through the shipping NineCode timeline, scroll view,
 //! Markdown renderer, C^2 `GrowTrack`, smooth horizontal streaming table resize, and still-frame
 //! `Working -> Copy` handoff choreography.
 

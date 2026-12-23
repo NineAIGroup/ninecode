@@ -1,13 +1,13 @@
-//! Resolves, stages, and cleans up the opencode CLI executable used to run
-//! opencode serve --service (packages/desktop/src/main/service/desktop-cli.ts,
+//! Resolves, stages, and cleans up the ninecode CLI executable used to run
+//! ninecode serve --service (packages/desktop/src/main/service/desktop-cli.ts,
 //! desktop-cli-state.ts, cli-version.ts, cli-stages.ts).
 //!
-//! When a bundled opencode-cli is shipped alongside the app, it is resolved, version-checked,
+//! When a bundled ninecode-cli is shipped alongside the app, it is resolved, version-checked,
 //! and atomically staged into <data>/cli/<version>-<arch>-<fingerprint>/ so same-version rebuilds
 //! with different binaries never reuse a stale stage.
-//! Until release packaging bundles opencode-cli, resolution falls back cleanly to the user's
-//! installed opencode binary (on PATH / login-shell PATH, ~/.opencode/bin,
-//! ~/.bun/bin, ~/.local/bin) or official OpenCode Desktop's staged/bundled CLI.
+//! Until release packaging bundles ninecode-cli, resolution falls back cleanly to the user's
+//! installed ninecode binary (on PATH / login-shell PATH, ~/.ninecode/bin,
+//! ~/.bun/bin, ~/.local/bin) or official NineCode Desktop's staged/bundled CLI.
 
 #![forbid(unsafe_code)]
 
@@ -19,13 +19,13 @@ use std::process::{Command, Stdio};
 use std::sync::{Mutex, OnceLock, mpsc};
 use std::time::{Duration, UNIX_EPOCH};
 
-use opencode_servers::sidecar::ConnectMode;
+use ninecode_servers::sidecar::ConnectMode;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
-/// Canonical internal error returned when no OpenCode CLI executable can be resolved.
+/// Canonical internal error returned when no NineCode CLI executable can be resolved.
 pub(super) const ERR_CLI_NOT_FOUND: &str =
-    "OpenCode CLI executable not found. Install OpenCode or run opencode serve --service.";
+    "NineCode CLI executable not found. Install NineCode or run ninecode serve --service.";
 
 /// The first --version after an update can take several seconds while antivirus scans it
 /// (desktop-cli.ts:17).
@@ -43,7 +43,7 @@ pub(super) struct ResolvedCli {
     /// Set only when we staged a bundled binary into <data>/cli/<stage>/, so clean_stages
     /// never touches external/official-Desktop directories.
     pub(super) staged_binary: Option<PathBuf>,
-    /// True when resolved from a bundled binary or OPENCODE_DESKTOP_CLI_DEV.
+    /// True when resolved from a bundled binary or NINECODE_DESKTOP_CLI_DEV.
     pub(super) bundled: bool,
 }
 
@@ -112,14 +112,14 @@ pub(super) fn resolve_fast(env: &BTreeMap<String, String>, isolated: bool) -> Op
         return Some(cli.command.clone());
     }
     if !packaged()
-        && let Some(dev_dir) = env.get("OPENCODE_DESKTOP_CLI_DEV").map(String::as_str).filter(|s| !s.is_empty())
+        && let Some(dev_dir) = env.get("NINECODE_DESKTOP_CLI_DEV").map(String::as_str).filter(|s| !s.is_empty())
     {
         return Some(vec![
             "bun".into(),
             "run".into(),
             "--cwd".into(),
             dev_dir.into(),
-            "--define=OPENCODE_VERSION=process.env.OPENCODE_VERSION".into(),
+            "--define=NINECODE_VERSION=process.env.NINECODE_VERSION".into(),
             "src/index.ts".into(),
         ]);
     }
@@ -130,7 +130,7 @@ pub(super) fn resolve_fast(env: &BTreeMap<String, String>, isolated: bool) -> Op
 }
 
 /// Fast non-spawning CLI version lookup for `Server.Version()`: returns the cached resolved
-/// CLI version when already resolved, else caches a single read of `opencode-cli.version`
+/// CLI version when already resolved, else caches a single read of `ninecode-cli.version`
 /// beside a bundled CLI (including on the `beta` channel) without running `--version`.
 pub(super) fn resolve_version_fast(isolated: bool) -> Option<String> {
     if let Some(lock) = CLI_STATE.get()
@@ -148,7 +148,7 @@ pub(super) fn resolve_version_fast(isolated: bool) -> Option<String> {
         .clone()
 }
 
-/// Synchronous read of opencode-cli.version beside a bundled CLI for the fast initial probe
+/// Synchronous read of ninecode-cli.version beside a bundled CLI for the fast initial probe
 /// (packages/desktop/src/main/service/sidecar-probe.ts:18-36). Returns None when no bundled
 /// CLI is present or when running on the beta channel.
 pub(super) fn bundled_probe_version() -> Option<String> {
@@ -160,7 +160,7 @@ pub(super) fn bundled_probe_version() -> Option<String> {
 }
 
 fn build_channel() -> &'static str {
-    option_env!("OPENCODE_RUNE_BUILD_CHANNEL").unwrap_or("dev")
+    option_env!("NINECODE_RUNE_BUILD_CHANNEL").unwrap_or("dev")
 }
 
 fn packaged() -> bool {
@@ -168,15 +168,15 @@ fn packaged() -> bool {
 }
 
 fn executable_name() -> &'static str {
-    if cfg!(windows) { "opencode-cli.exe" } else { "opencode-cli" }
+    if cfg!(windows) { "ninecode-cli.exe" } else { "ninecode-cli" }
 }
 
 fn dev_executable_name() -> &'static str {
-    if cfg!(windows) { "opencode-cli-dev.exe" } else { "opencode-cli-dev" }
+    if cfg!(windows) { "ninecode-cli-dev.exe" } else { "ninecode-cli-dev" }
 }
 
 fn cli_binary_name() -> &'static str {
-    if cfg!(windows) { "opencode.exe" } else { "opencode" }
+    if cfg!(windows) { "ninecode.exe" } else { "ninecode" }
 }
 
 fn current_arch() -> &'static str {
@@ -294,7 +294,7 @@ pub(super) fn spawn_clean_stages(
     let Some(staged) = resolved.staged_binary.clone() else { return };
     let running_version = running_version.map(str::to_owned);
     let _ = std::thread::Builder::new()
-        .name("opencode-cli-clean".into())
+        .name("ninecode-cli-clean".into())
         .spawn(move || clean_stages(&staged, running_version.as_deref(), pid, adopted_existing));
 }
 
@@ -330,10 +330,10 @@ pub(super) fn clean_stages(staged_binary: &Path, running_version: Option<&str>, 
 fn resolve_uncached(env: &BTreeMap<String, String>, isolated: bool) -> Result<ResolvedCli, String> {
     // 1. Development CLI override (desktop-cli.ts:55-68).
     if !packaged()
-        && let Some(dev_dir) = env.get("OPENCODE_DESKTOP_CLI_DEV").map(String::as_str).filter(|s| !s.is_empty())
+        && let Some(dev_dir) = env.get("NINECODE_DESKTOP_CLI_DEV").map(String::as_str).filter(|s| !s.is_empty())
     {
         let version = env
-            .get("OPENCODE_VERSION")
+            .get("NINECODE_VERSION")
             .cloned()
             .filter(|s| !s.is_empty())
             .unwrap_or_else(|| "local".into());
@@ -344,7 +344,7 @@ fn resolve_uncached(env: &BTreeMap<String, String>, isolated: bool) -> Result<Re
                 "run".into(),
                 "--cwd".into(),
                 dev_dir.into(),
-                "--define=OPENCODE_VERSION=process.env.OPENCODE_VERSION".into(),
+                "--define=NINECODE_VERSION=process.env.NINECODE_VERSION".into(),
                 "src/index.ts".into(),
             ],
             staged_binary: None,
@@ -352,7 +352,7 @@ fn resolve_uncached(env: &BTreeMap<String, String>, isolated: bool) -> Result<Re
         });
     }
 
-    // 2. Bundled opencode-cli shipped alongside this app (desktop-cli.ts:74-86).
+    // 2. Bundled ninecode-cli shipped alongside this app (desktop-cli.ts:74-86).
     if let Some(bundled) = find_bundled_cli(isolated) {
         let version = bundled_version(&bundled)?;
         let (binary, staged) = if packaged() || isolated {
@@ -361,7 +361,7 @@ fn resolve_uncached(env: &BTreeMap<String, String>, isolated: bool) -> Result<Re
                 #[cfg(target_os = "linux")]
                 Err(err) if std::env::var_os("APPDIR").is_none() => {
                     eprintln!(
-                        "opencode-rune: failed to stage bundled CLI ({err}); falling back to {}",
+                        "ninecode-rune: failed to stage bundled CLI ({err}); falling back to {}",
                         bundled.display()
                     );
                     (bundled, None)
@@ -379,7 +379,7 @@ fn resolve_uncached(env: &BTreeMap<String, String>, isolated: bool) -> Result<Re
         });
     }
 
-    // 3. System-installed opencode CLI or official OpenCode Desktop's CLI.
+    // 3. System-installed ninecode CLI or official NineCode Desktop's CLI.
     if let Some(command) = find_system_or_official_cli(env) {
         return Ok(ResolvedCli { version: None, command, staged_binary: None, bundled: false });
     }
@@ -403,17 +403,17 @@ fn find_bundled_cli(isolated: bool) -> Option<PathBuf> {
             candidates.push(prefix.join("share").join(stem).join(name));
         }
         if build_channel() == "stable" {
-            candidates.push(prefix.join("share").join("opencode").join(name));
+            candidates.push(prefix.join("share").join("ninecode").join(name));
         } else {
-            candidates.push(prefix.join("share").join("opencode-dev").join(name));
+            candidates.push(prefix.join("share").join("ninecode-dev").join(name));
         }
-        candidates.push(prefix.join("share").join("opencode-rune").join(name));
+        candidates.push(prefix.join("share").join("ninecode-rune").join(name));
     }
     candidates.into_iter().find(|p| p.is_file())
 }
 
 fn read_bundled_version_file(bundled: &Path) -> Option<String> {
-    let text = std::fs::read_to_string(bundled.parent()?.join("opencode-cli.version")).ok()?;
+    let text = std::fs::read_to_string(bundled.parent()?.join("ninecode-cli.version")).ok()?;
     let trimmed = text.trim();
     (!trimmed.is_empty()).then(|| trimmed.to_owned())
 }
@@ -439,7 +439,7 @@ fn run_version(binary: &Path) -> Result<String, String> {
     let mut stdout = child.stdout.take();
     let (tx, rx) = mpsc::channel();
     std::thread::Builder::new()
-        .name("opencode-cli-ver".into())
+        .name("ninecode-cli-ver".into())
         .spawn(move || {
             let mut buf = Vec::new();
             if let Some(ref mut out) = stdout {
@@ -581,7 +581,7 @@ fn same_file_meta(a: &fs::Metadata, b: &fs::Metadata) -> bool {
 }
 
 /// installCli (packages/desktop/src/main/service/desktop-cli.ts:132-155): atomically stages
-/// the bundled CLI to `<data>/cli/<version>-<arch>-<fingerprint>/opencode-cli[.exe]` via a
+/// the bundled CLI to `<data>/cli/<version>-<arch>-<fingerprint>/ninecode-cli[.exe]` via a
 /// single-pass copy+hash over one open handle (so concurrent replacements cannot mismatch the
 /// fingerprint), with a metadata + 192 KiB sample cache in `stage-cache.json` for large binaries.
 fn stage_cli(source: &Path, version: &str) -> Result<PathBuf, String> {
@@ -634,8 +634,8 @@ fn stage_cli(source: &Path, version: &str) -> Result<PathBuf, String> {
     Ok(destination)
 }
 
-/// Looks up the user's installed opencode CLI (resolved PATH, standard install dirs, then
-/// official OpenCode Desktop's staged/bundled CLI).
+/// Looks up the user's installed ninecode CLI (resolved PATH, standard install dirs, then
+/// official NineCode Desktop's staged/bundled CLI).
 fn find_system_or_official_cli(env: &BTreeMap<String, String>) -> Option<Vec<String>> {
     let current_exe = std::env::current_exe().ok().and_then(|p| std::fs::canonicalize(p).ok());
     let current_exe = current_exe.as_deref();
@@ -650,36 +650,36 @@ fn find_system_or_official_cli(env: &BTreeMap<String, String>) -> Option<Vec<Str
     let bin_name = cli_binary_name();
     let mut candidates = Vec::new();
     if let Some(home) = rune::dirs::home_from(|k| std::env::var_os(k)) {
-        candidates.push(home.join(".opencode").join("bin").join(bin_name));
+        candidates.push(home.join(".ninecode").join("bin").join(bin_name));
         candidates.push(home.join(".bun").join("bin").join(bin_name));
         candidates.push(home.join(".local").join("bin").join(bin_name));
     }
     #[cfg(target_os = "macos")]
     {
-        candidates.push(PathBuf::from("/opt/homebrew/bin/opencode"));
-        candidates.push(PathBuf::from("/usr/local/bin/opencode"));
+        candidates.push(PathBuf::from("/opt/homebrew/bin/ninecode"));
+        candidates.push(PathBuf::from("/usr/local/bin/ninecode"));
     }
     #[cfg(target_os = "linux")]
     {
-        candidates.push(PathBuf::from("/usr/local/bin/opencode"));
-        candidates.push(PathBuf::from("/usr/bin/opencode"));
+        candidates.push(PathBuf::from("/usr/local/bin/ninecode"));
+        candidates.push(PathBuf::from("/usr/bin/ninecode"));
     }
     if let Some(found) = candidates.into_iter().find(|p| p.is_file() && !is_desktop_self_or_packaged_gui(p, current_exe)) {
         return Some(command_for_path(&found));
     }
 
-    // 3. Official OpenCode Desktop's staged CLI (<official_userData>/cli/<newest>/opencode-cli).
+    // 3. Official NineCode Desktop's staged CLI (<official_userData>/cli/<newest>/ninecode-cli).
     if let Some(staged) = find_official_staged_cli() {
         return Some(command_for_path(&staged));
     }
 
-    // 4. Official OpenCode Desktop's bundled app resources.
+    // 4. Official NineCode Desktop's bundled app resources.
     find_official_app_cli().map(|p| command_for_path(&p))
 }
 
-/// The desktop app's own executable, or the packaged desktop's `<prefix>/bin/opencode` (the Linux
-/// stable package, which always ships `<prefix>/share/opencode/apparmor-profile`, and its bundled
-/// CLI `<prefix>/share/opencode/opencode-cli` unless built without one): neither is a
+/// The desktop app's own executable, or the packaged desktop's `<prefix>/bin/ninecode` (the Linux
+/// stable package, which always ships `<prefix>/share/ninecode/apparmor-profile`, and its bundled
+/// CLI `<prefix>/share/ninecode/ninecode-cli` unless built without one): neither is a
 /// standalone CLI to start as the server. `current_exe` is already canonical.
 fn is_desktop_self_or_packaged_gui(path: &Path, current_exe: Option<&Path>) -> bool {
     let canonical = std::fs::canonicalize(path).ok();
@@ -690,12 +690,12 @@ fn is_desktop_self_or_packaged_gui(path: &Path, current_exe: Option<&Path>) -> b
     }
     #[cfg(target_os = "linux")]
     for p in [Some(path), canonical.as_deref()].into_iter().flatten() {
-        if let Some(slug) = p.file_name().and_then(|n| n.to_str()).filter(|n| matches!(*n, "opencode" | "opencode-dev" | "opencode-dev-local"))
+        if let Some(slug) = p.file_name().and_then(|n| n.to_str()).filter(|n| matches!(*n, "ninecode" | "ninecode-dev" | "ninecode-dev-local"))
             && let Some(bin) = p.parent().filter(|b| b.file_name().is_some_and(|n| n == "bin"))
             && let Some(prefix) = bin.parent()
         {
             let share = prefix.join("share").join(slug);
-            if share.join("apparmor-profile").is_file() || share.join("opencode-cli").is_file() {
+            if share.join("apparmor-profile").is_file() || share.join("ninecode-cli").is_file() {
                 return true;
             }
         }
@@ -713,7 +713,7 @@ fn search_path(path_var: &str, current_exe: Option<&Path>) -> Option<Vec<String>
         }
         #[cfg(windows)]
         if fallback_cmd.is_none() {
-            for ext in ["opencode.cmd", "opencode.bat"] {
+            for ext in ["ninecode.cmd", "ninecode.bat"] {
                 let candidate = dir.join(ext);
                 if candidate.is_file() {
                     fallback_cmd = Some(candidate);
@@ -764,21 +764,21 @@ fn find_official_staged_cli() -> Option<PathBuf> {
 fn find_official_app_cli() -> Option<PathBuf> {
     let mut candidates: Vec<PathBuf> = Vec::new();
     #[cfg(target_os = "macos")]
-    for app in ["OpenCode.app", "OpenCode Beta.app", "OpenCode Dev.app"] {
-        candidates.push(PathBuf::from("/Applications").join(app).join("Contents/Resources/opencode-cli"));
+    for app in ["NineCode.app", "NineCode Beta.app", "NineCode Dev.app"] {
+        candidates.push(PathBuf::from("/Applications").join(app).join("Contents/Resources/ninecode-cli"));
         if let Some(home) = rune::dirs::home_from(|k| std::env::var_os(k)) {
-            candidates.push(home.join("Applications").join(app).join("Contents/Resources/opencode-cli"));
+            candidates.push(home.join("Applications").join(app).join("Contents/Resources/ninecode-cli"));
         }
     }
     #[cfg(windows)]
     if let Some(local) = std::env::var_os("LOCALAPPDATA").map(PathBuf::from) {
-        for app in ["OpenCode", "OpenCode Beta", "OpenCode Dev"] {
-            candidates.push(local.join("Programs").join(app).join("resources").join("opencode-cli.exe"));
+        for app in ["NineCode", "NineCode Beta", "NineCode Dev"] {
+            candidates.push(local.join("Programs").join(app).join("resources").join("ninecode-cli.exe"));
         }
     }
     #[cfg(target_os = "linux")]
-    for dir in ["/opt/OpenCode", "/opt/OpenCode Beta", "/opt/OpenCode Dev"] {
-        candidates.push(PathBuf::from(dir).join("resources").join("opencode-cli"));
+    for dir in ["/opt/NineCode", "/opt/NineCode Beta", "/opt/NineCode Dev"] {
+        candidates.push(PathBuf::from(dir).join("resources").join("ninecode-cli"));
     }
     candidates.into_iter().find(|p| p.is_file())
 }

@@ -11,10 +11,10 @@ use std::sync::Arc;
 use std::sync::atomic::AtomicBool;
 use std::sync::mpsc::Sender;
 
-use opencode_kit::async_task::spawn_async;
-use opencode_kit::client::Server;
-use opencode_kit::model::Attachment;
-use opencode_kit::servers::ServerKey;
+use ninecode_kit::async_task::spawn_async;
+use ninecode_kit::client::Server;
+use ninecode_kit::model::Attachment;
+use ninecode_kit::servers::ServerKey;
 use rune::Waker;
 use rune::machine::Attempt;
 use session_view::composer::attachments::audio;
@@ -124,7 +124,7 @@ fn normalized_mime(raw: &str) -> Option<String> {
 }
 
 /// Maps a raw MIME string (possibly with `;...` parameters or common aliases) to a canonical
-/// native-modality MIME type supported by OpenCode's inline attachment pipeline.
+/// native-modality MIME type supported by NineCode's inline attachment pipeline.
 fn canonical_native_mime(raw: &str) -> Option<&'static str> {
     let base = raw.split(';').next().unwrap_or_default().trim();
     if base.eq_ignore_ascii_case("image/png") {
@@ -418,7 +418,7 @@ fn spawn_handle_batch(
                                     });
                                     (fallback_mime, size, source)
                                 };
-                                let id = opencode_kit::client::message_id();
+                                let id = ninecode_kit::client::message_id();
                                 let tag = format!("upload:{id}");
                                 let stop = Arc::new(AtomicBool::new(false));
                                 guard.track_attempt(fallback_attempt);
@@ -488,8 +488,8 @@ fn spawn_handle_batch(
         }
         if had_non_upload {
             host.toast_fail(
-                opencode_i18n::t!("rune.attach.failed").into(),
-                opencode_ui::toast::plain(&err.to_string()),
+                ninecode_i18n::t!("rune.attach.failed").into(),
+                ninecode_ui::toast::plain(&err.to_string()),
             );
         }
     }

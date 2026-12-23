@@ -1,15 +1,15 @@
 import { expect } from "bun:test"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { Database } from "@opencode/core/database/database"
-import { Environment } from "@opencode/core/environment/index"
-import { KV } from "@opencode/core/kv"
-import { Identity } from "@opencode/core/machine/identity"
-import { Join } from "@opencode/core/machine/join"
-import { Machine } from "@opencode/core/machine/index"
-import { Machines } from "@opencode/core/machine/machines"
-import { Global } from "@opencode/util/global"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { MachineTable } from "@opencode/core/machine/sql"
+import { AppNodeBuilder } from "@ninecode/core/effect/app-node-builder"
+import { Database } from "@ninecode/core/database/database"
+import { Environment } from "@ninecode/core/environment/index"
+import { KV } from "@ninecode/core/kv"
+import { Identity } from "@ninecode/core/machine/identity"
+import { Join } from "@ninecode/core/machine/join"
+import { Machine } from "@ninecode/core/machine/index"
+import { Machines } from "@ninecode/core/machine/machines"
+import { Global } from "@ninecode/util/global"
+import { LayerNode } from "@ninecode/util/effect/layer-node"
+import { MachineTable } from "@ninecode/core/machine/sql"
 import { eq } from "drizzle-orm"
 import { randomBytes } from "node:crypto"
 import path from "node:path"
@@ -77,7 +77,7 @@ const buildLayers = (directory: string, replacements: LayerNode.Replacements) =>
   ])
 
 const tempLayers = (directory: string) =>
-  buildLayers(directory, [Database.node.replace(Database.configured({ path: path.join(directory, "opencode.db") }))])
+  buildLayers(directory, [Database.node.replace(Database.configured({ path: path.join(directory, "ninecode.db") }))])
 
 // Holds the first write of a `join` or the delete of a `remove` so a test can interleave another call while it waits.
 const holdBuilder = <T extends object>(
@@ -125,7 +125,7 @@ const gatedDatabase = (directory: string, gate: Deferred.Deferred<void>, entered
     }),
   ).pipe(
     Layer.provide(
-      Database.layer({ path: path.join(directory, "opencode.db") }).pipe(
+      Database.layer({ path: path.join(directory, "ninecode.db") }).pipe(
         Layer.provide(Layer.succeed(Global.Service, Global.make({ data: directory, state: directory }))),
       ),
     ),
@@ -676,7 +676,7 @@ it.effect("refuses an invite whose machine is paired while it loads the home key
     const gate = yield* Deferred.make<void>()
     const entered = yield* Deferred.make<void>()
     const layers = buildLayers(tmp.path, [
-      Database.node.replace(Database.configured({ path: path.join(tmp.path, "opencode.db") })),
+      Database.node.replace(Database.configured({ path: path.join(tmp.path, "ninecode.db") })),
       Identity.node.replace(gatedIdentity(new Uint8Array(32).fill(5), gate, entered)),
     ])
     yield* Effect.scoped(

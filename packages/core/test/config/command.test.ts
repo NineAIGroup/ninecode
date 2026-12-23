@@ -3,31 +3,31 @@ import path from "path"
 import { describe, expect } from "bun:test"
 import { DateTime, Deferred, Effect, Fiber, Layer, Option, PubSub, Schema, Stream } from "effect"
 import { advance, drain } from "../lib/clock"
-import { Directory, Document, Event, Info } from "@opencode/schema/config"
-import { Model } from "@opencode/schema/model"
-import { Session } from "@opencode/core/session"
-import { SessionExecution } from "@opencode/core/session/execution"
-import { Job } from "@opencode/core/job"
-import { SubagentJob } from "@opencode/core/session/subagent-job"
-import { Agent } from "@opencode/core/agent"
-import { SessionInbox } from "@opencode/schema/session-inbox"
-import { SessionMessage } from "@opencode/schema/session-message"
-import { Command } from "@opencode/core/command"
-import { Config } from "@opencode/core/config"
-import { ConfigCommandPlugin } from "@opencode/core/config/plugin/command"
-import { AppNodeBuilder } from "@opencode/core/effect/app-node-builder"
-import { LayerNode } from "@opencode/util/effect/layer-node"
-import { FSUtil } from "@opencode/util/fs-util"
-import { Bus } from "@opencode/core/bus"
-import { Credential } from "@opencode/core/credential"
-import { WellKnown } from "@opencode/core/wellknown"
-import { Global } from "@opencode/util/global"
-import { AppProcess } from "@opencode/util/process"
-import { Location } from "@opencode/core/location"
-import { Mcp } from "@opencode/core/mcp/index"
-import { AbsolutePath } from "@opencode/core/schema"
-import { ShellSelect } from "@opencode/core/shell/select"
-import { Watcher } from "@opencode/core/filesystem/watcher"
+import { Directory, Document, Event, Info } from "@ninecode/schema/config"
+import { Model } from "@ninecode/schema/model"
+import { Session } from "@ninecode/core/session"
+import { SessionExecution } from "@ninecode/core/session/execution"
+import { Job } from "@ninecode/core/job"
+import { SubagentJob } from "@ninecode/core/session/subagent-job"
+import { Agent } from "@ninecode/core/agent"
+import { SessionInbox } from "@ninecode/schema/session-inbox"
+import { SessionMessage } from "@ninecode/schema/session-message"
+import { Command } from "@ninecode/core/command"
+import { Config } from "@ninecode/core/config"
+import { ConfigCommandPlugin } from "@ninecode/core/config/plugin/command"
+import { AppNodeBuilder } from "@ninecode/core/effect/app-node-builder"
+import { LayerNode } from "@ninecode/util/effect/layer-node"
+import { FSUtil } from "@ninecode/util/fs-util"
+import { Bus } from "@ninecode/core/bus"
+import { Credential } from "@ninecode/core/credential"
+import { WellKnown } from "@ninecode/core/wellknown"
+import { Global } from "@ninecode/util/global"
+import { AppProcess } from "@ninecode/util/process"
+import { Location } from "@ninecode/core/location"
+import { Mcp } from "@ninecode/core/mcp/index"
+import { AbsolutePath } from "@ninecode/core/schema"
+import { ShellSelect } from "@ninecode/core/shell/select"
+import { Watcher } from "@ninecode/core/filesystem/watcher"
 import { emptyCredentialNode, emptyWellknownNode } from "../fixture/config-nodes"
 import { emptyConfigLayer, emptyMcpLayer, testLocationLayer } from "../fixture/mcp"
 import { location } from "../fixture/location"
@@ -412,7 +412,7 @@ Review files`,
           )
 
           yield* configTest.emitChange({ type: "create", path: path.join(tmp.path, "notes", "todo.md") })
-          yield* configTest.emitChange({ type: "update", path: path.join(tmp.path, "opencode.json") })
+          yield* configTest.emitChange({ type: "update", path: path.join(tmp.path, "ninecode.json") })
           yield* drain
           expect(reloads).toBe(0)
 
@@ -439,7 +439,7 @@ describeNative("ConfigCommandPlugin native watcher", () => {
     Effect.gen(function* () {
       const fs = yield* FSUtil.Service
       // Watcher events report real paths, so resolve the tempdir symlink up front.
-      const tmp = yield* fs.makeTempDirectoryScoped({ prefix: "opencode-core-test-" }).pipe(Effect.flatMap(fs.realPath))
+      const tmp = yield* fs.makeTempDirectoryScoped({ prefix: "ninecode-core-test-" }).pipe(Effect.flatMap(fs.realPath))
       const global = path.join(tmp, "global")
       yield* fs.makeDirectory(path.join(global, "commands"), { recursive: true })
       yield* fs.makeDirectory(path.join(tmp, "project"))

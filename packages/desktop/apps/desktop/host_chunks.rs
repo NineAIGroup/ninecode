@@ -1,5 +1,5 @@
 // Build-time `.psbc` precompilation of `wasm32`-reachable static host JS helper chunks in
-// `apps/desktop/src/plugin_host/` and `crates/opencode-plugin-runtime/src/`, included by
+// `apps/desktop/src/plugin_host/` and `crates/ninecode-plugin-runtime/src/`, included by
 // `apps/desktop/build.rs`.
 
 enum HostChunkSource {
@@ -21,13 +21,13 @@ const WASM_HOST_CHUNKS: &[HostChunkSpec] = &[
     HostChunkSpec {
         rel_path: "src/plugin_host/runtime/vm.rs",
         source: HostChunkSource::Inline,
-        name: "=opencode.fire",
+        name: "=ninecode.fire",
         out_file: "fire.psbc",
     },
     HostChunkSpec {
         rel_path: "src/plugin_host/bridge/server_sources.rs",
         source: HostChunkSource::Const("SOURCE_RUN_JS"),
-        name: "=opencode.server_source",
+        name: "=ninecode.server_source",
         out_file: "server_source.psbc",
     },
     HostChunkSpec {
@@ -57,13 +57,13 @@ const WASM_HOST_CHUNKS: &[HostChunkSpec] = &[
     HostChunkSpec {
         rel_path: "src/plugin_host/bridge/commands.rs",
         source: HostChunkSource::Const("COMMAND_JS"),
-        name: "=opencode.command",
+        name: "=ninecode.command",
         out_file: "command.psbc",
     },
     HostChunkSpec {
         rel_path: "src/plugin_host/bridge/commands.rs",
         source: HostChunkSource::Const("TOOL_JS"),
-        name: "=opencode.tool",
+        name: "=ninecode.tool",
         out_file: "tool.psbc",
     },
     HostChunkSpec {
@@ -84,34 +84,34 @@ const WASM_HOST_CHUNKS: &[HostChunkSpec] = &[
         name: "=Audio.StartCaptureAsync",
         out_file: "audio_start_capture.psbc",
     },
-    // Static host JS helper chunks evaluated on `wasm32` inside `crates/opencode-plugin-runtime/src/`.
+    // Static host JS helper chunks evaluated on `wasm32` inside `crates/ninecode-plugin-runtime/src/`.
     // (`askpass.rs` is native-only and omitted from `wasm32`.)
     HostChunkSpec {
-        rel_path: "../../crates/opencode-plugin-runtime/src/js.rs",
+        rel_path: "../../crates/ninecode-plugin-runtime/src/js.rs",
         source: HostChunkSource::Const("ASYNC_TRACK_JS"),
-        name: "=opencode.async_track",
+        name: "=ninecode.async_track",
         out_file: "async_track.psbc",
     },
     HostChunkSpec {
-        rel_path: "../../crates/opencode-plugin-runtime/src/js_resource.rs",
+        rel_path: "../../crates/ninecode-plugin-runtime/src/js_resource.rs",
         source: HostChunkSource::Const("LAZY_RESOURCE_TEXT_JS"),
-        name: "=opencode.resource_text",
+        name: "=ninecode.resource_text",
         out_file: "resource_text.psbc",
     },
     HostChunkSpec {
-        rel_path: "../../crates/opencode-plugin-runtime/src/contracts.rs",
+        rel_path: "../../crates/ninecode-plugin-runtime/src/contracts.rs",
         source: HostChunkSource::Const("ARRAY_SET_JS"),
-        name: "=@opencode/contracts",
+        name: "=@ninecode/contracts",
         out_file: "contracts.psbc",
     },
     HostChunkSpec {
-        rel_path: "../../crates/opencode-plugin-runtime/src/contribs.rs",
+        rel_path: "../../crates/ninecode-plugin-runtime/src/contribs.rs",
         source: HostChunkSource::Const("PLUGIN_MODULE"),
-        name: "=@opencode/plugin",
+        name: "=@ninecode/plugin",
         out_file: "plugin_module.psbc",
     },
     HostChunkSpec {
-        rel_path: "../../crates/opencode-plugin-runtime/src/i18n.rs",
+        rel_path: "../../crates/ninecode-plugin-runtime/src/i18n.rs",
         source: HostChunkSource::Const("REMEMBERED"),
         name: "=I18n",
         out_file: "i18n.psbc",
@@ -142,8 +142,8 @@ fn write_if_changed(path: &std::path::Path, bytes: &[u8]) {
 }
 
 /// Precompiles all `wasm32`-reachable static host JS chunks in `apps/desktop/src/plugin_host/`
-/// and `crates/opencode-plugin-runtime/src/` to stripped `.psbc` bytecode, reusing content-hashed
-/// entries in `OUT_DIR/psbc-cache/` so `opencode-web` evaluates them via
+/// and `crates/ninecode-plugin-runtime/src/` to stripped `.psbc` bytecode, reusing content-hashed
+/// entries in `OUT_DIR/psbc-cache/` so `ninecode-web` evaluates them via
 /// `CompiledModule::from_bytes` without compiling JavaScript at runtime.
 fn emit_wasm_host_chunks(
     manifest_dir: &std::path::Path,

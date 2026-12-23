@@ -2,14 +2,14 @@
 //! `pinned-area.tsx`, #64668).
 //!
 //! Groups exist only among pins (Arc's folders): grouping a session pins it, and unpinning removes
-//! it from its group (pruning empty groups). Persisted globally in `opencode.global.dat` under
+//! it from its group (pruning empty groups). Persisted globally in `ninecode.global.dat` under
 //! `"navigation.pins"` in Desktop's exact JSON shape.
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use opencode_i18n::t;
-use opencode_kernel::Slot;
-use opencode_kit::servers::ServerKey;
+use ninecode_i18n::t;
+use ninecode_kernel::Slot;
+use ninecode_kit::servers::ServerKey;
 use rune::Tx;
 use serde_json::{Value, json};
 
@@ -20,7 +20,7 @@ use crate::tabs::Tab;
 
 pub static PINS: Slot<PinsState> = Slot::new();
 
-const GLOBAL: &str = "opencode.global.dat";
+const GLOBAL: &str = "ninecode.global.dat";
 const KEY: &str = "navigation.pins";
 
 /// Group color palette shared with tab groups (`TAB_GROUP_COLORS`).
@@ -486,7 +486,7 @@ pub fn visible_in_group<'a>(s: &App, group: &'a PinGroup) -> Vec<&'a PinRef> {
 }
 
 /// Pinned items belonging to visible (non-hidden) servers (`visibleItems`,
-/// `packages/app/src/shell/titlebar/pinned-area.tsx:79-86`, `opencode#67520`).
+/// `packages/app/src/shell/titlebar/pinned-area.tsx:79-86`, `ninecode#67520`).
 pub fn visible_items(s: &App) -> Vec<PinItem> {
     let doc = &state(s).doc;
     let mut out = Vec::new();
@@ -533,7 +533,7 @@ pub fn open_pin(s: &mut App, r: &PinRef, tx: &mut Tx) {
     s.open(&r.session_id, tx);
 }
 
-/// A middle click on a pinned session (`pinned-area.tsx`'s `close`, opencode#66265): unpins it
+/// A middle click on a pinned session (`pinned-area.tsx`'s `close`, ninecode#66265): unpins it
 /// and closes its tab, if one is open.
 pub fn close(s: &mut App, r: &PinRef, tx: &mut Tx) {
     tx.instant();
@@ -610,7 +610,7 @@ pub fn menu_lines(s: &App, server: &ServerKey, session_id: &str) -> Vec<Line> {
     );
     let mut sub = Menu::new(t!("tabs.groups.addToGroup"))
         .min_width(164.0)
-        .item(Item::new("pin:group-new", t!("tabs.groups.new")).icon(&rune_theme_opencode::icons::PLUS));
+        .item(Item::new("pin:group-new", t!("tabs.groups.new")).icon(&rune_theme_ninecode::icons::PLUS));
     let groups: Vec<&PinGroup> = doc.groups().collect();
     if !groups.is_empty() {
         sub = sub.separator();

@@ -85,8 +85,8 @@ pub(super) fn session_body(s: &App, p: &Pal, id: &str, page_key: &'static str, w
     let loading = s.loading_session(id);
     let opening_inert = s.opening.as_ref().is_some_and(|o| !o.loading());
     let opening_err = displayed.and_then(|shown| s.opening.as_ref().filter(|o| o.id == shown).and_then(|o| o.error()));
-    let palette_key = (p.theme, p.generation, p.dark, p.forced, p.readable, opencode_ui::readability::stamp());
-    let locale_id = opencode_i18n::locale().id();
+    let palette_key = (p.theme, p.generation, p.dark, p.forced, p.readable, ninecode_ui::readability::stamp());
+    let locale_id = ninecode_i18n::locale().id();
     let chrome_now = super::chrome::chrome();
     let device_scale = session_view::scroller::device_scale().to_bits();
     let hover_none = session_view::style::hover_none();
@@ -303,7 +303,7 @@ pub(super) fn session_body(s: &App, p: &Pal, id: &str, page_key: &'static str, w
             };
         // Only held content belongs to the tab we left. In particular a completed size refusal
         // contains real, selectable output and a working Copy preview action. Keep inner
-        // `.key("timeline-area")` intact for `opencode_ui::popover::layout_size("timeline-area")`
+        // `.key("timeline-area")` intact for `ninecode_ui::popover::layout_size("timeline-area")`
         // while `rune::region_with` keys the thin flex wrapper with `content_key`.
         let area = if opening_inert { area.inert() } else { area };
         col()
@@ -322,7 +322,7 @@ pub(super) fn session_body(s: &App, p: &Pal, id: &str, page_key: &'static str, w
         .shrink()
         .min_h(0.0)
         .w_full()
-        .child(crate::plugin_host::services::shaders::apply(s, opencode_plugin_spec::ShaderTarget::Timeline, timeline));
+        .child(crate::plugin_host::services::shaders::apply(s, ninecode_plugin_spec::ShaderTarget::Timeline, timeline));
     // Keep the header first in Tab order and above the independently cached timeline.
     let header_overlay = with_header.then(|| {
         let t = rune::Tracked::untracked(&s.transcripts).get(header_target).filter(|_| !loading);
@@ -332,10 +332,10 @@ pub(super) fn session_body(s: &App, p: &Pal, id: &str, page_key: &'static str, w
                 .iter()
                 .find(|t| t.id == header_target && t.kind == crate::tabs::TabKind::Session && !t.title.is_empty())
         }).flatten().map(|t| {
-            opencode_kit::model::SessionInfo {
-                id: opencode_kit::model::SharedStr::from(t.id.as_str()),
+            ninecode_kit::model::SessionInfo {
+                id: ninecode_kit::model::SharedStr::from(t.id.as_str()),
                 title: Box::from(t.title.as_str()),
-                directory: opencode_kit::model::intern_directory(&t.directory),
+                directory: ninecode_kit::model::intern_directory(&t.directory),
                 ..Default::default()
             }
         });
@@ -431,7 +431,7 @@ fn cached_mention_found_stamp(s: &App) -> u64 {
     struct Entry {
         cell_id: u64,
         ver: u64,
-        srv: opencode_kit::servers::ServerKey,
+        srv: ninecode_kit::servers::ServerKey,
         stamp: u64,
     }
 

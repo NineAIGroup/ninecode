@@ -1,18 +1,18 @@
 [package]
-name = "opencode-feature-find"
+name = "ninecode-feature-find"
 version = "0.0.1"
-description = "Session timeline Find (Cmd/Ctrl+F) state machine, incremental transcript search index, match highlighting, and find bar for OpenCode (Rune)"
+description = "Session timeline Find (Cmd/Ctrl+F) state machine, incremental transcript search index, match highlighting, and find bar for NineCode (Rune)"
 edition = "2024"
 license.workspace = true
 publish = false
 
 [dependencies]
 memchr = "2"
-opencode-i18n = { path = "../../crates/opencode-i18n" }
-opencode-kernel = { path = "../../crates/opencode-kernel" }
-opencode-kit = { path = "../../crates/opencode-kit" }
-opencode-search = { path = "../../crates/opencode-search" }
-opencode-ui = { path = "../../crates/opencode-ui" }
+ninecode-i18n = { path = "../../crates/ninecode-i18n" }
+ninecode-kernel = { path = "../../crates/ninecode-kernel" }
+ninecode-kit = { path = "../../crates/ninecode-kit" }
+ninecode-search = { path = "../../crates/ninecode-search" }
+ninecode-ui = { path = "../../crates/ninecode-ui" }
 rune.workspace = true
 rune-kit = { workspace = true, features = ["markdown"] }
 session-view = { path = "../../crates/session-view" }

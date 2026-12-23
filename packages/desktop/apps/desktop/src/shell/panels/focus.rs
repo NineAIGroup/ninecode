@@ -2,7 +2,7 @@
 
 use std::cell::RefCell;
 
-use opencode_kernel::{KernelBuilder, Slot};
+use ninecode_kernel::{KernelBuilder, Slot};
 
 use crate::App;
 use super::{CloseTabGuardEvent, SIDE, SessionPane, SideFocusEvent};

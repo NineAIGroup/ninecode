@@ -1,7 +1,7 @@
 //! The `@` path search of the comment field: the fixture's files at once, or the server's search.
 
-use opencode_kit::async_task::AsyncLatest;
-use opencode_kit::client::Server;
+use ninecode_kit::async_task::AsyncLatest;
+use ninecode_kit::client::Server;
 use rune::{TextEdit, Tx};
 
 use super::super::QuoteHost;
@@ -50,7 +50,7 @@ pub fn request_path_search(
     server: Server, directory: String, attempt: rune::machine::Attempt, query: String,
 ) {
     latest.request(query, move |query| async move {
-        let paths = opencode_kit::servers::fs::find_paths(&server, &directory, &query, false, None)
+        let paths = ninecode_kit::servers::fs::find_paths(&server, &directory, &query, false, None)
             .await
             .ok()
             .map(|paths| {

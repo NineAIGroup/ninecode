@@ -4,10 +4,10 @@
 //! in `plugin.toml`) asks again. Built-ins and `--plugin-dir` don't ask. What the user chose is
 //! the plugin's record in the app's database (`super::boot::save_record`).
 
-use opencode_plugin_runtime::capabilities::{self, CapabilitySet};
-use opencode_plugin_spec::Capability;
-use opencode_ui::palette::kit;
-use opencode_ui::widgets::{self, DialogKind, DialogSize, Fit, button};
+use ninecode_plugin_runtime::capabilities::{self, CapabilitySet};
+use ninecode_plugin_spec::Capability;
+use ninecode_ui::palette::kit;
+use ninecode_ui::widgets::{self, DialogKind, DialogSize, Fit, button};
 use rune::{El, TextStyle, Tx, col, el, row, spacer, text};
 use rune_kit::ButtonVariant;
 use rune_psychoscript::LogLevel;
@@ -34,24 +34,24 @@ fn shown(app: &App) -> Option<usize> {
 
 fn capability_label(cap: Capability) -> &'static str {
     match cap {
-        Capability::Process => opencode_i18n::t!("rune.plugins.trust.capabilities.process"),
-        Capability::Network => opencode_i18n::t!("rune.plugins.trust.capabilities.network"),
+        Capability::Process => ninecode_i18n::t!("rune.plugins.trust.capabilities.process"),
+        Capability::Network => ninecode_i18n::t!("rune.plugins.trust.capabilities.network"),
         Capability::WorkspaceWrite => {
-            opencode_i18n::t!("rune.plugins.trust.capabilities.workspaceWrite")
+            ninecode_i18n::t!("rune.plugins.trust.capabilities.workspaceWrite")
         }
-        Capability::Terminal => opencode_i18n::t!("rune.plugins.trust.capabilities.terminal"),
-        Capability::ServerWrite => opencode_i18n::t!("rune.plugins.trust.capabilities.serverWrite"),
-        Capability::Servers => opencode_i18n::t!("rune.plugins.trust.capabilities.servers"),
-        Capability::Secrets => opencode_i18n::t!("rune.plugins.trust.capabilities.secrets"),
-        Capability::Embeds => opencode_i18n::t!("rune.plugins.trust.capabilities.embeds"),
-        Capability::Windows => opencode_i18n::t!("rune.plugins.trust.capabilities.windows"),
-        Capability::Microphone => opencode_i18n::t!("rune.plugins.trust.capabilities.microphone"),
+        Capability::Terminal => ninecode_i18n::t!("rune.plugins.trust.capabilities.terminal"),
+        Capability::ServerWrite => ninecode_i18n::t!("rune.plugins.trust.capabilities.serverWrite"),
+        Capability::Servers => ninecode_i18n::t!("rune.plugins.trust.capabilities.servers"),
+        Capability::Secrets => ninecode_i18n::t!("rune.plugins.trust.capabilities.secrets"),
+        Capability::Embeds => ninecode_i18n::t!("rune.plugins.trust.capabilities.embeds"),
+        Capability::Windows => ninecode_i18n::t!("rune.plugins.trust.capabilities.windows"),
+        Capability::Microphone => ninecode_i18n::t!("rune.plugins.trust.capabilities.microphone"),
         Capability::ClipboardRead => {
-            opencode_i18n::t!("rune.plugins.trust.capabilities.clipboardRead")
+            ninecode_i18n::t!("rune.plugins.trust.capabilities.clipboardRead")
         }
-        Capability::Power => opencode_i18n::t!("rune.plugins.trust.capabilities.power"),
-        Capability::ServerRpc => opencode_i18n::t!("rune.plugins.trust.capabilities.serverRpc"),
-        Capability::Shaders => opencode_i18n::t!("rune.plugins.trust.capabilities.shaders"),
+        Capability::Power => ninecode_i18n::t!("rune.plugins.trust.capabilities.power"),
+        Capability::ServerRpc => ninecode_i18n::t!("rune.plugins.trust.capabilities.serverRpc"),
+        Capability::Shaders => ninecode_i18n::t!("rune.plugins.trust.capabilities.shaders"),
     }
 }
 
@@ -63,21 +63,21 @@ pub fn dialog(s: &App, p: &Pal, cx: &rune::Cx<App>) -> Vec<El> {
     let declared = CapabilitySet::declared(&plugin.manifest);
     let provenance = plugin.half.provenance.borrow().clone();
 
-    let title = opencode_i18n::t!("rune.plugins.trust.title", name = &name);
+    let title = ninecode_i18n::t!("rune.plugins.trust.title", name = &name);
     let description = if is_override {
-        opencode_i18n::t!(
+        ninecode_i18n::t!(
             "rune.plugins.trust.description",
             name = &name,
             version = &plugin.manifest.version
         )
     } else if declared.is_empty() {
-        opencode_i18n::t!(
+        ninecode_i18n::t!(
             "rune.plugins.trust.descriptionReadOnly",
             name = &name,
             version = &plugin.manifest.version
         )
     } else {
-        opencode_i18n::t!(
+        ninecode_i18n::t!(
             "rune.plugins.trust.descriptionScoped",
             name = &name,
             version = &plugin.manifest.version
@@ -91,7 +91,7 @@ pub fn dialog(s: &App, p: &Pal, cx: &rune::Cx<App>) -> Vec<El> {
         .center_y()
         .child(
             text(title.clone())
-                .font(opencode_ui::dialog::TITLE)
+                .font(ninecode_ui::dialog::TITLE)
                 .color(p.text)
                 .wrap()
                 .grow(1.0)
@@ -130,7 +130,7 @@ pub fn dialog(s: &App, p: &Pal, cx: &rune::Cx<App>) -> Vec<El> {
                 .gap(8.0)
                 .center_y()
                 .child(
-                    text(opencode_i18n::t!("rune.plugins.trust.source"))
+                    text(ninecode_i18n::t!("rune.plugins.trust.source"))
                         .font(SECTION_TITLE)
                         .color(p.text),
                 )
@@ -150,7 +150,7 @@ pub fn dialog(s: &App, p: &Pal, cx: &rune::Cx<App>) -> Vec<El> {
         .gap(8.0)
         .center_y()
         .child(
-            text(opencode_i18n::t!("rune.plugins.trust.capabilities.title"))
+            text(ninecode_i18n::t!("rune.plugins.trust.capabilities.title"))
                 .font(SECTION_TITLE)
                 .color(p.text),
         );
@@ -185,13 +185,13 @@ pub fn dialog(s: &App, p: &Pal, cx: &rune::Cx<App>) -> Vec<El> {
                         .shrink()
                         .min_w(0.0)
                         .child(
-                            text(opencode_i18n::t!("rune.plugins.trust.overrideFullAccess"))
+                            text(ninecode_i18n::t!("rune.plugins.trust.overrideFullAccess"))
                                 .font(UI_SMALL)
                                 .color(p.text)
                                 .wrap(),
                         )
                         .child(
-                            text(opencode_i18n::t!("rune.plugins.trust.overrideNotice"))
+                            text(ninecode_i18n::t!("rune.plugins.trust.overrideNotice"))
                                 .font(UI_SMALL)
                                 .color(p.muted)
                                 .wrap(),
@@ -206,7 +206,7 @@ pub fn dialog(s: &App, p: &Pal, cx: &rune::Cx<App>) -> Vec<El> {
                 .gap(8.0)
                 .child(el().size(6.0, 6.0).mt(5.0).radius(999.0).fill(p.success))
                 .child(
-                    text(opencode_i18n::t!("rune.plugins.trust.readOnly"))
+                    text(ninecode_i18n::t!("rune.plugins.trust.readOnly"))
                         .font(UI_SMALL)
                         .color(p.muted)
                         .wrap()
@@ -282,7 +282,7 @@ pub fn dialog(s: &App, p: &Pal, cx: &rune::Cx<App>) -> Vec<El> {
                 .gap(8.0)
                 .child(spacer())
                 .child(
-                    button(opencode_i18n::t!("rune.plugins.trust.later"), ButtonVariant::Ghost)
+                    button(ninecode_i18n::t!("rune.plugins.trust.later"), ButtonVariant::Ghost)
                         .on_press(move |s: &mut App, tx: &mut Tx| {
                             answer(s, &later, TrustEvent::Later, tx)
                         })
@@ -291,7 +291,7 @@ pub fn dialog(s: &App, p: &Pal, cx: &rune::Cx<App>) -> Vec<El> {
                         .autofocus(),
                 )
                 .child(
-                    button(opencode_i18n::t!("rune.plugins.trust.enable"), ButtonVariant::Contrast)
+                    button(ninecode_i18n::t!("rune.plugins.trust.enable"), ButtonVariant::Contrast)
                         .on_press(move |s: &mut App, tx: &mut Tx| {
                             answer(s, &ok, TrustEvent::Accept, tx)
                         })

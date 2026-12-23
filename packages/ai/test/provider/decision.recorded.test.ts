@@ -7,7 +7,7 @@ import { CloudflareWorkersAI } from "../../src/providers/cloudflare-workers-ai.j
 import { DigitalOcean } from "../../src/providers/digitalocean.js"
 import { Google } from "../../src/providers/google.js"
 import { OpenAI } from "../../src/providers/openai.js"
-import { OpenCode } from "../../src/providers/opencode.js"
+import { NineCode } from "../../src/providers/ninecode.js"
 import { OpenRouter } from "../../src/providers/openrouter.js"
 import { TypeSafeAI } from "../../src/providers/typesafe-ai.js"
 import { recordedTests } from "../recorded-test.js"
@@ -46,11 +46,11 @@ const typesafe = recordedTests({
   metadata: { model: "jev-latest" },
 })
 
-const opencode = recordedTests({
-  prefix: "opencode-decision",
-  provider: "opencode",
+const ninecode = recordedTests({
+  prefix: "ninecode-decision",
+  provider: "ninecode",
   protocol: "system-one",
-  requires: ["OPENCODE_API_KEY"],
+  requires: ["NINECODE_API_KEY"],
   metadata: { model: "jev-1.13-free" },
 })
 
@@ -125,9 +125,9 @@ describe("Decision recorded", () => {
     ),
   )
 
-  opencode.effect("decides choice score and predicate questions", () =>
+  ninecode.effect("decides choice score and predicate questions", () =>
     assertDecision(
-      OpenCode.opencode({ apiKey: process.env.OPENCODE_API_KEY ?? "fixture" }).decision("jev-1.13-free", {
+      NineCode.ninecode({ apiKey: process.env.NINECODE_API_KEY ?? "fixture" }).decision("jev-1.13-free", {
         api: "system-one",
       }),
     ),

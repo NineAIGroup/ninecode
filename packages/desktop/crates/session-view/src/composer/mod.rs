@@ -1,23 +1,23 @@
-//! Shared OpenCode session composer (`p254`): OpenCode (Rune)'s auto-growing editor (`180pt` cap
+//! Shared NineCode session composer (`p254`): NineCode (Rune)'s auto-growing editor (`180pt` cap
 //! with internal edge-faded scroll), attachment chips & image paste, prompt history (`history`),
 //! `+` attach button, and instant Send / Stop button with `stop_glyph_swap()`.
 
 pub mod attachments;
 mod field_menu;
 mod view;
-pub use opencode_runtime::composer_mode as mode;
-pub use opencode_ui::prompt_history as history;
+pub use ninecode_runtime::composer_mode as mode;
+pub use ninecode_ui::prompt_history as history;
 pub use view::{composer, composer_in, composer_with_region, request_dock};
 
-use opencode_kit::client::PathAttachment;
-use opencode_kit::model::Attachment;
+use ninecode_kit::client::PathAttachment;
+use ninecode_kit::model::Attachment;
 use rune::{
     Color, El, KeyEvent, MotionIntent, Shadow, Spring, SpringPair, TextEdit, TextStyle,
     Transition, Tx, col, el, icon, row, spacer, text,
 };
-use rune_theme_opencode::icons as ic;
+use rune_theme_ninecode::icons as ic;
 
-use opencode_ui::style::DICTATION_HEARD;
+use ninecode_ui::style::DICTATION_HEARD;
 
 use crate::TimelineHost;
 use crate::focus::FocusExt;
@@ -50,24 +50,24 @@ pub fn launch_queued(from: &str, target: String, landed: rune::Live<f32>, tx: &m
 fn plain_line(text: &str) -> bool {
     text.len() <= 54 && !text.trim().is_empty() && !text.contains(['\r', '\n'])
         && !crate::user_markdown::scan_str(text).is_active()
-        && opencode_kit::mention::session_tokens(text).is_empty()
-        && opencode_kit::mention::plain_session_ids(text).is_empty()
+        && ninecode_kit::mention::session_tokens(text).is_empty()
+        && ninecode_kit::mention::plain_session_ids(text).is_empty()
 }
 
 // Virtual rows may be unmounted, including a steer that has just moved into
 // the transcript. Measure plain words directly. A badge can display a title
 // of any width, so only trust the actual laid-out bubble for rich content.
 fn prior_width<S: TimelineHost>(s: &S, session: &str, local: &str, tx: &mut Tx) -> std::rc::Rc<std::cell::Cell<f32>> {
-    use opencode_kit::model::{Message, NoticeKind};
+    use ninecode_kit::model::{Message, NoticeKind};
     let widest = std::rc::Rc::new(std::cell::Cell::new(0.0_f32));
     let mut include = |id: &str, text: Option<&str>| {
         if id == local || !widest.get().is_finite() { return; }
-        if crate::timeline::attachments::any(id) || !opencode_kit::model::user_comments(id).is_empty() {
+        if crate::timeline::attachments::any(id) || !ninecode_kit::model::user_comments(id).is_empty() {
             widest.set(f32::INFINITY);
             return;
         }
         if let Some(text) = text.filter(|v| plain_line(v))
-            && opencode_kit::mention::user_mentions(id).is_empty()
+            && ninecode_kit::mention::user_mentions(id).is_empty()
         {
             let w = crate::fold::one_line_bubble(text, crate::style::bubble_max() - 24.0);
             widest.set(widest.get().max(w.unwrap_or(f32::INFINITY)));
@@ -112,7 +112,7 @@ pub fn land_steer<S: TimelineHost>(s: &mut S, session: &str, local: &str, text: 
         return land(s, session, local, "prompt", tx);
     }
     tx.animated();
-    tx.motion(opencode_ui::roll::SLIDE);
+    tx.motion(ninecode_ui::roll::SLIDE);
     tx.follow_edge();
     let scroll = format!("scroll-{session}");
     let prior = prior_width(s, session, local, tx);
@@ -142,7 +142,7 @@ pub fn land_steer<S: TimelineHost>(s: &mut S, session: &str, local: &str, text: 
             .spring(Spring::new(0.225, 0.0)).pre_jump(false));
         let Some(x) = left.get() else { return };
         // The launch bends toward the right. Keep its initial turn clear of Jump.
-        if opencode_i18n::direction() == opencode_i18n::Direction::Rtl
+        if ninecode_i18n::direction() == ninecode_i18n::Direction::Rtl
             || rune::Direction::of(&words) == Some(rune::Direction::Rtl) { return; }
         if let Some(button) = edge.get() {
             if x + w + 8.0 > button { return; }
@@ -179,7 +179,7 @@ pub fn land<S: TimelineHost>(s: &mut S, session: &str, local: &str, from: &str, 
         return;
     }
     tx.animated();
-    tx.motion(opencode_ui::roll::SLIDE);
+    tx.motion(ninecode_ui::roll::SLIDE);
     tx.follow_edge();
     if at_end && s.ends().can_launch_prompt(session) {
         tx.unclipped_flights();
@@ -200,7 +200,7 @@ pub fn land_in_place<S: TimelineHost>(s: &mut S, session: &str, local: &str, fro
         land(s, session, local, from, tx);
     } else if s.smooth_timeline() && !s.reduced_motion() {
         tx.animated();
-        tx.motion(opencode_ui::roll::SLIDE);
+        tx.motion(ninecode_ui::roll::SLIDE);
     } else {
         tx.instant();
     }
@@ -208,7 +208,7 @@ pub fn land_in_place<S: TimelineHost>(s: &mut S, session: &str, local: &str, fro
 
 /// The composer box's corner radius: Desktop's form is `rounded-xl`, 10 px (`editor.tsx:254`).
 /// The new-session Easter egg's paddle grows out of the composer from this radius.
-pub use opencode_ui::style::COMPOSER_RADIUS as RADIUS;
+pub use ninecode_ui::style::COMPOSER_RADIUS as RADIUS;
 
 /// Renders the shared composer in its bottom dock (`12pt` side and bottom inset, matching
 /// `jump-lane` so the timeline runs right down to its top edge).
@@ -222,7 +222,7 @@ pub fn dock<S: ComposerHost>(s: &S, p: &Pal) -> El {
         .child(composer(s, p))
 }
 
-pub use opencode_ui::style::composer_fill;
+pub use ninecode_ui::style::composer_fill;
 
 /// The two glyphs of the submit button changing places: the leaving one shrinks away as the
 /// arriving one grows in, quickly and without bounce.
@@ -237,7 +237,7 @@ pub fn stop_glyph_swap() -> Transition {
 pub fn is_stop_shortcut(ev: &KeyEvent) -> bool { crate::keymap::Bind::Stop.matches(ev) }
 
 /// `is_stop_shortcut`, following keyboard layout and physical-key fallback on non-Latin layouts
-/// (`packages/app/src/shell/commands/keymap.ts`, `opencode#66179`).
+/// (`packages/app/src/shell/commands/keymap.ts`, `ninecode#66179`).
 pub fn is_stop_shortcut_tx(ev: &KeyEvent, tx: &Tx) -> bool { crate::keymap::Bind::Stop.matches_tx(ev, tx) }
 
 /// Ghost toolbar button around any label: `button-v2` ghost-muted at size normal
@@ -280,8 +280,8 @@ pub fn attach_button<S: ComposerHost>(p: &Pal) -> El {
     el()
         .key("add")
         .role("button")
-        .label_static(opencode_i18n::t!("ui.promptInput.add"))
-        .help(opencode_i18n::t!("ui.promptInput.add"))
+        .label_static(ninecode_i18n::t!("ui.promptInput.add"))
+        .help(ninecode_i18n::t!("ui.promptInput.add"))
         .help_keys(crate::keymap::Bind::Attach.keycaps())
         .size(28.0, 28.0)
         .mr(2.0)
@@ -338,7 +338,7 @@ impl ComposerState {
 
 /// Host hooks for the shared session composer. Defaults give a minimal host auto-grow,
 /// attachment chips, image paste, `+` attach button, and Send / Stop with ~20 lines of glue,
-/// while letting OpenCode (Rune) plug in its pickers, slash/mention menus, queue face, and dictation.
+/// while letting NineCode (Rune) plug in its pickers, slash/mention menus, queue face, and dictation.
 pub trait ComposerHost: TimelineHost {
     fn composer_edit(&self) -> &TextEdit;
     fn composer_edit_mut(&mut self) -> &mut TextEdit;
@@ -352,12 +352,12 @@ pub trait ComposerHost: TimelineHost {
     }
     fn composer_shift_held(&self) -> bool { false }
     /// Whether bare Alt/Option is currently held (for `Alt+Click` to `@`-mention an attachment,
-    /// `editor.tsx:990-1018`, `opencode#68157`).
+    /// `editor.tsx:990-1018`, `ninecode#68157`).
     fn composer_alt_held(&self) -> bool { false }
     /// Attachment key (`inline_attachment_key` or `path_attachment_key`) highlighted in the open
     /// `@` mentions popover, used to highlight that chip and dim the others (`editor.tsx:207`).
     fn composer_active_attachment(&self) -> Option<String> { None }
-    /// Inserts an inline `@` mention pill for composer attachment `key` (`opencode#68157`).
+    /// Inserts an inline `@` mention pill for composer attachment `key` (`ninecode#68157`).
     fn composer_mention_attachment(&mut self, _key: &str, _tx: &mut Tx) {}
     fn composer_stop(&mut self, tx: &mut Tx);
 
@@ -390,7 +390,7 @@ pub trait ComposerHost: TimelineHost {
     /// The key of the suggestion row the composer's popover highlights (`@`, `/`), which the
     /// prompt names as its active descendant while focus stays in it.
     fn composer_active_option(&self) -> Option<String> { None }
-    fn composer_placeholder(&self) -> String { opencode_i18n::t!("ui.promptInput.placeholder.normal", slash = "/", at = "@") }
+    fn composer_placeholder(&self) -> String { ninecode_i18n::t!("ui.promptInput.placeholder.normal", slash = "/", at = "@") }
     /// Optional inline plugin ghost text `(text, kind)` (`"suggestion" | "hint" | "status"`),
     /// hidden while IME composing and rendered without shifting composer layout height.
     fn composer_ghost_text(&self) -> Option<(&str, &str)> { None }

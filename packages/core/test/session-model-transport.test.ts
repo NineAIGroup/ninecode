@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test"
-import { AI, ai } from "@opencode/ai/effect"
-import { model as openai } from "@opencode/ai/providers/openai"
-import { SessionModelTransport } from "@opencode/core/session/model-transport"
-import { WebSocketConstructor } from "@opencode/core/effect/websocket-constructor"
-import { Session } from "@opencode/schema/session"
+import { AI, ai } from "@ninecode/ai/effect"
+import { model as openai } from "@ninecode/ai/providers/openai"
+import { SessionModelTransport } from "@ninecode/core/session/model-transport"
+import { WebSocketConstructor } from "@ninecode/core/effect/websocket-constructor"
+import { Session } from "@ninecode/schema/session"
 import { Effect, Layer, Metric } from "effect"
 import { FetchHttpClient } from "effect/http"
 import { makeWebSocketServer } from "./lib/websocket-server"
@@ -70,7 +70,7 @@ describe("SessionModelTransport", () => {
         expect(JSON.stringify(requests[0])).toContain("secret-one:sent")
         expect(received).toHaveLength(6)
         const snapshots = yield* Metric.snapshot
-        const lifecycle = snapshots.filter((item) => item.id === "opencode_session_websocket_events_total")
+        const lifecycle = snapshots.filter((item) => item.id === "ninecode_session_websocket_events_total")
         expect(Array.from(new Set(lifecycle.map((item) => item.attributes?.event)))).toEqual(
           expect.arrayContaining([
             "connect",

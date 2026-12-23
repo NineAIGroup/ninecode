@@ -1,6 +1,6 @@
 export * as Voice from "./voice.js"
 
-import { Secret, type AIError } from "@opencode/ai/effect"
+import { Secret, type AIError } from "@ninecode/ai/effect"
 import {
   Realtime,
   type RealtimeAuth,
@@ -9,8 +9,8 @@ import {
   type RealtimeTransport,
   type RealtimeTransportInput,
   type RealtimeTransportType,
-} from "@opencode/ai/experimental"
-import { makeLocationNode } from "@opencode/util/effect/app-node"
+} from "@ninecode/ai/experimental"
+import { makeLocationNode } from "@ninecode/util/effect/app-node"
 import { Context, Effect, Layer, Schema } from "effect"
 import { HttpClient } from "effect/http"
 import { Credential } from "./credential.js"
@@ -55,7 +55,7 @@ export interface Interface {
   readonly session: (input: SessionInput) => Effect.Effect<RealtimeTransport, Error>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/Voice") {}
+export class Service extends Context.Service<Service, Interface>()("@ninecode/Voice") {}
 
 export const layer = Layer.effect(
   Service,
@@ -74,19 +74,19 @@ export const layer = Layer.effect(
         )
 
     // Where an engine's sessions start: its provider with the server's key or, for GPT-Live without an OpenAI key,
-    // OpenCode's hosted GPT-Live with the server's OpenCode Console connection, whose sign-in works as well as a key.
+    // NineCode's hosted GPT-Live with the server's NineCode Console connection, whose sign-in works as well as a key.
     const source = Effect.fnUntraced(function* (engine: RealtimeEngine) {
       const connection = yield* findConnection(engine.provider)
       if (connection) return { provider: engine.provider, connection }
       if (engine.id !== "openai-live") return undefined
-      const hosted = yield* findConnection(openCodeLive.provider, ["key", "oauth"])
-      return hosted && { provider: openCodeLive.provider, connection: hosted }
+      const hosted = yield* findConnection(nineCodeLive.provider, ["key", "oauth"])
+      return hosted && { provider: nineCodeLive.provider, connection: hosted }
     })
 
     // Each engine's voice models from the provider that would start them, newest first, along with custom or local
-    // realtime models configured with a `realtime` protocol. A local OpenAI key never shadows OpenCode Console's
+    // realtime models configured with a `realtime` protocol. A local OpenAI key never shadows NineCode Console's
     // realtime models: Console's explicitly configured realtime models stay available (with Console OAuth or key) and
-    // Console's hosted models.dev voices remain listed under `opencode/<id>` alongside OpenAI's.
+    // Console's hosted models.dev voices remain listed under `ninecode/<id>` alongside OpenAI's.
     const offered = Effect.fnUntraced(function* () {
       const catalog = yield* modelsDev.get()
       const realtime = yield* modelService.available(["realtime"])
@@ -129,24 +129,24 @@ export const layer = Layer.effect(
                   .map((voice) => offer({ model: voice.id, name: voice.name }))
               : matched.map((model) => offer({ model: model.id, name: model.name }, model))
 
-          if (engine.id !== "openai-live" || provider === openCodeLive.provider) return primary
-          const hosted = yield* findConnection(openCodeLive.provider, ["key", "oauth"])
+          if (engine.id !== "openai-live" || provider === nineCodeLive.provider) return primary
+          const hosted = yield* findConnection(nineCodeLive.provider, ["key", "oauth"])
           if (!hosted) return primary
-          const hostedVoices = (catalog.find((item) => item.info.id === openCodeLive.provider)?.voices ?? []).filter(
+          const hostedVoices = (catalog.find((item) => item.info.id === nineCodeLive.provider)?.voices ?? []).filter(
             (voice) => voice.api === engine.api,
           )
           const hostedMatched = realtime
             .filter(
               (model) =>
-                model.providerID === openCodeLive.provider &&
+                model.providerID === nineCodeLive.provider &&
                 model.realtime === undefined &&
                 hostedVoices.some((voice) => voice.id === model.modelID),
             )
             .map((model) =>
               offer(
-                { model: `${openCodeLive.provider}/${model.id}`, name: model.name },
+                { model: `${nineCodeLive.provider}/${model.id}`, name: model.name },
                 model,
-                { provider: openCodeLive.provider, connection: hosted },
+                { provider: nineCodeLive.provider, connection: hosted },
               ),
             )
           return [...primary, ...hostedMatched]
@@ -162,7 +162,7 @@ export const layer = Layer.effect(
             const transports = resolveTransports(engine, model)
             if (transports.length === 0) return undefined
             const methods =
-              model.providerID === openCodeLive.provider ? (["key", "oauth"] as const) : (["key"] as const)
+              model.providerID === nineCodeLive.provider ? (["key", "oauth"] as const) : (["key"] as const)
             const connection = yield* findConnection(model.providerID, methods)
             const auth = model.realtime?.auth ?? "ephemeral"
             const hasEndpoint = model.providerID === engine.provider || configuredBaseURL(model) !== undefined
@@ -267,8 +267,8 @@ export const node = makeLocationNode({
   deps: [Integration.node, Model.node, ModelsDev.node, aiHttpClient],
 })
 
-/** OpenCode hosts GPT-Live on its OpenAI account, billed to the workspace whose credential starts a session. */
-const openCodeLive = { provider: "opencode" } as const
+/** NineCode hosts GPT-Live on its OpenAI account, billed to the workspace whose credential starts a session. */
+const nineCodeLive = { provider: "ninecode" } as const
 
 const configuredBaseURL = (model: Model.Info | undefined) => {
   const value = model?.settings?.baseURL
@@ -306,8 +306,8 @@ const resolveAccess = Effect.fnUntraced(function* (
 })
 
 /**
- * What a credential starts a session with: a provider's API key on its own or configured API, or an OpenCode Console
- * API key or account sign-in on OpenCode's hosted GPT-Live, at the model's URL, for the workspace the sign-in chose.
+ * What a credential starts a session with: a provider's API key on its own or configured API, or an NineCode Console
+ * API key or account sign-in on NineCode's hosted GPT-Live, at the model's URL, for the workspace the sign-in chose.
  */
 const sessionAccess = (
   provider: string,
@@ -317,7 +317,7 @@ const sessionAccess = (
 ) => {
   const baseURL = configuredBaseURL(model)
   const headers = model?.headers
-  if (provider !== openCodeLive.provider) {
+  if (provider !== nineCodeLive.provider) {
     if (credential.type !== "key") return undefined
     return {
       apiKey: Secret.make(credential.key),
@@ -329,7 +329,7 @@ const sessionAccess = (
   if (credential.type === "external" || baseURL === undefined) return undefined
   if (auth === "direct" && credential.type !== "key") return undefined
   const orgID = credential.metadata?.orgID
-  const mergedHeaders = typeof orgID === "string" ? { ...headers, "x-opencode-org-id": orgID } : headers
+  const mergedHeaders = typeof orgID === "string" ? { ...headers, "x-ninecode-org-id": orgID } : headers
   return {
     apiKey: Secret.make(credential.type === "oauth" ? credential.access : credential.key),
     baseURL,
@@ -339,7 +339,7 @@ const sessionAccess = (
 }
 
 const missingLiveKeyMessage =
-  "GPT-Live needs an OpenAI API key (a stored key or OPENAI_API_KEY) or an OpenCode Console connection on the server. ChatGPT sign-in can't start voice sessions."
+  "GPT-Live needs an OpenAI API key (a stored key or OPENAI_API_KEY) or an NineCode Console connection on the server. ChatGPT sign-in can't start voice sessions."
 
 const missingKeyMessage = {
   openai:

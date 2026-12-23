@@ -1,5 +1,5 @@
-import type { BucketID } from "@opencode/schema/session-context-usage"
-import { isRecord } from "@opencode/util/record"
+import type { BucketID } from "@ninecode/schema/session-context-usage"
+import { isRecord } from "@ninecode/util/record"
 import type { SessionMessage } from "./message.js"
 
 export interface GlobalPaths {

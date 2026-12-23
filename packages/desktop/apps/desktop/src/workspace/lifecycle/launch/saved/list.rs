@@ -10,7 +10,7 @@
 //! the time the state is read) and hasn't answered. With no server running the window is what
 //! it was without the list: Home's setup card, not a list that shows and then gives way to it.
 //!
-//! OpenCode Desktop keeps no such copy: its window shows a splash until its server is ready
+//! NineCode Desktop keeps no such copy: its window shows a splash until its server is ready
 //! (`packages/desktop/src/renderer/startup/machine.ts`), and Home's list shows placeholder rows
 //! while it loads (`packages/app/src/home/sessions/load-machine.ts`).
 //!
@@ -26,11 +26,11 @@ use std::hash::Hasher;
 #[cfg(not(target_arch = "wasm32"))]
 use std::sync::{Mutex, PoisonError};
 
-use opencode_kit::json::lenient::{
+use ninecode_kit::json::lenient::{
     KeyStr, StrictIgnored, StrictLenientStr, StrictLenientU64, lenient_arms, strict_drain_map,
     strict_drain_seq,
 };
-use opencode_kit::model::{BrowserGrant, OptSharedStr, Project, ProjectIcon, SessionInfo};
+use ninecode_kit::model::{BrowserGrant, OptSharedStr, Project, ProjectIcon, SessionInfo};
 use rustc_hash::{FxHashMap, FxHashSet, FxHasher};
 use serde::de::{self, Deserialize, Deserializer, MapAccess, SeqAccess, Visitor};
 use serde_json::{Map, Value, json, value::RawValue};
@@ -38,7 +38,7 @@ use serde_json::{Map, Value, json, value::RawValue};
 use crate::App;
 
 /// Desktop's global storage name: what every window shares, all of it in the boot record.
-const GLOBAL: &str = "opencode.global.dat";
+const GLOBAL: &str = "ninecode.global.dat";
 const KEY: &str = "rune.launch.list";
 const VERSION: u64 = 1;
 /// Matches Home's visible root session cap (`HOME_SESSION_LIMIT = 64`, `packages/app/src/home/sessions/index.ts`).
@@ -63,7 +63,7 @@ impl SavedList {
 }
 
 /// Pure-`Send` decoded project entry from `rune.launch.list` held without mutating shared
-/// `opencode-kit` VCS/git/meta/sandbox stores until `restore` eligibility checks succeed.
+/// `ninecode-kit` VCS/git/meta/sandbox stores until `restore` eligibility checks succeed.
 struct DecodedProject {
     id: String,
     dir: String,
@@ -150,10 +150,10 @@ fn folded_path_hash(trimmed: &str) -> u64 {
 }
 
 /// Deduplicates `sandboxes` against `directory` and earlier entries while preserving exact
-/// `opencode_kit::path::same` semantics and first-occurrence order in expected `O(S)` time.
+/// `ninecode_kit::path::same` semantics and first-occurrence order in expected `O(S)` time.
 ///
 /// Buckets by separator- and ASCII-case-folded hash (matching `project_worktrees` and
-/// `opencode_kit::path::Directories`, without `Directories`'s extra whitespace `.trim()`) and
+/// `ninecode_kit::path::Directories`, without `Directories`'s extra whitespace `.trim()`) and
 /// confirms candidates with `path::same`, so POSIX case sensitivity, literal backslashes, and
 /// mixed-separator UNC edge cases (e.g. `//host` vs `/\host`) remain exact.
 fn dedup_sandboxes(mut sandboxes: Vec<String>, directory: &str) -> Vec<String> {
@@ -161,17 +161,17 @@ fn dedup_sandboxes(mut sandboxes: Vec<String>, directory: &str) -> Vec<String> {
         One(usize),
         Many(Vec<usize>),
     }
-    let dir_trimmed = opencode_kit::path::trim(directory);
+    let dir_trimmed = ninecode_kit::path::trim(directory);
     if sandboxes.len() <= 1 {
-        sandboxes.retain(|s| !opencode_kit::path::same(opencode_kit::path::trim(s), dir_trimmed));
+        sandboxes.retain(|s| !ninecode_kit::path::same(ninecode_kit::path::trim(s), dir_trimmed));
         return sandboxes;
     }
     let mut deduped: Vec<String> = Vec::with_capacity(sandboxes.len());
     let mut seen: FxHashMap<u64, Bucket> =
         FxHashMap::with_capacity_and_hasher(sandboxes.len(), Default::default());
     for s in sandboxes {
-        let st = opencode_kit::path::trim(&s);
-        if opencode_kit::path::same(st, dir_trimmed) {
+        let st = ninecode_kit::path::trim(&s);
+        if ninecode_kit::path::same(st, dir_trimmed) {
             continue;
         }
         match seen.entry(folded_path_hash(st)) {
@@ -182,10 +182,10 @@ fn dedup_sandboxes(mut sandboxes: Vec<String>, directory: &str) -> Vec<String> {
             Entry::Occupied(mut slot) => {
                 let duplicate = match slot.get() {
                     Bucket::One(i) => {
-                        opencode_kit::path::same(opencode_kit::path::trim(&deduped[*i]), st)
+                        ninecode_kit::path::same(ninecode_kit::path::trim(&deduped[*i]), st)
                     }
                     Bucket::Many(indices) => indices.iter().any(|&i| {
-                        opencode_kit::path::same(opencode_kit::path::trim(&deduped[i]), st)
+                        ninecode_kit::path::same(ninecode_kit::path::trim(&deduped[i]), st)
                     }),
                 };
                 if duplicate {
@@ -209,7 +209,7 @@ fn dedup_sandboxes(mut sandboxes: Vec<String>, directory: &str) -> Vec<String> {
     deduped
 }
 
-/// Applies decoded project entries into `opencode-kit`'s scoped VCS/git/meta/sandbox stores and
+/// Applies decoded project entries into `ninecode-kit`'s scoped VCS/git/meta/sandbox stores and
 /// builds [`Project`] values. Called only after [`restore`] passes every eligibility guard.
 fn materialize_projects(decoded: Vec<DecodedProject>) -> Vec<Project> {
     let mut out = Vec::with_capacity(decoded.len());
@@ -217,8 +217,8 @@ fn materialize_projects(decoded: Vec<DecodedProject>) -> Vec<Project> {
         let DecodedProject { id, dir, vcs, name, start, sandboxes, active, icon } = item;
         let project = if id.is_empty() {
             let has_vcs = vcs.as_deref().is_some_and(|v| !v.is_empty());
-            opencode_kit::project::record_directory_vcs(&dir, has_vcs);
-            let fallback = Some(opencode_kit::path::basename(&dir))
+            ninecode_kit::project::record_directory_vcs(&dir, has_vcs);
+            let fallback = Some(ninecode_kit::path::basename(&dir))
                 .filter(|n| !n.is_empty())
                 .unwrap_or(&dir);
             let name = name
@@ -229,7 +229,7 @@ fn materialize_projects(decoded: Vec<DecodedProject>) -> Vec<Project> {
                 .to_owned();
             Project { id, name, directory: dir, active, icon }
         } else {
-            // Sync `opencode-kit`'s private per-project VCS/git/meta stores through
+            // Sync `ninecode-kit`'s private per-project VCS/git/meta stores through
             // `parse_project` using only the minimal identity fields (skipping `icon`,
             // `time`, and `sandboxes` DOM trees).
             let mut minimal = Map::with_capacity(5);
@@ -246,7 +246,7 @@ fn materialize_projects(decoded: Vec<DecodedProject>) -> Vec<Project> {
                 commands.insert("start".into(), Value::String(start));
                 minimal.insert("commands".into(), Value::Object(commands));
             }
-            let Some(mut project) = opencode_kit::model::parse_project(&Value::Object(minimal)) else {
+            let Some(mut project) = ninecode_kit::model::parse_project(&Value::Object(minimal)) else {
                 continue;
             };
             project.active = active;
@@ -256,7 +256,7 @@ fn materialize_projects(decoded: Vec<DecodedProject>) -> Vec<Project> {
         if !sandboxes.is_empty() {
             let deduped = dedup_sandboxes(sandboxes, &project.directory);
             if !deduped.is_empty() {
-                opencode_kit::model::set_project_sandboxes(&project.id, deduped);
+                ninecode_kit::model::set_project_sandboxes(&project.id, deduped);
             }
         }
         out.push(project);
@@ -646,7 +646,7 @@ pub(crate) fn evict(server_base: &str) {
     });
 }
 
-/// A session as the server lists it (`opencode_kit::model::parse_session` reads it back).
+/// A session as the server lists it (`ninecode_kit::model::parse_session` reads it back).
 fn session_json(x: &SessionInfo) -> Value {
     let mut time = json!({ "created": x.created, "updated": x.updated });
     for (key, at) in [("idle", x.idle), ("viewed", x.viewed), ("busy", x.busy), ("archived", x.archived())] {
@@ -683,26 +683,26 @@ fn session_json(x: &SessionInfo) -> Value {
     v
 }
 
-/// A project as the server lists it (`opencode_kit::project::parse_project` reads it back, with
+/// A project as the server lists it (`ninecode_kit::project::parse_project` reads it back, with
 /// what it keeps beside the list: its version control, sandboxes, name and start command).
 fn project_json(p: &Project) -> Value {
-    let meta = opencode_kit::model::project_meta(&p.id);
+    let meta = ninecode_kit::model::project_meta(&p.id);
     let small = |url: &str| if url.len() <= ICON_MAX { url } else { "" }.to_owned();
     let mut v = json!({
         "id": p.id,
         "worktree": p.directory,
         "time": { "active": p.active },
         "icon": { "url": small(&p.icon.url), "override": small(&p.icon.override_url), "color": p.icon.color },
-        "sandboxes": opencode_kit::model::project_sandboxes(&p.id),
+        "sandboxes": ninecode_kit::model::project_sandboxes(&p.id),
         "commands": { "start": meta.start },
     });
     if !meta.name.is_empty() {
         v["name"] = meta.name.into();
     }
     // `git`, or any other the server named: the list says only whether there is one.
-    if opencode_kit::model::project_git(&p.id) {
+    if ninecode_kit::model::project_git(&p.id) {
         v["vcs"] = "git".into();
-    } else if opencode_kit::project::directory_vcs(&p.directory) == Some(true) {
+    } else if ninecode_kit::project::directory_vcs(&p.directory) == Some(true) {
         v["vcs"] = "other".into();
     }
     v

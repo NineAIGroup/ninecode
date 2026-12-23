@@ -6,12 +6,12 @@ use std::collections::HashMap;
 use std::hash::{DefaultHasher, Hash, Hasher};
 use std::rc::Rc;
 
-use opencode_code_view::diff::view::{MAX_WHOLE_ROWS, row_base_height, row_count, row_key_into};
-use opencode_code_view::notes::LineRange;
-use opencode_code_view::{DiffDocState, EDGE_FADE, LINE_H};
-use opencode_ui::focus::FocusExt;
-use opencode_ui::palette::Pal;
-use opencode_ui::style::{INSTANT, UI_MED, UI_SMALL};
+use ninecode_code_view::diff::view::{MAX_WHOLE_ROWS, row_base_height, row_count, row_key_into};
+use ninecode_code_view::notes::LineRange;
+use ninecode_code_view::{DiffDocState, EDGE_FADE, LINE_H};
+use ninecode_ui::focus::FocusExt;
+use ninecode_ui::palette::Pal;
+use ninecode_ui::style::{INSTANT, UI_MED, UI_SMALL};
 use rune::{Color, El, GrowthSpec, SelectedText, SelectionChange, Tx, col, el, row, text};
 use rune_kit::diff::Side;
 
@@ -377,7 +377,7 @@ pub(super) fn emit_flat_row_key(
     emit: &mut dyn FnMut(&str),
 ) {
     let Some(entry) = plan.resolve(flat_idx) else {
-        opencode_ui::virtual_key::emit_index_key("nr-stale-", flat_idx, emit);
+        ninecode_ui::virtual_key::emit_index_key("nr-stale-", flat_idx, emit);
         return;
     };
     match entry {
@@ -405,7 +405,7 @@ pub(super) fn emit_flat_row_key(
                 None => {
                     let mut stale_buf = [0u8; 32];
                     let stale =
-                        opencode_ui::virtual_key::format_index_key(b"stale-", row_idx, &mut stale_buf);
+                        ninecode_ui::virtual_key::format_index_key(b"stale-", row_idx, &mut stale_buf);
                     emit_row_key(b"nr:d:", enc, Some(stale.as_ref()), emit);
                 }
             }
@@ -421,7 +421,7 @@ pub(super) fn virtual_list_base() -> El {
         .growth(GrowthSpec::default())
         .selection_group(true)
         .role("list")
-        .label_static(opencode_i18n::t!("rune.diff.label"))
+        .label_static(ninecode_i18n::t!("rune.diff.label"))
 }
 
 #[inline(never)]
@@ -544,7 +544,7 @@ pub(super) fn on_expand_unwrapped(
 pub(super) fn prepare_unwrapped_list(id: &str, sr: &SessionReview) -> (String, bool, Vec<usize>) {
     prune_unwrapped_limits(id, sr);
     let scroll_key = format!("narrow-review-scroll-{id}");
-    let touch = opencode_ui::style::touch_controls();
+    let touch = ninecode_ui::style::touch_controls();
     let mut order: Vec<usize> = (0..sr.meta.len()).collect();
     order.sort_unstable_by_key(|&i| (sr.meta[i].listed, i));
     (scroll_key, touch, order)
@@ -582,7 +582,7 @@ pub(super) fn unwrapped_rows_base() -> El {
         .w_full()
         .selection_group(true)
         .role("list")
-        .label_static(opencode_i18n::t!("rune.diff.label"))
+        .label_static(ninecode_i18n::t!("rune.diff.label"))
 }
 
 #[inline(never)]
@@ -606,7 +606,7 @@ pub(super) fn wrap_unwrapped_content(path: &str, wrap: bool, rows: El) -> El {
 #[inline(never)]
 pub(super) fn unwrapped_more_button_face(p: &Pal, step: usize, touch: bool) -> El {
     let btn_h = if touch { 44.0 } else { 26.0 };
-    let more_label = opencode_i18n::t!("rune.diff.showBelow", count = step);
+    let more_label = ninecode_i18n::t!("rune.diff.showBelow", count = step);
     row()
         .key("show-more")
         .role("button")
@@ -627,7 +627,7 @@ pub(super) fn unwrapped_more_button_face(p: &Pal, step: usize, touch: bool) -> E
 #[inline(never)]
 pub(super) fn unwrapped_open_button_face(p: &Pal, touch: bool) -> El {
     let btn_h = if touch { 44.0 } else { 26.0 };
-    let open_label = opencode_i18n::t!("ui.sessionReview.openFile");
+    let open_label = ninecode_i18n::t!("ui.sessionReview.openFile");
     row()
         .key("open-full-diff")
         .role("button")
@@ -664,7 +664,7 @@ pub(super) fn unwrapped_window_footer(
         .border_sides([0.5, 0.0, 0.0, 0.0], p.border)
         .border_layout()
         .child(
-            text(opencode_i18n::t!(
+            text(ninecode_i18n::t!(
                 "rune.terminal.paste.more",
                 count = remaining
             ))

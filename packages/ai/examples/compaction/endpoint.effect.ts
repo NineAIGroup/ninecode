@@ -1,6 +1,6 @@
 import { Effect } from "effect"
-import { AI, ai, Message } from "@opencode/ai/effect"
-import { openai } from "@opencode/ai/providers"
+import { AI, ai, Message } from "@ninecode/ai/effect"
+import { openai } from "@ninecode/ai/providers"
 
 // #region endpoint
 const request = ai.request({

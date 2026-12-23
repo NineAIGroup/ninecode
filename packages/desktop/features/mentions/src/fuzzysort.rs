@@ -1,3 +1,3 @@
-//! Re-export of `opencode_search::fuzzysort`.
+//! Re-export of `ninecode_search::fuzzysort`.
 
-pub use opencode_search::fuzzysort::*;
+pub use ninecode_search::fuzzysort::*;

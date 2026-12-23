@@ -7,8 +7,8 @@
 
 use std::collections::HashMap;
 
-use opencode_kit::model::{Project, SessionInfo};
-use opencode_kit::servers::ServerKey;
+use ninecode_kit::model::{Project, SessionInfo};
+use ninecode_kit::servers::ServerKey;
 use rune::Tx;
 
 use crate::{App, Route};
@@ -179,7 +179,7 @@ impl App {
     }
 
     /// A row opens its session on its server and adds its tab
-    /// (`packages/app/src/shell/titlebar/inbox-model.ts:407-409`, `opencode#66496`).
+    /// (`packages/app/src/shell/titlebar/inbox-model.ts:407-409`, `ninecode#66496`).
     pub fn open_inbox_session(&mut self, key: &str, tx: &mut Tx) {
         self.open_inbox_session_mode(key, crate::session::meta::open::OpenMode::Immediate, tx);
     }
@@ -407,6 +407,6 @@ pub fn poll_branches(s: &mut App, now: f64, tx: &mut Tx) -> bool {
 }
 
 fn is_worktree(project: Option<&Project>, dir: &str) -> bool {
-    project.is_some_and(|p| !opencode_kit::path::same(opencode_kit::path::trim(&p.directory), opencode_kit::path::trim(dir)))
+    project.is_some_and(|p| !ninecode_kit::path::same(ninecode_kit::path::trim(&p.directory), ninecode_kit::path::trim(dir)))
 }
 

@@ -6,7 +6,7 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use opencode_kit::servers::ServerKey;
+use ninecode_kit::servers::ServerKey;
 use rune::Tx;
 use rustc_hash::FxHashMap;
 
@@ -29,7 +29,7 @@ type BranchKey = (ServerKey, String);
 /// sharing a path (e.g. `/workspace`) stay isolated and Windows drive/UNC paths compare
 /// case-insensitively (`packages/util/src/path.ts:60-72`).
 fn branch_key(server: &ServerKey, dir: &str) -> BranchKey {
-    (server.clone(), opencode_servers::home::same_directory_key(dir))
+    (server.clone(), ninecode_servers::home::same_directory_key(dir))
 }
 
 /// Checked-out Git HEAD state for a folder: named branch, detached HEAD, or not a git checkout.
@@ -260,7 +260,7 @@ impl Branches {
         }
     }
 
-    /// Whether `dir` on `server` is a Git checkout with a detached HEAD (`opencode#69404`).
+    /// Whether `dir` on `server` is a Git checkout with a detached HEAD (`ninecode#69404`).
     pub fn is_detached(&self, server: &ServerKey, dir: &str) -> bool {
         matches!(self.by_dir.get(&branch_key(server, dir)), Some(Branch::Ok(GitHead::Detached)))
     }
@@ -650,7 +650,7 @@ impl Branches {
             *slot = Branch::Loading { failures, since, skeleton };
             let (server, landed, wake) = (server.clone(), Arc::clone(&self.landed), waker.cloned());
             let (srv_spawn, dir_spawn) = (server_key.clone(), dir.clone());
-            let spawned = opencode_kit::async_task::spawn_async_background("inbox-branch", async move {
+            let spawned = ninecode_kit::async_task::spawn_async_background("inbox-branch", async move {
                 let path = format!("/api/vcs?location%5Bdirectory%5D={}", crate::switcher::encode(&dir_spawn));
                 // Non-git folders answer HTTP 200 with `{ branch: {} }` and no provider: settle
                 // immediately as `Ok(None)` instead of retrying 3× (and 3× again on reconnect).
@@ -659,8 +659,8 @@ impl Branches {
                 let result = server
                     .get_json_within_with(
                         &path,
-                        opencode_kit::project::VCS_TIMEOUT,
-                        opencode_kit::project::parse_vcs_bytes,
+                        ninecode_kit::project::VCS_TIMEOUT,
+                        ninecode_kit::project::parse_vcs_bytes,
                     )
                     .await
                     .map_err(|_| ())

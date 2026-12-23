@@ -1,10 +1,10 @@
 //! JSON-RPC 2.0 request and notification dispatch between loopback MCP App wrapper pages and the
-//! OpenCode server (`POST /api/experimental/mcp/:server/app/{resource,call}`).
+//! NineCode server (`POST /api/experimental/mcp/:server/app/{resource,call}`).
 
 use std::rc::Rc;
 use std::sync::Arc;
 
-use opencode_kit::servers::ServerKey;
+use ninecode_kit::servers::ServerKey;
 use rune::Tx;
 use rustc_hash::FxHashSet;
 use serde_json::{Map, Value, json};
@@ -143,7 +143,7 @@ fn handle_request(
             let version = crate::updater::display_version(app);
             let result = json!({
                 "protocolVersion": proto,
-                "hostInfo": { "name": "opencode", "version": version },
+                "hostInfo": { "name": "ninecode", "version": version },
                 "hostCapabilities": {
                     "openLinks": {},
                     "serverTools": {},
@@ -184,7 +184,7 @@ fn handle_request(
         "ui/message" | "ui/update-model-context" => {
             srv.push_rpc(
                 token,
-                &rpc_error(id, -32000, "OpenCode does not accept this from MCP Apps yet"),
+                &rpc_error(id, -32000, "NineCode does not accept this from MCP Apps yet"),
             );
         }
         _ => {
@@ -227,7 +227,7 @@ fn dispatch_tool_call(
     if let Err(err) = std::thread::Builder::new()
         .name("mcp-app-call".into())
         .spawn(move || {
-            let reply = match opencode_kit::async_task::block_on_fast(client.mcp_app_call(&mcp_server, dir.as_deref(), &sid, &tool_name, args)) {
+            let reply = match ninecode_kit::async_task::block_on_fast(client.mcp_app_call(&mcp_server, dir.as_deref(), &sid, &tool_name, args)) {
                 Ok(data) => rpc_result(&rid, data),
                 Err(err) => rpc_error(&rid, -32000, err),
             };
@@ -264,7 +264,7 @@ fn dispatch_resource_read(
     if let Err(err) = std::thread::Builder::new()
         .name("mcp-app-read".into())
         .spawn(move || {
-            let reply = match opencode_kit::async_task::block_on_fast(client.mcp_app_resource(&mcp_server, dir.as_deref(), &sid, &res_uri)) {
+            let reply = match ninecode_kit::async_task::block_on_fast(client.mcp_app_resource(&mcp_server, dir.as_deref(), &sid, &res_uri)) {
                 Ok(data) => rpc_result(&rid, strip_resource_types(data)),
                 Err(err) => rpc_error(&rid, -32000, err),
             };
@@ -275,7 +275,7 @@ fn dispatch_resource_read(
     }
 }
 
-fn rpc_target(app: &App, key: &ViewKey) -> Option<(opencode_kit::client::Server, String, Option<String>)> {
+fn rpc_target(app: &App, key: &ViewKey) -> Option<(ninecode_kit::client::Server, String, Option<String>)> {
     let client = crate::servers::runtime::live_server_for_key(app, &key.server)?;
     let mcp_server = app
         .kernel

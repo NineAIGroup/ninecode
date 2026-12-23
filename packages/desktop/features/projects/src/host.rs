@@ -1,4 +1,4 @@
-//! Object-safe host boundary and pure-data DTOs for `opencode-feature-projects`.
+//! Object-safe host boundary and pure-data DTOs for `ninecode-feature-projects`.
 //!
 //! Every state machine, project resolver, Home synchronizer, import driver, job executor, and key
 //! handler in this crate operates on `&dyn ProjectsHost` / `&mut dyn ProjectsHost`. Thin generic
@@ -7,17 +7,17 @@
 
 use std::path::PathBuf;
 
-use opencode_kit::client::{Server, Write};
-use opencode_kit::model::{ModelRef, Project, SessionInfo};
-use opencode_kit::servers::{Route, ServerKey};
-use opencode_servers::ServerConn;
-use opencode_servers::health::Health;
-use opencode_kit::wire_error::WireError;
+use ninecode_kit::client::{Server, Write};
+use ninecode_kit::model::{ModelRef, Project, SessionInfo};
+use ninecode_kit::servers::{Route, ServerKey};
+use ninecode_servers::ServerConn;
+use ninecode_servers::health::Health;
+use ninecode_kit::wire_error::WireError;
 use rune::{El, FileDialogOptions, Tx};
 use serde_json::{Map, Value};
-use opencode_ui::palette::Pal;
+use ninecode_ui::palette::Pal;
 
-pub use opencode_runtime::TabSummary;
+pub use ninecode_runtime::TabSummary;
 
 use crate::ProjectsState;
 use crate::home::Home;
@@ -52,7 +52,7 @@ pub type FileDialogDone = Box<dyn FnOnce(&mut dyn ProjectsHost, Result<Option<Pa
 
 /// Object-safe host boundary for project tracking, Home across servers, session import, and the
 /// remote folder picker dialog.
-pub trait ProjectsHost: opencode_kernel::AppEnv + opencode_kernel::AppOverlays {
+pub trait ProjectsHost: ninecode_kernel::AppEnv + ninecode_kernel::AppOverlays {
     // --- Feature state slots ---
 
     /// Project list, organize sidebar, and import state (tracked read).
@@ -160,7 +160,7 @@ pub trait ProjectsHost: opencode_kernel::AppEnv + opencode_kernel::AppOverlays {
     fn set_draft_dir(&mut self, dir: String) {
         self.set_default_dir(dir);
     }
-    /// Current window route (`opencode_kit::servers::Route`).
+    /// Current window route (`ninecode_kit::servers::Route`).
     fn current_route(&self) -> Route {
         Route::Home
     }
@@ -209,7 +209,7 @@ pub trait ProjectsHost: opencode_kernel::AppEnv + opencode_kernel::AppOverlays {
     }
     /// Display label for server connection `conn` (`servers::registry::label`).
     fn server_label(&self, conn: &ServerConn) -> String {
-        opencode_servers::registry::server_label(conn, conn.is_local_builtin(), None, opencode_i18n::t!("server.thisComputer"))
+        ninecode_servers::registry::server_label(conn, conn.is_local_builtin(), None, ninecode_i18n::t!("server.thisComputer"))
     }
     /// Display label for server `key` (`servers::registry::label_of`).
     fn server_label_of(&self, key: &ServerKey) -> String {
