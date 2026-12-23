@@ -29,11 +29,9 @@ jobs:
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-      - uses: mlugg/setup-zig@8d6198c65fb0feaa111df26e6b467fea8345e46f # v2.0.5
-        with:
-          version: ${{ env.ZIG_VERSION }}
-          use-cache: false
-      - uses: ./.github/actions/prefetch-ghostty
+      # No setup-zig / prefetch-ghostty here: terminal build.rs bootstraps its
+      # own zig 0.17 + ghostty tarball (mirrors upstream release.yml build-web).
+      # Prefetching an older ghostty source made zig versions conflict.
       - name: Install Rust (desktop toolchain pin + wasm32 target)
         shell: bash
         working-directory: packages/desktop
@@ -48,8 +46,8 @@ jobs:
             ~/.cargo/git
             ~/.cargo/bin/wasm-bindgen
             packages/desktop/target
-          key: ninecode-web-${{ hashFiles('packages/desktop/Cargo.lock') }}
-          restore-keys: ninecode-web-
+          key: ninecode-web-v2-${{ hashFiles('packages/desktop/Cargo.lock') }}
+          restore-keys: ninecode-web-v2-
       - name: Install wasm-bindgen-cli (Cargo.lock version)
         shell: bash
         run: |
@@ -63,12 +61,7 @@ jobs:
       - name: Build web bundle
         shell: bash
         working-directory: packages/desktop
-        run: |
-          # terminal build.rs bootstraps zig 0.17 by default, but ghostty
-          # requires 0.16; point it at setup-zig's pinned 0.16.
-          export ZIG="$(command -v zig)"
-          zig version
-          pwsh scripts/web.ps1 -NoServe
+        run: pwsh scripts/web.ps1 -NoServe
       - name: Verify web bundle
         shell: bash
         run: |
