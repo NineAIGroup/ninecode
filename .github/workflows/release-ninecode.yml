@@ -44,7 +44,7 @@ jobs:
           python3 - <<'EOF' >> "$GITHUB_OUTPUT"
           import json, os
           all_platforms = [
-              {"platform": "darwin", "arch": "arm64", "runner": "macos-15", "rust-target": "aarch64-apple-darwin"},
+              {"platform": "darwin", "arch": "arm64", "runner": "macos-26", "rust-target": "aarch64-apple-darwin"},
               {"platform": "darwin", "arch": "x64", "runner": "macos-15-intel", "rust-target": "x86_64-apple-darwin"},
               {"platform": "linux", "arch": "x64", "runner": "ubuntu-22.04", "rust-target": "x86_64-unknown-linux-gnu"},
               {"platform": "linux", "arch": "arm64", "runner": "ubuntu-22.04-arm", "rust-target": "aarch64-unknown-linux-gnu"},
