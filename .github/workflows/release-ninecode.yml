@@ -12,6 +12,11 @@ on:
     tags:
       - "ninecode-v*"
   workflow_dispatch:
+    inputs:
+      platforms:
+        description: "Comma-separated platforms to build (darwin-arm64,darwin-x64,linux-x64,linux-arm64,win32-x64) or all"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -21,6 +26,41 @@ env:
   BUN_VERSION: 1.4.4
 
 jobs:
+  # Which platforms to build: workflow_dispatch input wins, else repo
+  # variable NINECODE_PLATFORMS (Settings > Secrets and variables > Actions
+  # > Variables), else all. Example: NINECODE_PLATFORMS=darwin-arm64
+  prepare:
+    name: select platforms
+    runs-on: ubuntu-22.04
+    outputs:
+      matrix: ${{ steps.select.outputs.matrix }}
+    steps:
+      - id: select
+        shell: bash
+        env:
+          INPUT_PLATFORMS: ${{ inputs.platforms }}
+          VAR_PLATFORMS: ${{ vars.NINECODE_PLATFORMS }}
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, os
+          all_platforms = [
+              {"platform": "darwin", "arch": "arm64", "runner": "macos-15", "rust-target": "aarch64-apple-darwin"},
+              {"platform": "darwin", "arch": "x64", "runner": "macos-15-intel", "rust-target": "x86_64-apple-darwin"},
+              {"platform": "linux", "arch": "x64", "runner": "ubuntu-22.04", "rust-target": "x86_64-unknown-linux-gnu"},
+              {"platform": "linux", "arch": "arm64", "runner": "ubuntu-22.04-arm", "rust-target": "aarch64-unknown-linux-gnu"},
+              {"platform": "win32", "arch": "x64", "runner": "windows-2022", "rust-target": "x86_64-pc-windows-msvc"},
+          ]
+          wanted = (os.environ.get("INPUT_PLATFORMS") or os.environ.get("VAR_PLATFORMS") or "all").strip()
+          if wanted in ("", "all"):
+              selected = all_platforms
+          else:
+              keys = {k.strip() for k in wanted.split(",") if k.strip()}
+              selected = [p for p in all_platforms if f"{p['platform']}-{p['arch']}" in keys]
+              if not selected:
+                  raise SystemExit(f"no valid platforms in: {wanted}")
+          print("matrix=" + json.dumps({"include": selected}))
+          EOF
+
   # --- Rune web UI bundle (wasm32, packages/desktop/apps/web) ---
   # Built once on Linux and embedded into every platform binary.
   # pwsh is preinstalled on GitHub-hosted ubuntu runners.
