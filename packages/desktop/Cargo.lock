@@ -3459,7 +3459,6 @@ dependencies = [
 [[package]]
 name = "rune-theme-ninecode"
 version = "0.0.1"
-source = "git+https://github.com/anomalyco/rune?rev=96322fb1cf1dcfe150e4b9eaf3e7351f8305e71f#96322fb1cf1dcfe150e4b9eaf3e7351f8305e71f"
 dependencies = [
  "rune",
  "rune-json",

@@ -1,0 +1,20 @@
+[package]
+name = "rune-theme-ninecode"
+version = "0.0.1"
+edition.workspace = true
+license.workspace = true
+description = "NineCode's design language (@ninecode/ui tokens, fonts, icons) as a rune-kit theme. Vendored from anomalyco/rune at rev 96322fb1cf1dcfe150e4b9eaf3e7351f8305e71f and renamed; see README.md."
+
+[features]
+# Omit non-core provider marks and file-type badges from the compiled binary so web/wasm
+# bundles can keep Frame 0 small and load the extended icon packs lazily at runtime via
+# `provider_icons::register_provider_icons_json` and `file_icons::register_file_icons_json`.
+slim-web-icons = []
+
+[dependencies]
+rune = { workspace = true, features = ["json", "text-full"] }
+rune-json = { workspace = true }
+rune-kit-core = { git = "https://github.com/anomalyco/rune", rev = "96322fb1cf1dcfe150e4b9eaf3e7351f8305e71f" }
+
+[lints]
+workspace = true

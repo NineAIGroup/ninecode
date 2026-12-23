@@ -58,6 +58,7 @@ members = [
     "crates/project-icon",
     "crates/rune-drive",
     "crates/rune-parts",
+    "crates/rune-theme-ninecode",
     "crates/session-view",
     "crates/tar-zst",
     "crates/terminal",
@@ -123,7 +124,7 @@ rune-json = { git = "https://github.com/anomalyco/rune", rev = "96322fb1cf1dcfe1
 rune-markdown = { git = "https://github.com/anomalyco/rune", rev = "96322fb1cf1dcfe150e4b9eaf3e7351f8305e71f" }
 rune-text = { git = "https://github.com/anomalyco/rune", rev = "96322fb1cf1dcfe150e4b9eaf3e7351f8305e71f", default-features = false, features = ["text-full"] }
 rune-kit = { package = "rune-kit-core", git = "https://github.com/anomalyco/rune", rev = "96322fb1cf1dcfe150e4b9eaf3e7351f8305e71f" }
-rune-theme-ninecode = { git = "https://github.com/anomalyco/rune", rev = "96322fb1cf1dcfe150e4b9eaf3e7351f8305e71f" }
+rune-theme-ninecode = { path = "crates/rune-theme-ninecode" }
 rune-i18n = { git = "https://github.com/anomalyco/rune", rev = "96322fb1cf1dcfe150e4b9eaf3e7351f8305e71f" }
 procwatch = { git = "https://github.com/anomalyco/rune", rev = "96322fb1cf1dcfe150e4b9eaf3e7351f8305e71f" }
 rune-knobs = { git = "https://github.com/anomalyco/rune", rev = "96322fb1cf1dcfe150e4b9eaf3e7351f8305e71f" }
